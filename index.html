@@ -913,5 +913,69 @@
       });
     })();
   </script>
+<style>
+  .checkout-host{position:fixed;inset:0;z-index:99990;background:#08140e;display:none;overscroll-behavior:contain}
+  .checkout-host.open{display:block}
+  .checkout-host iframe{display:block;width:100%;height:100%;height:100dvh;border:0;background:#08140e}
+  .checkout-load{position:absolute;inset:0;display:grid;place-items:center;color:#d6f4de;font:600 14px Outfit,sans-serif;background:#08140e;z-index:1}
+  .checkout-load.hidden{display:none}
+  .checkout-fallback{position:absolute;z-index:3;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);font:500 12px Outfit,sans-serif;color:#b4d2bd;background:#132b22;border:1px solid rgba(194,236,206,.25);border-radius:22px;padding:8px 14px;text-decoration:none;display:none;white-space:nowrap}
+  .checkout-fallback.show{display:block}
+</style>
+<div class="checkout-host" id="homeCheckout" role="dialog" aria-modal="true" aria-label="Iniciar consulta médica">
+  <div class="checkout-load" id="homeCheckoutLoad">Abrindo atendimento seguro…</div>
+  <iframe id="homeCheckoutFrame" title="Pagamento seguro da ConsultaJá24h" allow="payment *" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <a class="checkout-fallback" id="homeCheckoutFallback" href="/consulta/">Abrir atendimento na página completa</a>
+</div>
+<script>
+(function(){
+ const buttons=document.querySelectorAll('.js-web-link');
+ const host=document.getElementById('homeCheckout');
+ const frame=document.getElementById('homeCheckoutFrame');
+ const loader=document.getElementById('homeCheckoutLoad');
+ const fallback=document.getElementById('homeCheckoutFallback');
+ let loadingTimer=null;
+ let previousOverflow='', previousFocus=null;
+ function close(){
+   host.classList.remove('open');document.body.style.overflow=previousOverflow;
+   if(previousFocus)previousFocus.focus();
+   if(loadingTimer)clearTimeout(loadingTimer);
+   frame.removeAttribute('src');loader.classList.remove('hidden');fallback.classList.remove('show');
+ }
+ buttons.forEach(function(btn){btn.addEventListener('click',function(event){
+   if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button>0)return;
+   event.preventDefault();
+   let url;
+   try{url=new URL(btn.href);url.searchParams.set('checkout_embed','1');url.searchParams.set('checkout_source','home');}
+   catch(e){window.location.assign(btn.href);return;}
+   fallback.href=btn.href;
+   if(host.classList.contains('open'))return;
+   previousOverflow=document.body.style.overflow;previousFocus=btn;
+   host.classList.add('open');document.body.style.overflow='hidden';
+   loader.textContent='Abrindo atendimento seguro…';
+   loader.classList.remove('hidden');fallback.classList.remove('show');
+   frame.src=url.toString();
+   loadingTimer=setTimeout(function(){fallback.classList.add('show')},12000);
+ });});
+ window.addEventListener('message',function(event){
+   if(event.origin!==location.origin||event.source!==frame.contentWindow)return;
+   if(!event.data||event.data.source!=='cj24-links-checkout')return;
+   if(event.data.type==='ready'){
+     loader.classList.add('hidden');fallback.classList.remove('show');
+     if(loadingTimer)clearTimeout(loadingTimer);
+   }
+   if(event.data.type==='error'){loader.textContent='Não foi possível abrir aqui. Use o link abaixo.';fallback.classList.add('show');if(loadingTimer)clearTimeout(loadingTimer);}
+   if(event.data.type==='closed')close();
+   if(event.data.type==='navigate'&&typeof event.data.url==='string'){
+     const next=new URL(event.data.url,location.origin);
+     if(next.origin===location.origin&&next.pathname.startsWith('/confirmado'))window.location.assign(next.href);
+   }
+ });
+ window.addEventListener('keydown',function(e){if(e.key==='Escape'&&host.classList.contains('open')){
+   // Use the checkout's own close handler to preserve abandon/recovery prompts.
+   try{frame.contentWindow.moFechar()}catch(err){}
+ }});
+})();
+</script>
 </body>
 </html>
