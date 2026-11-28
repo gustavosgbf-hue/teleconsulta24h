@@ -914,19 +914,23 @@
     })();
   </script>
 <style>
-  .checkout-host{position:fixed;inset:0;z-index:99990;background:#08140e;display:none;overscroll-behavior:contain}
-  .checkout-host.open{display:block}
-  .checkout-host iframe{display:block;width:100%;height:100%;height:100dvh;border:0;background:#08140e}
+  .checkout-host{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.55);display:none;overscroll-behavior:contain;padding:16px;box-sizing:border-box}
+  .checkout-host.open{display:flex;align-items:center;justify-content:center}
+  .checkout-shell{position:relative;width:min(100%,460px);height:min(88dvh,760px);background:#08140e;border:1px solid rgba(194,236,206,.2);border-radius:22px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+  .checkout-host iframe{display:block;width:100%;height:100%;border:0;background:#08140e}
   .checkout-load{position:absolute;inset:0;display:grid;place-items:center;color:#d6f4de;font:600 14px Outfit,sans-serif;background:#08140e;z-index:1}
   .checkout-load.hidden{display:none}
-  .checkout-fallback{position:absolute;z-index:3;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);font:500 12px Outfit,sans-serif;color:#b4d2bd;background:#132b22;border:1px solid rgba(194,236,206,.25);border-radius:22px;padding:8px 14px;text-decoration:none;display:none;white-space:nowrap}
+  .checkout-fallback{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);font:500 12px Outfit,sans-serif;color:#b4d2bd;background:#132b22;border:1px solid rgba(194,236,206,.25);border-radius:22px;padding:8px 14px;text-decoration:none;display:none;white-space:nowrap}
   .checkout-fallback.show{display:block}
+  .checkout-cancel{position:absolute;right:12px;top:12px;z-index:4;background:#132b22;color:#fff;border:1px solid #52685a;border-radius:50%;width:34px;height:34px;cursor:pointer}
+  .checkout-load.hidden + .checkout-cancel{display:none}
+  @media(max-width:600px){.checkout-host{padding:0;align-items:flex-end!important}.checkout-shell{width:100%;height:92dvh;border-radius:22px 22px 0 0}}
 </style>
 <div class="checkout-host" id="homeCheckout" role="dialog" aria-modal="true" aria-label="Iniciar consulta médica">
-  <div class="checkout-load" id="homeCheckoutLoad">Abrindo atendimento seguro…</div>
-  <iframe id="homeCheckoutFrame" title="Pagamento seguro da ConsultaJá24h" allow="payment *" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <div class="checkout-shell"><div class="checkout-load" id="homeCheckoutLoad">Abrindo atendimento seguro…</div>
+  <button type="button" class="checkout-cancel" id="homeCheckoutCancel" aria-label="Fechar">×</button><iframe id="homeCheckoutFrame" title="Pagamento seguro da ConsultaJá24h" allow="payment *" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <a class="checkout-fallback" id="homeCheckoutFallback" href="/consulta/">Abrir atendimento na página completa</a>
-</div>
+</div></div>
 <script>
 (function(){
  const buttons=document.querySelectorAll('.js-web-link');
@@ -942,18 +946,20 @@
    if(loadingTimer)clearTimeout(loadingTimer);
    frame.removeAttribute('src');loader.classList.remove('hidden');fallback.classList.remove('show');
  }
+ document.getElementById('homeCheckoutCancel').addEventListener('click',close);
  buttons.forEach(function(btn){btn.addEventListener('click',function(event){
    if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button>0)return;
    event.preventDefault();
    let url;
-   try{url=new URL(btn.href);url.searchParams.set('checkout_embed','1');url.searchParams.set('checkout_source','home');}
-   catch(e){window.location.assign(btn.href);return;}
+   try{url=new URL(btn.href,location.origin);url.pathname='/consulta/';url.searchParams.set('checkout_embed','1');url.searchParams.set('checkout_source','home');}
+   catch(e){return;}
    fallback.href=btn.href;
    if(host.classList.contains('open'))return;
    previousOverflow=document.body.style.overflow;previousFocus=btn;
    host.classList.add('open');document.body.style.overflow='hidden';
    loader.textContent='Abrindo atendimento seguro…';
    loader.classList.remove('hidden');fallback.classList.remove('show');
+   frame.onload=function(){try{var doc=frame.contentDocument;if(!doc||!doc.documentElement.classList.contains('cj-embedded-checkout'))return;var style=doc.createElement('style');style.textContent='html.cj-embedded-checkout #moOverlay{align-items:stretch!important;background:#0c1912!important} html.cj-embedded-checkout #moBox{max-width:none!important;max-height:100%!important;border:0!important;border-radius:0!important;flex:1!important}';doc.head.appendChild(style);}catch(e){}};
    frame.src=url.toString();
    loadingTimer=setTimeout(function(){fallback.classList.add('show')},12000);
  });});
