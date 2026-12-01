@@ -422,7 +422,7 @@ html body .cjx-hero .cjx-apps .hero__app-proof-link{font-size:.84rem!important;c
 
 /* mobile */
 @media(max-width:860px){
- .cjx-hero{--pw:min(70vw,284px)}
+ .cjx-hero{--pw:clamp(166px,48vw,222px)}
  .cjx-hero__in{grid-template-columns:1fr;gap:34px;padding:30px 20px 18px;min-height:0;text-align:center}
  .cjx-copy{max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
  .cjx-badge{font-size:.78rem}
@@ -437,12 +437,23 @@ html body .cjx-hero .cjx-apps .hero__app-proof-link{font-size:.84rem!important;c
  .cjx-renew{margin-top:16px!important}
  .cjx-tabs{margin-top:24px}
  .cjx-tab{padding:0 12px;font-size:.84rem}
- .cjx-float{display:none}
+ /* Mockup compacto: os cards originais voltam a aparecer nas laterais. */
+ .cjx-stage{width:100%;min-width:0}
+ .cjx-float{display:flex;gap:5px;padding:7px 8px;border-radius:10px;text-align:left;white-space:normal;width:clamp(86px,26vw,120px)}
+ .cjx-float>span:last-child{min-width:0;overflow-wrap:normal}
+ .cjx-float b{font-size:clamp(.59rem,2.4vw,.72rem);line-height:1.15}
+ .cjx-float small{font-size:clamp(.51rem,1.85vw,.61rem);line-height:1.2;margin-top:2px}
+ .cjx-float__ic{width:21px;height:21px;border-radius:7px}
+ .cjx-float__ic svg{width:13px;height:13px}
+ .cjx-float--a{right:calc(100% - 28px);top:10%}
+ .cjx-float--b{left:calc(100% - 28px);top:49%}
+ .cjx-float--c{right:calc(100% - 28px);bottom:15%}
+ .cjx-tabs{margin-top:18px}
  .cjx-trust{justify-content:center;padding:4px 20px 30px;border-top:0}
  html body .cjx-hero #heroSecurity{justify-content:center!important;text-align:center!important;font-size:.78rem!important}
  html body .cjx-hero .cjx-apps{justify-content:center}
 }
-@media(max-width:360px){.cjx-hero{--pw:min(72vw,250px)}.cjx-tab{padding:0 9px;font-size:.8rem}}
+@media(max-width:360px){.cjx-hero{--pw:164px}.cjx-tab{padding:0 9px;font-size:.8rem}.cjx-float{width:86px;padding:6px;gap:4px}.cjx-float__ic{width:18px;height:18px}.cjx-float--a,.cjx-float--c{right:calc(100% - 38px)}.cjx-float--b{left:calc(100% - 38px)}}
 @media(prefers-reduced-motion:reduce){.cjx-phone,.cjx-float{animation:none!important;opacity:1;transform:none}.cjx-track{transition:none}.cjx-screen .m{transition:none}.cjx-typing i{animation:none}.cjx-tab.is-run i{animation:none}.cjx-cta,.cjx-cta svg{transition:none}}
 /* continuidade: demais botões no mesmo verde, sem degradê neon */
 html body .sticky-cta__button,html body .cta-inline__btn{background:#8bdd86!important;color:#002017!important;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 16px 36px -18px rgba(139,221,134,.65)!important}
