@@ -464,7 +464,7 @@
 </style>
 <style id="mobileAppHomeExperimentStyles">
 .mobile-app-home{display:none}
-@media(max-width:600px){
+@media(max-width:680px){
   .hero{padding:22px 16px 34px!important;display:block!important;text-align:left!important;overflow:visible!important}
   .hero > *:not(.mobile-app-home):not(script){display:none!important}
   .mobile-app-home{display:block;width:100%;max-width:430px;margin:0 auto}
@@ -512,6 +512,47 @@
 .mobile-app-home__primary .mobile-app-home__price strong{font-size:1.33rem;margin:0;letter-spacing:-.035em}
 .mobile-app-home__price small{color:rgba(255,255,255,.65);font-size:.72rem}
 @media(max-width:680px){.hero__price{margin-top:15px}.hero__actions .home-consult-cta{margin-right:0;flex-basis:100%}.hero__app-label{margin-top:5px}}
+</style>
+<style id="homeVisualRepair">
+/* Home only: preserve the existing service links and checkout handlers. */
+.hero__actions .home-consult-cta{margin-right:0;flex-basis:100%;max-width:320px}
+.hero__actions .store-badge-link img,.final-cta__actions .store-badge-link img{height:40px;width:auto}
+.hero__actions .js-app-link img,.final-cta__actions .js-app-link img{height:52px;margin:-6px}
+.hero__actions .desktop-qr{margin-left:10px}
+@media(max-width:680px){
+ .hero{padding:92px 16px 26px!important;min-height:0!important;display:block!important;overflow:hidden!important;text-align:left!important;background:radial-gradient(ellipse at 85% 12%,#153b30 0%,#0b211b 38%,#07100f 80%)}
+ .hero::before,.hero::after{display:none}
+ .hero > *:not(.mobile-app-home):not(script){display:none!important}
+ .mobile-app-home{display:block;position:relative;z-index:3;max-width:460px;margin:0 auto;width:100%;font-family:Manrope,system-ui,sans-serif}
+ .mobile-app-home__status{color:#a8d4c3;letter-spacing:.10em;margin:0 0 12px;font-size:.66rem}
+ .mobile-app-home__dot{background:#8bdd86;box-shadow:0 0 0 4px #8bdd861a}
+ .hero .mobile-app-home__title{font-family:inherit;font-size:clamp(1.9rem,8vw,2.5rem);font-weight:800;letter-spacing:-.045em;line-height:1.1;max-width:400px}
+ .mobile-app-home__lead{font-size:.87rem;color:#b4c8bf;margin:9px 0 20px;line-height:1.5}
+ .mobile-app-home__primary{padding:19px;border-radius:20px;background:linear-gradient(140deg,#15362b,#10241e);border:1px solid #a8d4c342;box-shadow:0 14px 35px #0003}
+ .mobile-app-home__primary-top{margin-bottom:10px}
+ .mobile-app-home__primary-kicker{color:#a8d4c3;font-size:.65rem;letter-spacing:.09em}
+ .mobile-app-home__primary strong{font-size:1.22rem;color:#f5f7f5}
+ .mobile-app-home__primary span:not(.mobile-app-home__primary-kicker):not(.mobile-app-home__arrow){color:#c1d0c9;font-size:.82rem}
+ .mobile-app-home__price{margin-top:14px}
+ .mobile-app-home__primary .mobile-app-home__price strong{font-size:1.55rem}
+ .mobile-app-home__primary b{background:#a8d4c3;color:#071a14;border-radius:12px;min-height:49px;margin-top:15px;box-shadow:none;font-size:.91rem}
+ .mobile-app-home__grid{gap:10px;margin-top:10px}
+ .mobile-app-home__service{min-height:107px;padding:14px;border-radius:16px;background:#ffffff07;border:1px solid #ffffff17}
+ .mobile-app-home__service--featured{background:#a8d4c30c;border-color:#a8d4c32e}
+ .mobile-app-home__service-icon,.mobile-app-home__psych-badge{background:#a8d4c316;color:#a8d4c3;border-color:#a8d4c32e}
+ .mobile-app-home__service strong{font-size:.86rem;margin-top:9px}
+ .mobile-app-home__service small,.mobile-app-home__psych small{color:#aabdb4;font-size:.72rem}
+ .mobile-app-home__psych{border-radius:16px;padding:12px 14px}
+ .mobile-app-home__psych small{white-space:normal}
+ .mobile-app-home__proof{padding:16px 0 0;font-size:.69rem;color:#b2c3bb;gap:7px 12px}
+ .mobile-app-home__proof strong{color:#e1f2d8;font-size:.71rem}
+ .mobile-app-home__stores{margin-top:19px;padding-top:16px;border-top:1px solid #ffffff19;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .mobile-app-home__stores-label{flex-basis:100%;color:#b4c8bf;font-size:.75rem}
+ .mobile-app-home__stores .store-badge-link img{height:37px;width:auto}
+ .mobile-app-home__stores .js-app-link img{height:49px;margin:-6px}
+ .trustbar__in{display:flex;justify-content:center;gap:0;padding:5px 0}
+ .trustbar .trust{border:0;padding:6px 9px;font-size:.7rem}
+}
 </style>
 </head>
 <body>
@@ -569,9 +610,14 @@
   </a>
 
   <div class="mobile-app-home__proof">
-    <strong>★★★★★ 5,0</strong>
+    <strong>★ 5,0 na App Store</strong>
     <span>+3.000 atendimentos</span>
     <span>Médicos com CRM ativo</span>
+  </div>
+  <div class="mobile-app-home__stores">
+    <span class="mobile-app-home__stores-label">Prefere usar o aplicativo?</span>
+    <a class="store-badge-link js-app-store-link" data-placement="mobile_hero" href="https://apps.apple.com/br/app/id6803718849" target="_blank" rel="noopener"><img src="/assets/store-badges/app-store.svg" alt="Baixar na App Store"></a>
+    <a class="store-badge-link js-app-link" data-placement="mobile_hero" href="https://play.google.com/store/apps/details?id=com.consultaja24h.app" target="_blank" rel="noopener"><img src="/assets/store-badges/google-play.png" alt="Disponível no Google Play"></a>
   </div>
 </div>
       <video class="hero__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
