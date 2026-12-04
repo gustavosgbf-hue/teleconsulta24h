@@ -16,7 +16,7 @@
   function gravar(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
   function chaveDe(id) { return id ? ler(PREFIXO + id) : ''; }
   function salvarChave(id, k) {
-    if (/^\d+$/.test(String(id || '')) && /^[A-Za-z0-9_-]{20,100}$/.test(String(k || ''))) gravar(PREFIXO + id, k);
+    if (/^-?\d+$/.test(String(id || '')) && /^[A-Za-z0-9_-]{20,100}$/.test(String(k || ''))) gravar(PREFIXO + id, k);
   }
 
   try {
@@ -30,7 +30,7 @@
   } catch (e) {}
 
   function idDaUrl(u) {
-    var r = String(u).match(/\/api\/(?:chat|atendimento\/status)\/(\d+)/);
+    var r = String(u).match(/\/api\/(?:chat|atendimento\/status)\/(-?\d+)/);
     return r ? r[1] : '';
   }
   function idDoCorpo(b) {
