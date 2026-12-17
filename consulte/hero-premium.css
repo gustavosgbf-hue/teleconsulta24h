@@ -100,3 +100,17 @@
 .hero__copy>*{animation:none!important}
 .hero__store-block{order:7}
 @media(max-width:760px){.hero{min-height:0;padding:24px 18px 30px}.hero__layout{display:flex;flex-direction:column;gap:20px;max-width:420px}.hero__copy{width:100%;align-items:center}.hero__h1{font-size:clamp(2rem,8.5vw,2.65rem);line-height:1.08;margin-bottom:10px}.hero__sub{font-size:.93rem}.hero__pricing{margin-top:15px}.hero__media{width:100%;aspect-ratio:16/9;max-height:180px;border-radius:16px}.hero__static{object-position:center 35%}#heroCTA{margin-top:12px;min-height:54px}#heroSecurity{margin-top:8px!important}}
+/* Editorial system from the CJ24 store creative */
+.hero{background:#002017;padding:48px 24px 54px}
+.hero__layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;max-width:1080px}
+.hero__h1,.hero__h1 em{font-family:Outfit,sans-serif!important;font-weight:800!important;letter-spacing:-.06em;line-height:1.02;font-style:normal!important}
+.hero__h1{color:#fffefa;font-size:clamp(3rem,5vw,4.6rem)}
+.hero__h1 em{color:#b4e05a;-webkit-text-fill-color:#b4e05a}
+.hero__sub{color:#e0e8df!important;max-width:410px;font-size:1.05rem}
+.hero__media{aspect-ratio:4/5;border-radius:4px 72px 4px 4px;max-height:510px;background:#00251b}
+.hero__static{object-position:52% 50%}
+#heroCTA{background:#b4e05a;color:#002017;border-radius:10px;font-weight:800}
+.hero__pricing-value{color:#fffefa;font-weight:800}
+.hero__pricing-note{color:#c1d3c7}
+#heroReviewProof{color:#d7e5da!important}
+@media(max-width:760px){.hero{padding:25px 20px 28px}.hero__layout{gap:22px}.hero__copy{align-items:flex-start;text-align:left}.hero__h1{font-size:clamp(2.65rem,11vw,3.5rem);text-align:left;margin:0 0 12px;max-width:100%}.hero__sub{text-align:left;margin:0;max-width:100%;font-size:1rem}.hero__pricing{margin:18px 0 0;justify-content:flex-start}#heroCTA{margin:13px 0 0;max-width:none}#heroReviewProof{margin:12px 0 0!important;justify-content:flex-start!important}.hero__media{aspect-ratio:2/1;max-height:190px;border-radius:4px 38px 4px 4px}.hero__static{object-position:52% 42%}.hero__store-block{align-self:center}#heroPriceAnchor{margin:12px 0 0}#heroSecurity{text-align:left!important;margin:8px 0 0!important}}
