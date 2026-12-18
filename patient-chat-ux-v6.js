@@ -91,6 +91,22 @@
     msgs.insertBefore(c,msgs.firstChild);
   }
   function removeDocumentCTA(){document.querySelectorAll('.cj-doc-cta-v6').forEach(function(c){c.remove()})}
+  /* Teste A/B do texto do cartão do app no fim da consulta (mesma aparência; só muda o texto).
+     Metade dos atendimentos (id par) vê a mensagem dos documentos; a outra metade, o texto atual.
+     Dentro do app nada muda. O retorno de cada grupo em 30 dias é medido no backend pelo atendimento. */
+  var END_TEXTOS={
+    atual:{titulo:'Leve a ConsultaJá24h no celular.',sub:'Baixe o app para acessar consultas e documentos com mais facilidade.'},
+    documentos:{titulo:'Seus documentos ficam salvos no app.',sub:'Baixe para acessar receitas e atestados quando precisar.'}
+  };
+  function endAtendimentoId(){var n=Number(window.atendimentoId);return Number.isSafeInteger(n)&&n>0?n:0}
+  function endVariante(aid){if(isNativeApp()||!aid)return 'atual';return aid%2===0?'documentos':'atual'}
+  function endPlataforma(){return isIOS()?'ios':isAndroid()?'android':'desktop'}
+  function endFunil(evento,aid,variante,loja){
+    if(isNativeApp()||!aid)return;
+    try{var meta={variante:variante,atendimento_id:String(aid),plataforma:endPlataforma()};if(loja)meta.loja=loja;
+      fetch('https://triagem-api.onrender.com/api/funil/evento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({modulo:'consulta',evento:evento,pagina:location.pathname,metadata:meta}),keepalive:true}).catch(function(){})}catch(e){}
+  }
+  function endViewOnce(aid,variante){if(!aid)return;var k='cj_end_app_card_view_'+aid;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}endFunil('app_card_view',aid,variante)}
   function mountEndCTA(){
     var screen=q('#s-encerrado');var host=q('#s-encerrado .enc-content');if(!screen||!host)return;
     var existing=q('.cj-end-cta-v6',host);
@@ -98,10 +114,12 @@
     if(!eligible){if(existing)existing.remove();if(host.classList.contains('has-end-actions'))host.classList.remove('has-end-actions');return}
     if(existing)return;
     host.classList.add('has-end-actions');
-    var c=document.createElement('section');c.className='cj-end-cta-v6 is-app';
-    c.innerHTML='<div class="cj-end-cta-v6__apphead"><img src="/icon-192.png" alt=""><div><div class="cj-end-cta-v6__eyebrow">APP CONSULTAJÁ24H</div><div class="cj-end-cta-v6__title">Leve a ConsultaJá24h no celular.</div></div></div><div class="cj-end-cta-v6__sub">Baixe o app para acessar consultas e documentos com mais facilidade.</div><div class="cj-end-store-row" aria-label="Baixe o aplicativo ConsultaJá24h"><a class="cj-end-store-badge" data-end="apple" href="'+APP_STORE_URL+'" target="_blank" rel="noopener" aria-label="Baixar ConsultaJá24h na App Store"><img src="/assets/store-badges/app-store.svg" alt="Baixar na App Store"></a><a class="cj-end-store-badge" data-end="play" href="'+PLAY_STORE_URL+'" target="_blank" rel="noopener" aria-label="Baixar ConsultaJá24h no Google Play"><img src="/assets/store-badges/google-play.png" alt="Disponível no Google Play"></a></div>'+(hasToken()?'<div class="cj-end-cta-v6__actions"><button type="button" class="cj-end-cta-v6__btn" data-end="area">Abrir minha área</button></div>':'');
-    c.addEventListener('click',function(e){var b=e.target.closest('[data-end]');if(!b)return;var k=b.getAttribute('data-end');if(k==='play'){trackAppDownload('pos_consulta','google');return}if(k==='apple'){trackAppDownload('pos_consulta','apple');return}if(k==='area')activateAccess();else go('/consulta/?utm_source=pos_consulta&utm_medium=owned&utm_campaign=nova_consulta')});
+    var aid=endAtendimentoId();var variante=endVariante(aid);var txt=END_TEXTOS[variante];
+    var c=document.createElement('section');c.className='cj-end-cta-v6 is-app';c.setAttribute('data-variante',variante);
+    c.innerHTML='<div class="cj-end-cta-v6__apphead"><img src="/icon-192.png" alt=""><div><div class="cj-end-cta-v6__eyebrow">APP CONSULTAJÁ24H</div><div class="cj-end-cta-v6__title">'+esc(txt.titulo)+'</div></div></div><div class="cj-end-cta-v6__sub">'+esc(txt.sub)+'</div><div class="cj-end-store-row" aria-label="Baixe o aplicativo ConsultaJá24h"><a class="cj-end-store-badge" data-end="apple" href="'+APP_STORE_URL+'" target="_blank" rel="noopener" aria-label="Baixar ConsultaJá24h na App Store"><img src="/assets/store-badges/app-store.svg" alt="Baixar na App Store"></a><a class="cj-end-store-badge" data-end="play" href="'+PLAY_STORE_URL+'" target="_blank" rel="noopener" aria-label="Baixar ConsultaJá24h no Google Play"><img src="/assets/store-badges/google-play.png" alt="Disponível no Google Play"></a></div>'+(hasToken()?'<div class="cj-end-cta-v6__actions"><button type="button" class="cj-end-cta-v6__btn" data-end="area">Abrir minha área</button></div>':'');
+    c.addEventListener('click',function(e){var b=e.target.closest('[data-end]');if(!b)return;var k=b.getAttribute('data-end');if(k==='play'){trackAppDownload('pos_consulta','google');endFunil('app_card_click',aid,variante,'google');return}if(k==='apple'){trackAppDownload('pos_consulta','apple');endFunil('app_card_click',aid,variante,'apple');return}if(k==='area')activateAccess();else go('/consulta/?utm_source=pos_consulta&utm_medium=owned&utm_campaign=nova_consulta')});
     var docs=q('#encerrado-documentos',host);if(docs&&docs.nextSibling)host.insertBefore(c,docs.nextSibling);else host.appendChild(c);
+    endViewOnce(aid,variante);
   }
   function sync(){mountLivebar();mountLiveAppCTA();removeDocumentCTA();mountEndCTA()}
   mountEndAppStyle();
