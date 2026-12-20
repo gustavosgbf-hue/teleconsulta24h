@@ -1,0 +1,30 @@
+
+/* CJ24 clinical test only: negative consultation and cj_teste=1 */
+@font-face{font-family:CJTestOutfit;src:url('fonts/Outfit_400Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:CJTestOutfit;src:url('fonts/Outfit_600SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:CJTestOutfit;src:url('fonts/Outfit_800ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+html.cj-clinical-test body{font-family:CJTestOutfit,Outfit,sans-serif!important}
+html.cj-clinical-test .nav{height:64px!important;background:#102c21!important;padding:0 24px!important;border:0!important}
+html.cj-clinical-test .nav__brand,html.cj-clinical-test .nav__brand span{font-family:CJTestOutfit,Outfit,sans-serif!important;font-style:normal!important;font-weight:800!important;font-size:21px!important;letter-spacing:-.045em!important}
+html.cj-clinical-test .nav__brand .c2{color:#9ad88c!important;-webkit-text-fill-color:#9ad88c!important;background:none!important}
+html.cj-clinical-test .nav__brand .tag24{color:#c5d7cb!important;-webkit-text-fill-color:#c5d7cb!important;font-size:13px!important}
+html.cj-clinical-test .nav__brand>.live-dot{display:none!important}
+html.cj-clinical-test #nav-step{color:#c5d7cb!important;font-size:11px!important;letter-spacing:0!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active){top:64px!important;background:#f2f5f2!important;color:#14251e!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) .s-inner{width:100%!important;max-width:none!important;min-height:0!important;padding:32px 20px!important;justify-content:center!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) .espera-box{max-width:540px!important;background:#fff!important;color:#14251e!important;border:1px solid #dce6de!important;border-radius:28px!important;padding:32px!important;box-shadow:0 12px 50px #153c2210!important;text-align:left!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) .espera-anim{width:60px!important;height:60px!important;margin:0 0 20px!important;background:#e6f1e8!important;border:0!important;display:grid!important;place-items:center!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) .espera-anim:before{display:none!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) .espera-anim:after{inset:16px!important;border:2px solid #afd1bc!important;border-top-color:#17684d!important;animation:cjTestSpin 1s linear infinite!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) #esperaIcon{display:none!important}
+@keyframes cjTestSpin{to{transform:rotate(360deg)}}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) .espera-titulo{font-family:CJTestOutfit,Outfit,sans-serif!important;font-size:28px!important;line-height:1.15!important;font-weight:800!important;color:#14251e!important;margin-bottom:12px!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) .espera-sub{color:#465c50!important;font-size:16px!important;line-height:1.55!important;max-width:none!important;margin-bottom:16px!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) .espera-status{color:#5b7063!important;font-size:13px!important;margin:12px 0!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) #aviso-horario-espera,html.cj-clinical-test #s-espera:not(.cj-consult-active) #esperaDemora,html.cj-clinical-test #s-espera:not(.cj-consult-active) #esperaFila{background:#edf5ef!important;color:#284c38!important;border:1px solid #d9e9dd!important;border-radius:12px!important;font-size:14px!important;padding:13px 15px!important;text-align:left!important}
+html.cj-clinical-test #s-espera #cjAccessCard,html.cj-clinical-test #s-espera #cjContinuity,html.cj-clinical-test #s-espera button[onclick="confirmarSairConsulta()"]{display:none!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) .cj-return-link{margin:18px 0 0!important;color:#17684d!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) .cj-return-link button{font:600 14px CJTestOutfit,Outfit,sans-serif!important;color:#17684d!important;padding:10px 0!important}
+html.cj-clinical-test #s-espera:not(.cj-consult-active) .cj-return-link svg{opacity:1!important;color:#17684d!important}
+@media(max-width:520px){html.cj-clinical-test #s-espera:not(.cj-consult-active) .espera-box{padding:24px!important;border-radius:22px!important}html.cj-clinical-test .nav{padding:0 15px!important}html.cj-clinical-test #s-espera:not(.cj-consult-active) .s-inner{padding:18px 14px!important;justify-content:flex-start!important}}
+@media(prefers-reduced-motion:reduce){html.cj-clinical-test #s-espera:not(.cj-consult-active) .espera-anim:after{animation:none!important}}

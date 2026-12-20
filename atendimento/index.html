@@ -4,7 +4,7 @@
    Só age nesse caso: bloqueia Google Ads/GTM/Meta e chamadas que gerariam notificações, cobranças ou contas reais,
    isola a sessão local e mostra um selo discreto. Pacientes reais não são afetados. */
 !function(w,d){try{var q=new URLSearchParams(w.location.search),id=q.get('consulta')||'';if(q.get('cj_teste')!=='1'||!/^-\d{1,15}$/.test(id))return;
-w.__cjModoTeste=true;
+w.__cjModoTeste=true;d.documentElement.classList.add('cj-clinical-test');
 ['AW-17964942771','GT-M6QMH9CH','GTM-NN2WKSD6'].forEach(function(t){w['ga-disable-'+t]=true;});
 var dl=[];Object.defineProperty(dl,'push',{value:function(){return 0;},writable:false,configurable:false});
 Object.defineProperty(w,'dataLayer',{get:function(){return dl;},set:function(){},configurable:false});
@@ -533,6 +533,7 @@ body{font-family:'Outfit',sans-serif;background:#060d0b;color:rgba(255,255,255,.
 </style>
 <link rel="stylesheet" href="/patient-experience-v3.css?v=3">
 <link rel="stylesheet" href="/patient-visual-1116.css?v=14">
+<link rel="stylesheet" href="/atendimento/clinical-test-refinement.css?v=1">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -2983,7 +2984,7 @@ function cjAtivarPushPaciente(){cjRegistrarPushPaciente(true)}window.cjAtivarPus
   sync();
 })();
 </script>
-<script src="/patient-experience-v3.js?v=4"></script>
+<script src="/patient-experience-v3.js?v=5"></script>
 <script src="/patient-chat-ux-v6.js?v=retention-v8-6"></script>
 <script src="/patient-visual-1116.js?v=8"></script>
 </body>
