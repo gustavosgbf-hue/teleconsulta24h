@@ -138,7 +138,7 @@
     var g=q('#btn-avaliar-google',host);
     if(g&&!g.getAttribute('data-cjv')){
       g.setAttribute('data-cjv','1');g.setAttribute('rel','noopener noreferrer');g.setAttribute('target','_blank');
-      g.innerHTML='<span class="cjv-gmark">'+GSVG+'</span><span class="cjv-gtxt"><b>Avalie no Google</b><small>Leva menos de 1 minuto</small></span><span class="cjv-open" aria-hidden="true">Avaliar</span>';
+      g.innerHTML='<span class="cjv-gmark">'+GSVG+'</span><span class="cjv-gtxt"><b>Avalie no Google</b><small>Compartilhe sua experiência (opcional)</small></span><span class="cjv-open" aria-hidden="true">Avaliar</span>';
       g.addEventListener('click',function(e){
         if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
         if(!window.matchMedia('(min-width: 761px) and (pointer: fine)').matches)return;

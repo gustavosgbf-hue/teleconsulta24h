@@ -966,11 +966,11 @@ body{font-family:'Outfit',sans-serif;background:#060d0b;color:rgba(255,255,255,.
                font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;
                cursor:pointer;text-decoration:none;box-shadow:0 6px 24px rgba(180,224,90,.26);margin-bottom:14px">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        Avaliar no Google
+        Avaliar a ConsultaJá24h no Google
       </a>
       <div>
         <button onclick="novaConsulta()" style="background:none;border:none;color:rgba(255,255,255,.28);font-size:.76rem;font-family:'Outfit',sans-serif;cursor:pointer;padding:4px 0">
-          Pular e iniciar nova consulta
+          Iniciar nova consulta
         </button>
       </div>
       <div style="margin-top:16px;font-size:.68rem;color:rgba(255,255,255,.18)">ConsultaJá24h · Atendimento médico online 24h</div>
@@ -981,7 +981,7 @@ body{font-family:'Outfit',sans-serif;background:#060d0b;color:rgba(255,255,255,.
 <script>
 // ─── GLOBALS ────────────────────────────────────────────────────────────────
 var API = 'https://triagem-api.onrender.com';
-var mostrarAvaliacaoGoogleEncerrada = false;
+
 
 // ─── EVENTOS DE FUNIL DA TRIAGEM ────────────────────────────────────────────
 // A conversão de compra fica centralizada em /confirmado. Aqui medimos apenas uso
@@ -2344,7 +2344,6 @@ function ativarLinkMeet(link){
   document.getElementById('meetAguardando').style.display='none';
 }
 function encerrarConsultaPaciente(atendimento){
-  mostrarAvaliacaoGoogleEncerrada=!!(atendimento&&atendimento.mostrar_avaliacao_google===true);
   setFlowState('final');
   chatAtivo=false; clearInterval(chatPoller); clearInterval(meetPoller); clearInterval(encerradoPoller);
   var inp=document.getElementById('chatInputPaciente'); var sendBtn=document.getElementById('chatSendBtn');
@@ -2387,17 +2386,15 @@ async function carregarDocumentosEncerrados(){
   }catch(e){}
 }
 function mostrarTelaEncerrado(atendimento){
-  mostrarAvaliacaoGoogleEncerrada=!!(atendimento&&atendimento.mostrar_avaliacao_google===true);
   setFlowState('final');
   showScreen('encerrado');
   setNavLabel('CONSULTA ENCERRADA');
   var btnAvaliacao=document.getElementById('btn-avaliar-google');
-  if(btnAvaliacao) btnAvaliacao.style.display=mostrarAvaliacaoGoogleEncerrada?'inline-flex':'none';
-  document.getElementById('encerrado-icon').textContent=mostrarAvaliacaoGoogleEncerrada?'⭐':'✓';
-  document.getElementById('encerrado-titulo').textContent=mostrarAvaliacaoGoogleEncerrada?'Como foi sua consulta?':'Consulta encerrada';
-  document.getElementById('encerrado-sub').textContent=mostrarAvaliacaoGoogleEncerrada
-    ? 'Sua avaliação ajuda outras pessoas a encontrarem atendimento médico online com confiança.'
-    : 'Seus documentos continuam disponíveis abaixo.';
+  var consultaConcluida=!!(atendimento&&atendimento.status==='encerrado'&&atendimento.pagamento_status==='confirmado');
+  if(btnAvaliacao) btnAvaliacao.style.display=consultaConcluida?'inline-flex':'none';
+  document.getElementById('encerrado-icon').textContent='✓';
+  document.getElementById('encerrado-titulo').textContent='Consulta encerrada';
+  document.getElementById('encerrado-sub').textContent='Seus documentos continuam disponíveis abaixo.';
   carregarDocumentosEncerrados();
 }
 function mostrarPagamentoCancelado(){
@@ -2409,6 +2406,8 @@ function mostrarPagamentoCancelado(){
   document.getElementById('encerrado-sub').innerHTML='Não conseguimos validar seu pagamento.<br>Gere um novo PIX para continuar.';
   var docsEncerrado=document.getElementById('encerrado-documentos');
   if(docsEncerrado) docsEncerrado.classList.remove('show');
+  var btnAvaliacao=document.getElementById('btn-avaliar-google');
+  if(btnAvaliacao) btnAvaliacao.style.display='none';
   limparSessao();
 }
 
