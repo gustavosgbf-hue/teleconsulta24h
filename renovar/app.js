@@ -24,6 +24,18 @@ async function load(){
  }catch(e){$('status').textContent=e.message;}
 }
 $('reload').onclick=load;
-$('next').onclick=()=>{if(selected===null)return;$('history').hidden=true;$('preview').hidden=false;};
-$('back').onclick=()=>{$('preview').hidden=true;$('history').hidden=false;};
+$('next').onclick=async()=>{
+ if(selected===null)return;
+ $('next').disabled=true;$('status').textContent='Recuperando pedido…';
+ try{
+ const r=await fetch('https://triagem-api.onrender.com/api/paciente/smart-renewal/history/'+encodeURIComponent(selected),{headers:{Authorization:'Bearer '+localStorage.getItem('cj_paciente_token')},cache:'no-store',referrerPolicy:'no-referrer'});
+ if(!r.ok)throw Error('Não foi possível recuperar o pedido.');
+ const d=await r.json();if(!d.ok||!d.pedido)throw Error('Pedido indisponível.');
+ $('previous').textContent='Medicações informadas anteriormente: '+(d.pedido.medicacoes||'Não disponível');
+ $('document').textContent=d.pedido.document_available?'Receita anterior localizada; adequação ainda precisa ser avaliada.':'Será necessário anexar documentação.';
+ for(const input of $('preview').querySelectorAll('input'))input.checked=false;
+ $('history').hidden=true;$('preview').hidden=false;$('status').textContent='';
+ }catch(e){$('status').textContent=e.message;}finally{$('next').disabled=false;}
+};
+$('back').onclick=()=>{$('previous').textContent='';$('document').textContent='';for(const input of $('preview').querySelectorAll('input'))input.checked=false;$('preview').hidden=true;$('history').hidden=false;};
 load();
