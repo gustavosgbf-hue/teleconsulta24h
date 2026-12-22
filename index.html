@@ -12,7 +12,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17964942771"></script>
   <script>
@@ -554,6 +554,25 @@
  .trustbar .trust{border:0;padding:6px 9px;font-size:.7rem}
 }
 </style>
+<style id="cj24-home-polish-2212">
+.hero__content h1,.hero .mobile-app-home__title{font-family:Outfit,Manrope,system-ui,sans-serif;letter-spacing:-.04em}
+.hero__actions .home-consult-cta{min-height:54px;border-radius:14px;font-weight:700}
+.hero__app-label{font-weight:600;line-height:1.5}
+@media(max-width:680px){
+.hero .mobile-app-home__title{font-weight:650}
+.mobile-app-home__primary{padding:18px;border-radius:20px;background:linear-gradient(145deg,#18392e,#10241e)}
+.mobile-app-home__primary b{background:#b5e5c9;color:#10291f;font-family:Outfit,Manrope,sans-serif;font-size:1rem;font-weight:600;min-height:52px}
+.mobile-app-home__stores{padding:16px;margin-top:16px;border:1px solid #a8d4c32e;border-radius:18px;background:#ffffff06;gap:12px}
+.mobile-app-home__stores-label{display:flex;align-items:center;gap:12px}
+.mobile-app-home__stores-label img{border-radius:12px;flex:none}
+.mobile-app-home__stores-label strong{display:block;color:#f5f7f5;font:600 1rem Outfit,Manrope,sans-serif}
+.mobile-app-home__stores-label small{display:block;color:#b4c8bf;font-size:.76rem;margin-top:3px}
+.mobile-app-home__stores .store-badge-link{min-height:48px}
+.mobile-app-home__stores .js-app-link img{height:58px;margin:-7px}
+.mobile-app-home__stores .js-app-store-link img{height:44px}
+}
+@media(prefers-reduced-motion:reduce){.store-badge-link,.home-consult-cta{transition:none!important}}
+</style>
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NN2WKSD6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -585,7 +604,7 @@
       <span class="mobile-app-home__arrow">›</span>
     </div>
     <strong>Consulta médica agora</strong>
-    <span>Por chat, direto pelo celular. Sem precisar agendar.</span>
+    <span>Por chat, direto pelo celular. Sem agendar ou baixar o app.</span>
     <div class="mobile-app-home__price"><strong>R$ 49,90</strong><small>Por consulta · sem mensalidade</small></div>
     <b>Iniciar consulta agora</b>
   </a>
@@ -615,7 +634,7 @@
     <span>Médicos com CRM ativo</span>
   </div>
   <div class="mobile-app-home__stores">
-    <span class="mobile-app-home__stores-label">Prefere usar o aplicativo?</span>
+    <div class="mobile-app-home__stores-label"><img src="/assets/app-icon-ja.png" width="44" height="44" alt="" loading="lazy"><span><strong>ConsultaJá24h no seu celular</strong><small>Baixe grátis. Consulte quando precisar.</small></span></div>
     <a class="store-badge-link js-app-store-link" data-placement="mobile_hero" href="https://apps.apple.com/br/app/id6803718849" target="_blank" rel="noopener"><img src="/assets/store-badges/app-store.svg" alt="Baixar na App Store"></a>
     <a class="store-badge-link js-app-link" data-placement="mobile_hero" href="https://play.google.com/store/apps/details?id=com.consultaja24h.app" target="_blank" rel="noopener"><img src="/assets/store-badges/google-play.png" alt="Disponível no Google Play"></a>
   </div>
@@ -631,7 +650,7 @@
           <div class="hero__price"><strong>R$ 49,90</strong><span>Por consulta · sem mensalidade</span></div>
           <div class="hero__actions">
             <a class="home-consult-cta js-web-link" href="/consulta/" data-placement="hero">Iniciar consulta agora <span aria-hidden="true">→</span></a>
-            <div class="hero__app-label">Prefere usar o aplicativo?</div>
+            <div class="hero__app-label">Baixe grátis e tenha a ConsultaJá24h sempre à mão.</div>
             <a class="store-badge-link js-app-store-link" data-placement="hero" href="https://apps.apple.com/br/app/id6803718849" target="_blank" rel="noopener"><img src="/assets/store-badges/app-store.svg" alt="Baixar na App Store"></a>
             <a class="store-badge-link js-app-link" data-placement="hero" href="https://play.google.com/store/apps/details?id=com.consultaja24h.app" target="_blank" rel="noopener"><img src="/assets/store-badges/google-play.png" alt="Disponível no Google Play"></a>
             <div class="desktop-qr"><img src="/assets/qr-consultaja-links.svg" width="92" height="92" alt="QR code para baixar o app"><span>Aponte a câmera do celular para baixar</span></div>
@@ -692,7 +711,7 @@
           <article class="step">
             <div class="step__num">02</div>
             <h3>Entre na sua conta</h3>
-            <p>Acesse seus atendimentos e escolha entre chat quando precisar consultar.</p>
+            <p>Acesse seus atendimentos e converse com um médico quando precisar.</p>
           </article>
           <article class="step">
             <div class="step__num">03</div>
@@ -1005,7 +1024,7 @@
    host.classList.add('open');document.body.style.overflow='hidden';
    loader.textContent='Abrindo atendimento seguro…';
    loader.classList.remove('hidden');fallback.classList.remove('show');
-   frame.onload=function(){try{var doc=frame.contentDocument;if(!doc||!doc.documentElement.classList.contains('cj-embedded-checkout'))return;var style=doc.createElement('style');style.textContent='html.cj-embedded-checkout #moOverlay{align-items:stretch!important;background:#0d1715!important} html.cj-embedded-checkout #moBox{--g1:#9fd2bf;--g2:#1b8f68;--cp-mint:#9fd2bf;--cp-cream:#f5f7f5;--cp-soft:#c3d2cb;--cp-faint:#9eafa6;--cp-line:rgba(159,210,191,.18);max-width:none!important;max-height:100%!important;border:0!important;border-radius:0!important;flex:1!important;background:#0d1715!important;color:#f5f7f5!important;box-shadow:none!important;font-family:Manrope,system-ui,sans-serif!important} #moBox button,#moBox input,#moBox select,#moBox textarea{font-family:inherit!important} #moBox #moContextPill{display:none!important} #moBox .mo-head{background:#0d1715!important;border-color:rgba(159,210,191,.15)!important} #moBox .mo-head h3{color:#f5f7f5!important} #moBox .mcta,#moBox #moStep2 .mcta{background:#157a59!important;color:#fff!important;box-shadow:none!important;border-radius:12px!important} #moBox .mcta:hover:not(:disabled){background:#126a4d!important} #moBox #moResumoPreco,#moBox #moPagamentoPreco{color:#9fd2bf!important} #moBox [style*=\'180,224,90\'],#moBox [style*=\'180, 224, 90\']{background:rgba(159,210,191,.07)!important;border-color:rgba(159,210,191,.19)!important} #moBox [style*=\'#b4e05a\'],#moBox [style*=\'#b4e05a\'] svg{color:#9fd2bf!important} #moBox .mtab.pix,#moBox .mtab.card{background:#e6f2ed!important;border-color:#9fd2bf!important;color:#0c6448!important} #moBox input:focus,#moBox textarea:focus{border-color:#9fd2bf!important;outline-color:#9fd2bf!important} #moBox input::placeholder,#moBox textarea::placeholder{color:#91a39a!important} #moBox .mo-x{color:#c3d2cb!important;background:#1a2a24!important} ';doc.head.appendChild(style);var font=doc.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap';doc.head.appendChild(font);}catch(e){}};
+   frame.onload=function(){try{var doc=frame.contentDocument;if(!doc||!doc.documentElement.classList.contains('cj-embedded-checkout'))return;var style=doc.createElement('style');style.textContent='html.cj-embedded-checkout #moOverlay{align-items:stretch!important;background:#0d1715!important} html.cj-embedded-checkout #moBox{--g1:#9fd2bf;--g2:#1b8f68;--cp-mint:#9fd2bf;--cp-cream:#f5f7f5;--cp-soft:#c3d2cb;--cp-faint:#9eafa6;--cp-line:rgba(159,210,191,.18);max-width:none!important;max-height:100%!important;border:0!important;border-radius:0!important;flex:1!important;background:#0d1715!important;color:#f5f7f5!important;box-shadow:none!important;font-family:Manrope,system-ui,sans-serif!important} #moBox button,#moBox input,#moBox select,#moBox textarea{font-family:inherit!important} #moBox #moContextPill{display:none!important} #moBox .mo-head{background:#0d1715!important;border-color:rgba(159,210,191,.15)!important} #moBox .mo-head h3{color:#f5f7f5!important} #moBox .mcta,#moBox #moStep2 .mcta{background:#157a59!important;color:#fff!important;box-shadow:none!important;border-radius:12px!important} #moBox .mcta:hover:not(:disabled){background:#126a4d!important} #moBox #moResumoPreco,#moBox #moPagamentoPreco{color:#9fd2bf!important} #moBox [style*=\'180,224,90\'],#moBox [style*=\'180, 224, 90\']{background:rgba(159,210,191,.07)!important;border-color:rgba(159,210,191,.19)!important} #moBox [style*=\'#b4e05a\'],#moBox [style*=\'#b4e05a\'] svg{color:#9fd2bf!important} #moBox .mtab.pix,#moBox .mtab.card{background:#e6f2ed!important;border-color:#9fd2bf!important;color:#0c6448!important} #moBox input:focus,#moBox textarea:focus{border-color:#9fd2bf!important;outline-color:#9fd2bf!important} #moBox input::placeholder,#moBox textarea::placeholder{color:#91a39a!important} #moBox .mo-x{color:#c3d2cb!important;background:#1a2a24!important} ';doc.head.appendChild(style);var font=doc.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap';doc.head.appendChild(font);}catch(e){}};
    frame.src=url.toString();
    loadingTimer=setTimeout(function(){fallback.classList.add('show')},12000);
  });});
