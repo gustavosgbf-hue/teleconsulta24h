@@ -573,6 +573,19 @@
 }
 @media(prefers-reduced-motion:reduce){.store-badge-link,.home-consult-cta{transition:none!important}}
 </style>
+<style id="cj24-install-demo-styles">
+  .cj24-install-demo{position:relative;margin:0;max-width:280px;width:100%;justify-self:center;align-self:center}
+  .cj24-install-demo video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:20px;background:#0b1e18;border:1px solid #a8d4c32b;box-shadow:0 12px 38px #0003}
+  .cj24-install-demo__toggle{position:absolute;right:8px;bottom:8px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #c8e8d755;border-radius:50%;background:#07100fdb;color:#effaf3;cursor:pointer}.cj24-install-demo__toggle[hidden]{display:none}.cj24-install-demo__toggle svg{width:15px;height:15px;fill:currentColor}
+  .cj24-install-demo__toggle:focus-visible{outline:2px solid #b5e5c9;outline-offset:2px}
+  .cj24-install-demo--mobile{display:none}
+  @media(max-width:680px){
+    .cj24-install-demo--mobile{display:block;flex:0 0 100%;max-width:244px;margin:2px auto 0}
+    .cj24-install-demo--mobile video{border-radius:16px}
+    .cj24-install-demo--desktop{display:none}
+    .app-band .app-grid{display:block}
+  }
+</style>
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NN2WKSD6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -637,6 +650,13 @@
     <div class="mobile-app-home__stores-label"><img src="/assets/app-icon-ja.png" width="44" height="44" alt="" loading="lazy"><span><strong>ConsultaJá24h no seu celular</strong><small>Baixe grátis. Consulte quando precisar.</small></span></div>
     <a class="store-badge-link js-app-store-link" data-placement="mobile_hero" href="https://apps.apple.com/br/app/id6803718849" target="_blank" rel="noopener"><img src="/assets/store-badges/app-store.svg" alt="Baixar na App Store"></a>
     <a class="store-badge-link js-app-link" data-placement="mobile_hero" href="https://play.google.com/store/apps/details?id=com.consultaja24h.app" target="_blank" rel="noopener"><img src="/assets/store-badges/google-play.png" alt="Disponível no Google Play"></a>
+    <figure class="cj24-install-demo cj24-install-demo--mobile" aria-label="Demonstração ilustrativa de instalação e abertura do aplicativo">
+  <video muted loop playsinline preload="none" width="720" height="900" poster="/assets/media/consultaja24h-instalar-app.jpg" aria-label="Demonstração ilustrativa de como instalar e abrir o app">
+    <source data-src="/assets/media/consultaja24h-instalar-app.webm" type="video/webm">
+    <source data-src="/assets/media/consultaja24h-instalar-app.mp4" type="video/mp4">
+  </video>
+  <button type="button" class="cj24-install-demo__toggle" aria-label="Reproduzir demonstração" title="Reproduzir demonstração" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l12 7-12 7z"/></svg></button>
+</figure>
   </div>
 </div>
       <video class="hero__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
@@ -722,11 +742,19 @@
       </div>
     </section>
 
-    <section class="app-band" id="app-telas"><div class="wrap">
-      <div class="section-kicker">ConsultaJá24h no app</div>
-      <h2 class="section-title">Seu cuidado também pelo aplicativo.</h2>
-      <p class="section-lead">Consulte por chat, tenha seus documentos disponíveis quando indicados pelo médico e acompanhe o histórico das consultas.</p>
-      <!-- Inserir carrossel com as três capturas reais do aplicativo após recebê-las da conta de demonstração. -->
+    <section class="app-band" id="app-telas"><div class="wrap app-grid">
+      <div>
+        <div class="section-kicker">ConsultaJá24h no app</div>
+        <h2 class="section-title">Seu cuidado também pelo aplicativo.</h2>
+        <p class="section-lead">Consulte por chat, tenha seus documentos disponíveis quando indicados pelo médico e acompanhe o histórico das consultas.</p>
+      </div>
+      <figure class="cj24-install-demo cj24-install-demo--desktop" aria-label="Demonstração ilustrativa de instalação e abertura do aplicativo">
+  <video muted loop playsinline preload="none" width="720" height="900" poster="/assets/media/consultaja24h-instalar-app.jpg" aria-label="Demonstração ilustrativa de como instalar e abrir o app">
+    <source data-src="/assets/media/consultaja24h-instalar-app.webm" type="video/webm">
+    <source data-src="/assets/media/consultaja24h-instalar-app.mp4" type="video/mp4">
+  </video>
+  <button type="button" class="cj24-install-demo__toggle" aria-label="Reproduzir demonstração" title="Reproduzir demonstração" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l12 7-12 7z"/></svg></button>
+</figure>
     </div></section>
 
     <section id="duvidas" class="faq">
@@ -1047,6 +1075,51 @@
    // Use the checkout's own close handler to preserve abandon/recovery prompts.
    try{frame.contentWindow.moFechar()}catch(err){}
  }});
+})();
+</script>
+<script id="cj24-install-demo-script">
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var saveData=!!(navigator.connection&&navigator.connection.saveData);
+  document.querySelectorAll('.cj24-install-demo').forEach(function(card){
+    var video=card.querySelector('video'), button=card.querySelector('button');
+    var userPaused=reduce.matches||saveData, loaded=false, visible=false;
+    button.hidden=false;
+    function syncLabel(){
+      var paused=video.paused;
+      button.querySelector('path').setAttribute('d',paused?'M6 3l12 7-12 7z':'M5 3h4v14H5z M12 3h4v14h-4z');
+      var label=paused?'Reproduzir demonstração':'Pausar demonstração';
+      button.setAttribute('aria-label',label);button.title=label;
+    }
+    function start(){
+      if(!loaded){
+        video.querySelectorAll('source[data-src]').forEach(function(source){source.src=source.dataset.src});
+        loaded=true;video.load();
+      }
+      video.muted=true;
+      var playing=video.play();
+      if(playing&&playing.catch)playing.catch(syncLabel);
+    }
+    video.addEventListener('play',syncLabel);
+    video.addEventListener('pause',syncLabel);
+    button.addEventListener('click',function(){
+      if(video.paused){userPaused=false;start()}
+      else{userPaused=true;video.pause()}
+    });
+    function update(){
+      if(visible&&!document.hidden&&!userPaused)start();
+      else video.pause();
+    }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.35;update();
+      },{threshold:[0,.35]}).observe(card);
+    }
+    document.addEventListener('visibilitychange',update);
+    function motionChanged(){if(reduce.matches){userPaused=true;video.pause()}}
+    if(reduce.addEventListener)reduce.addEventListener('change',motionChanged);
+    else if(reduce.addListener)reduce.addListener(motionChanged);
+  });
 })();
 </script>
 </body>
