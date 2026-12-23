@@ -60,7 +60,7 @@
         "name": "O app é pago?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Não. O app é gratuito. Você paga só quando faz uma consulta, R$ 49,90, sem mensalidade."
+          "text": "Não. O app é gratuito. Você paga apenas quando consulta. A consulta clínica custa R$ 49,90, sem mensalidade."
         }
       },
       {
@@ -586,6 +586,35 @@
     .app-band .app-grid{display:block}
   }
 </style>
+<style id="cj24-home-specialties">
+  .home-specialties{padding:56px 0 62px;background:#fff;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+  .home-specialties__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+  .home-specialties__head .section-kicker{margin-bottom:9px}
+  .home-specialties__head .section-title{font-family:Outfit,Manrope,sans-serif;font-size:clamp(1.8rem,3.3vw,2.8rem);font-weight:600;letter-spacing:-.035em;max-width:680px}
+  .home-specialties__head .section-lead{max-width:360px;margin:0;font-size:.9rem;line-height:1.6}
+  .home-specialties__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .home-specialty{display:flex;align-items:center;gap:16px;min-height:110px;padding:22px;border:1px solid #e1ebe6;border-radius:20px;background:linear-gradient(135deg,#f4f9f6,#fff);box-shadow:0 8px 26px rgb(13 50 34 / 3%)}
+  .home-specialty__icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;color:#157856;background:#e2f1e8}
+  .home-specialty__icon svg{width:25px;height:25px}
+  .home-specialty h3{margin:0;font:600 1.26rem/1.2 Outfit,Manrope,sans-serif;letter-spacing:-.02em}
+  .home-specialty p{margin:5px 0 0;color:var(--muted);font-size:.84rem;line-height:1.45}
+  .home-specialties__note{margin:15px 0 0;color:#66726d;font-size:.79rem;line-height:1.5;display:flex;align-items:center;gap:8px}
+  .home-specialties__note::before{content:'';width:7px;height:7px;border-radius:50%;background:#7aa790;flex:0 0 7px}
+  @media(max-width:680px){
+    .home-specialties{padding:34px 0 38px}
+    .home-specialties__head{display:block;margin-bottom:18px}
+    .home-specialties__head .section-title{font-size:1.85rem}
+    .home-specialties__head .section-lead{margin-top:10px;font-size:.85rem}
+    .home-specialties__grid{gap:9px}
+    .home-specialty{display:block;min-height:0;padding:14px 12px;border-radius:16px}
+    .home-specialty__icon{width:37px;height:37px;border-radius:12px;margin-bottom:12px}
+    .home-specialty__icon svg{width:21px;height:21px}
+    .home-specialty h3{font-size:1.09rem}
+    .home-specialty p{font-size:.74rem;margin-top:6px}
+    .home-specialties__note{font-size:.75rem;align-items:flex-start}
+    .home-specialties__note::before{margin-top:5px}
+  }
+</style>
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NN2WKSD6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -596,6 +625,7 @@
         <span class="brand__consulta">Consulta</span><span class="brand__ja">Já</span><span class="brand__24">24h</span>
       </a>
       <nav class="nav__links" aria-label="Navegação principal">
+        <a href="#especialidades">Especialidades</a>
         <a href="#vantagens">Vantagens</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#duvidas">Dúvidas</a>
@@ -618,7 +648,7 @@
     </div>
     <strong>Consulta médica agora</strong>
     <span>Por chat, direto pelo celular. Sem agendar ou baixar o app.</span>
-    <div class="mobile-app-home__price"><strong>R$ 49,90</strong><small>Por consulta · sem mensalidade</small></div>
+    <div class="mobile-app-home__price"><strong>R$ 49,90</strong><small>Consulta clínica · sem mensalidade</small></div>
     <b>Iniciar consulta agora</b>
   </a>
 
@@ -628,10 +658,10 @@
       <strong>Renovar receita</strong>
       <small>Solicite online</small>
     </a>
-    <a class="mobile-app-home__service" href="/especialistas">
+    <a class="mobile-app-home__service" href="#especialidades">
       <span class="mobile-app-home__service-icon">+</span>
       <strong>Especialistas</strong>
-      <small>Escolha o profissional</small>
+      <small>Novas especialidades</small>
     </a>
   </div>
 
@@ -667,7 +697,7 @@
           <div class="eyebrow">Atendimento médico 24h no seu celular</div>
           <h1>Saúde online, <span>sempre à mão.</span></h1>
           <p class="hero__lead">Consulte um médico por chat, sem agendar e sem sair de casa. Pelo navegador ou pelo aplicativo, sempre que precisar.</p>
-          <div class="hero__price"><strong>R$ 49,90</strong><span>Por consulta · sem mensalidade</span></div>
+          <div class="hero__price"><strong>R$ 49,90</strong><span>Consulta clínica · sem mensalidade</span></div>
           <div class="hero__actions">
             <a class="home-consult-cta js-web-link" href="/consulta/" data-placement="hero">Iniciar consulta agora <span aria-hidden="true">→</span></a>
             <div class="hero__app-label">Baixe grátis e tenha a ConsultaJá24h sempre à mão.</div>
@@ -685,6 +715,33 @@
       <div class="trust">Mais de 3.000 atendimentos registrados</div>
       <div class="trust">Médicos com CRM ativo · Tempo médio de espera aprox. 5 min</div>
     </div></div>
+
+    <section id="especialidades" class="home-specialties" aria-labelledby="home-specialties-title">
+      <div class="wrap">
+        <div class="home-specialties__head">
+          <div>
+            <div class="section-kicker">Novidade na ConsultaJá24h</div>
+            <h2 class="section-title" id="home-specialties-title">Estamos ampliando nosso corpo clínico.</h2>
+          </div>
+          <p class="section-lead">Mais opções de cuidado, com especialistas em duas novas áreas da medicina.</p>
+        </div>
+        <div class="home-specialties__grid">
+          <article class="home-specialty">
+            <div class="home-specialty__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c-1.5-2-2.7-5.5-5.5-5.5C3.8 5.5 3 8.1 3 11c0 4 2.4 7.5 5.4 7.5 1.5 0 2.7-1.1 3.6-3.7.9 2.6 2.1 3.7 3.6 3.7 3 0 5.4-3.5 5.4-7.5 0-2.9-.8-5.5-3.5-5.5-2.8 0-4 3.5-5.5 5.5Z"/><path d="M12 11v4"/></svg>
+            </div>
+            <div><h3>Endocrinologia</h3><p>Hormônios e metabolismo</p></div>
+          </article>
+          <article class="home-specialty">
+            <div class="home-specialty__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3.5 3.5 0 0 0-6.6 1.6A3.7 3.7 0 0 0 4 13a3.7 3.7 0 0 0 2.6 5.8A3.5 3.5 0 0 0 12 19m0-14a3.5 3.5 0 0 1 6.6 1.6A3.7 3.7 0 0 1 20 13a3.7 3.7 0 0 1-2.6 5.8A3.5 3.5 0 0 1 12 19m0-14v14M7 9c0 2 1 3 3 3M17 9c0 2-1 3-3 3"/></svg>
+            </div>
+            <div><h3>Psiquiatria</h3><p>Saúde mental e bem-estar</p></div>
+          </article>
+        </div>
+        <p class="home-specialties__note">Agendamento especializado em implantação.</p>
+      </div>
+    </section>
 
     <section id="vantagens" class="why">
       <div class="wrap">
@@ -770,7 +827,7 @@
           </details>
           <details>
             <summary>O app é pago?</summary>
-            <p>Não. O app é gratuito. Você paga só quando faz uma consulta, R$ 49,90, sem mensalidade.</p>
+            <p>Não. O app é gratuito. Você paga apenas quando consulta. A consulta clínica custa R$ 49,90, sem mensalidade.</p>
           </details>
           <details>
             <summary>Posso consultar por chat?</summary>
