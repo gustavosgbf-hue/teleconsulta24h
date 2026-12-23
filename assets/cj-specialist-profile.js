@@ -1,32 +1,63 @@
 (function () {
   'use strict';
   const doctors = Object.freeze({
-    endocrinologia: { name: 'Dr. Jonathan Oliveira de Medeiros', specialty: 'Endocrinologia', credentials: 'CRM-RJ 1097270 · RQE 44825', initials: 'JM', crm: '1097270', rqe: '44825', uf: 'RJ' },
-    psiquiatria: { name: 'Dr. Augusto Cézar de Carvalho Souza', specialty: 'Psiquiatria', credentials: 'CRM-MA 5409 · RQE 2351', initials: 'AS', crm: '5409', rqe: '2351', uf: 'MA' },
+    endocrinologia: { name: 'Dr. Jonathan Oliveira de Medeiros', specialty: 'Endocrinologia', credentials: 'CRM-RJ 1097270 · RQE 44825', initials: 'JM' },
+    psiquiatria: { name: 'Dr. Augusto Cézar de Carvalho Souza', specialty: 'Psiquiatria', credentials: 'CRM-MA 5409 · RQE 2351', initials: 'AS' },
   });
-  const base = 'https://triagem-api.onrender.com';
+  const endpoint = 'https://triagem-api.onrender.com/api/especialistas/solicitacoes';
   const buttons = document.querySelectorAll('[data-cj-specialty]');
   if (!buttons.length) return;
   const dialog = document.createElement('dialog');
   dialog.id = 'cj-specialist-profile';
   dialog.setAttribute('aria-labelledby','cj-specialist-profile-name');
-  dialog.innerHTML = '<div class="cj-specialist-sheet"><div class="cj-specialist-sheet__header"><p class="cj-specialist-sheet__kicker"></p><button class="cj-specialist-sheet__close" type="button" aria-label="Fechar perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="cj-specialist-sheet__person"><div class="cj-specialist-sheet__avatar" aria-hidden="true"></div><div><h2 id="cj-specialist-profile-name" class="cj-specialist-sheet__name"></h2><p class="cj-specialist-sheet__credentials"></p></div></div><button class="cj-specialist-sheet__cta" type="button">Quero me consultar</button><p class="cj-specialist-sheet__status" role="status" aria-live="polite" hidden></p></div>';
+  dialog.innerHTML = `<div class="cj-specialist-sheet">
+    <div class="cj-specialist-sheet__header"><p class="cj-specialist-sheet__kicker"></p><button class="cj-specialist-sheet__close" type="button" aria-label="Fechar perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="cj-specialist-sheet__person"><div class="cj-specialist-sheet__avatar" aria-hidden="true"></div><div><h2 id="cj-specialist-profile-name" class="cj-specialist-sheet__name"></h2><p class="cj-specialist-sheet__credentials"></p></div></div>
+    <button class="cj-specialist-sheet__cta" type="button">Quero me consultar</button>
+    <div class="cj-specialist-request" hidden></div>
+    <p class="cj-specialist-sheet__status" role="status" aria-live="polite" hidden></p>
+  </div>`;
   document.body.appendChild(dialog);
   const q = sel => dialog.querySelector(sel);
   const status = q('.cj-specialist-sheet__status');
   const cta = q('.cj-specialist-sheet__cta');
-  let selected = null, lastTrigger = null, request = null;
+  const close = q('.cj-specialist-sheet__close');
+  const host = q('.cj-specialist-request');
+  // Keep patient-entered values outside ordinary page selectors. No analytics events are emitted.
+  const shadow = host.attachShadow({mode:'closed'});
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/cj-specialist-request.css?v=20261223b';
+  shadow.appendChild(css);
+  const form=document.createElement('form');
+  form.autocomplete='on';
+  form.innerHTML=`
+    <fieldset><legend>Como prefere a consulta?</legend><div class="options">
+      <label class="option"><input type="radio" name="modalidade" value="chat" required><span><strong>Chat</strong><small>R$ 119,90</small></span></label>
+      <label class="option"><input type="radio" name="modalidade" value="video" required><span><strong>Vídeo + chat</strong><small>R$ 199,90</small></span></label>
+    </div></fieldset>
+    <p class="note">O pagamento será solicitado somente após a confirmação do horário.</p>
+    <label class="field">Nome completo<input name="nome" autocomplete="name" minlength="2" maxlength="120" required></label>
+    <label class="field">Telefone ou e-mail<input name="contato" type="text" placeholder="(DDD) 90000-0000 ou e-mail" maxlength="160" required></label>
+    <label class="field">Melhor período<select name="preferencia" required><option value="qualquer">Qualquer horário</option><option value="manha">Manhã</option><option value="tarde">Tarde</option><option value="noite">Noite</option></select></label>
+    <label class="consent"><input type="checkbox" name="consentimento" required><span>Autorizo o contato da ConsultaJá24h para combinar o horário desta consulta. <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Política de privacidade</a>.</span></label>
+    <button type="submit">Enviar solicitação</button>
+    <p class="form-status" role="status" aria-live="polite" hidden></p>`;
+  shadow.appendChild(form);
+  const submit=form.querySelector('button[type=submit]');
+  const feedback=form.querySelector('.form-status');
+  const contact=form.elements.contato;
+  let selected=null,lastTrigger=null,busy=false;
+  // Only in this page's memory; preserve the key on retry, never persist contact details.
+  const attempts=new Map();
   function reset(){
-    if(request) request.abort();
-    request=null; cta.disabled=false; cta.textContent='Quero me consultar';
-    status.hidden=true; status.textContent='';
+    cta.hidden=false;host.hidden=true;form.reset();contact.setCustomValidity('');
+    feedback.hidden=true;feedback.textContent='';status.hidden=true;status.textContent='';
   }
   for(const button of buttons) {
     button.setAttribute('aria-controls',dialog.id);
     button.addEventListener('click',function () {
-      const doc=doctors[this.dataset.cjSpecialty];
-      if(!doc) return;
-      reset(); selected=doc; lastTrigger=this;
+      const key=this.dataset.cjSpecialty;const doc=doctors[key];
+      if(!doc||busy) return;
+      reset();selected=key;lastTrigger=this;
       q('.cj-specialist-sheet__kicker').textContent=doc.specialty;
       q('.cj-specialist-sheet__name').textContent=doc.name;
       q('.cj-specialist-sheet__credentials').textContent=doc.credentials;
@@ -34,44 +65,43 @@
       if(!dialog.open) dialog.showModal();
     });
   }
-  q('.cj-specialist-sheet__close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close()});
+  close.addEventListener('click',()=>{if(!busy)dialog.close()});
+  dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+  dialog.addEventListener('click',e=>{if(e.target===dialog&&!busy)dialog.close()});
   dialog.addEventListener('close',()=>{reset();selected=null;if(lastTrigger)lastTrigger.focus()});
-  const digits=v=>String(v??'').replace(/\D/g,'');
-  function matches(row,doc){
-    const c=digits(row.crm);
-    return String(row.uf||'').toUpperCase()===doc.uf && digits(row.rqe)===doc.rqe
-      && (c===doc.crm || (doc.uf==='RJ'&&c==='521097270'));
-  }
-  cta.addEventListener('click',async()=>{
-    if(!selected||request) return;
-    const doc=selected;
-    const controller=new AbortController();request=controller;
-    const timeout=setTimeout(()=>controller.abort(),9000);
-    cta.disabled=true;cta.textContent='Consultando horários…';status.hidden=true;
+  cta.addEventListener('click',()=>{if(!selected||busy)return;cta.hidden=true;host.hidden=false;form.querySelector('input').focus()});
+  // Prevent sensitive form events from bubbling to page analytics handlers.
+  for(const type of ['input','change','click','focusin'])host.addEventListener(type,e=>e.stopPropagation());
+  contact.addEventListener('input',()=>contact.setCustomValidity(''));
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();e.stopImmediatePropagation();
+    if(!selected||busy||!form.reportValidity())return;
+    const fields=Object.fromEntries(new FormData(form));
+    const value=fields.contato.trim();
+    const phone=value.replace(/\D/g,'');
+    const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!(email.test(value)||(/^[+\d\s().-]+$/.test(value)&&/^(?:55)?\d{10,11}$/.test(phone)))){
+      contact.setCustomValidity('Informe um telefone brasileiro com DDD ou um e-mail válido.');contact.reportValidity();return;
+    }
+    const details={especialidade:selected,modalidade:fields.modalidade,nome:fields.nome.trim(),contato:email.test(value)?value.toLowerCase():phone,preferencia:fields.preferencia,consentimento:true};
+    const fingerprint=JSON.stringify(details);
+    let id=attempts.get(fingerprint);
+    if(!id){id=crypto.randomUUID();attempts.set(fingerprint,id)}
+    const payload={...details,request_id:id};
+    busy=true;close.disabled=true;submit.disabled=true;submit.textContent='Enviando…';feedback.hidden=true;
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
     try{
-      // Read-only, first-party public schedule. No patient details or payment.
-      const r=await fetch(base+'/api/especialistas/'+encodeURIComponent(doc.specialty),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
-      if(!r.ok) throw Error('availability');
-      const data=await r.json();
-      if(data.ok!==true||!Array.isArray(data.especialistas))throw Error('availability');
-      const actual=data.especialistas.find(row=>matches(row,doc));
-      const slots=Array.isArray(actual?.disponibilidade)?actual.disponibilidade.filter(s=>Date.parse(s)>Date.now()):[];
-      if(!actual||data.em_breve||!slots.length) {
-        status.textContent='Não há horários disponíveis neste momento.';
-      } else {
-        // No verified V4 booking destination yet: never fall back to legacy or charge a patient.
-        status.textContent='Não foi possível liberar a consulta por aqui neste momento. Tente novamente mais tarde.';
-      }
-      if(request===controller&&dialog.open)status.hidden=false;
-    }catch(e){
-      if(request===controller&&dialog.open){
-        status.textContent='Não foi possível consultar os horários agora. Tente novamente.';
-        status.hidden=false;
-      }
+      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+      const data=await response.json();
+      if(!response.ok||data?.ok!==true||data?.id==null||data?.status!=='pendente')throw Error('request');
+      attempts.delete(fingerprint);
+      form.reset();host.hidden=true;
+      status.textContent='Solicitação enviada. Aguarde nosso contato para confirmar o horário. Nenhuma cobrança foi realizada.';
+      status.hidden=false;
+    }catch(_){
+      feedback.textContent='Não foi possível confirmar o envio. Tente novamente.';feedback.hidden=false;
     }finally{
-      clearTimeout(timeout);
-      if(request===controller){request=null;cta.disabled=false;cta.textContent='Quero me consultar'}
+      clearTimeout(timeout);busy=false;close.disabled=false;submit.disabled=false;submit.textContent='Enviar solicitação';
     }
   });
 })();
