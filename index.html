@@ -599,9 +599,10 @@
   .home-specialty__body{flex:1;min-width:0}
   .home-specialty h3{margin:0;font:600 1.26rem/1.2 Outfit,Manrope,sans-serif;letter-spacing:-.02em}
   .home-specialty p{margin:5px 0 0;color:var(--muted);font-size:.84rem;line-height:1.45}
-  .home-specialty__action{display:inline-flex;gap:7px;align-items:center;justify-content:center;min-height:48px;white-space:nowrap;padding:0 16px;border-radius:11px;background:#e3f1e8;border:1px solid #cfdfd4;color:#135b42;text-decoration:none;font:600 .91rem/1 Outfit,Manrope,sans-serif;transition:background .15s,color .15s}
-  .home-specialty__action:hover{background:#0e6c4c;color:#fff}
-  .home-specialty__action:focus-visible,.hero-specialties-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .home-specialty .home-specialty__name{font:600 .96rem/1.35 Outfit,Manrope,sans-serif;color:#243b31;margin-top:8px}
+  .home-specialty .home-specialty__credential{font-size:.74rem;color:#596d63;margin-top:3px}
+  .home-specialty__status{display:inline-block;padding:6px 9px;border-radius:8px;color:#466955;background:#e3f1e8;font:600 .73rem/1.25 Outfit,Manrope,sans-serif;margin-top:9px}
+  .hero-specialties-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .hero-specialties-link{display:flex;align-items:center;justify-content:flex-start;gap:10px;border:1px solid #a8d4c342;border-radius:14px;padding:12px 15px;background:#a8d4c312;color:#e0f0e8;max-width:320px;width:100%;min-height:56px;text-decoration:none;line-height:1.28;font:500 .92rem/1.28 Outfit,Manrope,sans-serif}
   .hero-specialties-link:hover{background:#a8d4c32a}
   .hero-specialties-link strong{display:block;color:#fff;font-weight:600}
@@ -610,7 +611,6 @@
   .hero__actions .hero-specialties-link{flex-basis:100%}
   .home-specialties__note{margin:15px 0 0;color:#66726d;font-size:.79rem;line-height:1.5;display:flex;align-items:center;gap:8px}
   .home-specialties__note::before{content:'';width:7px;height:7px;border-radius:50%;background:#7aa790;flex:0 0 7px}
-  @media(min-width:681px) and (max-width:1024px){.home-specialty{flex-wrap:wrap}.home-specialty__action{flex:1 0 100%}}
   @media(max-width:680px){
     .home-specialties{padding:34px 0 38px}
     .home-specialties__head{display:block;margin-bottom:18px}
@@ -622,8 +622,9 @@
     .home-specialty__icon svg{width:21px;height:21px}
     .home-specialty h3{font-size:1.09rem}
     .home-specialty p{font-size:.74rem;margin-top:6px}
-    .home-specialty__action{display:flex;width:100%;margin-top:13px;min-height:44px;font-size:.84rem;padding:6px 8px;white-space:normal;text-align:center;line-height:1.15}
-    .home-specialty__body{min-height:52px}
+    .home-specialty .home-specialty__name{font-size:.89rem;min-height:3.4em}
+    .home-specialty .home-specialty__credential{font-size:.71rem;line-height:1.45;min-height:2.9em}
+    .home-specialty__status{margin-top:10px;font-size:.69rem;padding:6px 8px}
     .mobile-app-home__service[href="#especialidades"]{background:#a8d4c316;border-color:#a8d4c346}
     .mobile-app-home__service[href="#especialidades"] small{color:#b8deca;font-weight:600}
     .home-specialties__note{font-size:.75rem;align-items:flex-start}
@@ -676,7 +677,7 @@
     <a class="mobile-app-home__service" href="#especialidades">
       <span class="mobile-app-home__service-icon">+</span>
       <strong>Especialistas</strong>
-      <small>Endocrino e Psiquiatria · Solicite</small>
+      <small>Endocrino e Psiquiatria · Conheça</small>
     </a>
   </div>
 
@@ -716,7 +717,7 @@
           <div class="hero__actions">
             <a class="home-consult-cta js-web-link" href="/consulta/" data-placement="hero">Iniciar consulta agora <span aria-hidden="true">→</span></a>
             <a class="hero-specialties-link" href="#especialidades">
-              <span><strong>Novas especialidades</strong><small>Endocrinologia e Psiquiatria · Solicitar consulta</small></span>
+              <span><strong>Novas especialidades</strong><small>Endocrinologia e Psiquiatria · Conheça a equipe</small></span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </a>
             <div class="hero__app-label">Baixe grátis e tenha a ConsultaJá24h sempre à mão.</div>
@@ -742,25 +743,23 @@
             <div class="section-kicker">Novidade na ConsultaJá24h</div>
             <h2 class="section-title" id="home-specialties-title">Novas formas de cuidar de você.</h2>
           </div>
-          <p class="section-lead">Escolha a especialidade e solicite sua consulta à nossa equipe.</p>
+          <p class="section-lead">Conheça os profissionais que chegam ao nosso corpo clínico.</p>
         </div>
         <div class="home-specialties__grid">
           <article class="home-specialty">
             <div class="home-specialty__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c-1.5-2-2.7-5.5-5.5-5.5C3.8 5.5 3 8.1 3 11c0 4 2.4 7.5 5.4 7.5 1.5 0 2.7-1.1 3.6-3.7.9 2.6 2.1 3.7 3.6 3.7 3 0 5.4-3.5 5.4-7.5 0-2.9-.8-5.5-3.5-5.5-2.8 0-4 3.5-5.5 5.5Z"/><path d="M12 11v4"/></svg>
             </div>
-            <div class="home-specialty__body"><h3>Endocrinologia</h3><p>Hormônios e metabolismo</p></div>
-            <a class="home-specialty__action" href="https://wa.me/5598989272727?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20uma%20consulta%20de%20Endocrinologia%20na%20ConsultaJ%C3%A124h.%20Podem%20me%20orientar%20sobre%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" aria-label="Solicitar consulta de Endocrinologia pelo WhatsApp">Solicitar consulta <span aria-hidden="true">→</span></a>
+            <div class="home-specialty__body"><h3>Endocrinologia</h3><p class="home-specialty__name">Dr. Jonathan Oliveira de Medeiros</p><p class="home-specialty__credential">CRM-RJ 1097270 · RQE 44825</p><span class="home-specialty__status">Agenda em implantação</span></div>
           </article>
           <article class="home-specialty">
             <div class="home-specialty__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3.5 3.5 0 0 0-6.6 1.6A3.7 3.7 0 0 0 4 13a3.7 3.7 0 0 0 2.6 5.8A3.5 3.5 0 0 0 12 19m0-14a3.5 3.5 0 0 1 6.6 1.6A3.7 3.7 0 0 1 20 13a3.7 3.7 0 0 1-2.6 5.8A3.5 3.5 0 0 1 12 19m0-14v14M7 9c0 2 1 3 3 3M17 9c0 2-1 3-3 3"/></svg>
             </div>
-            <div class="home-specialty__body"><h3>Psiquiatria</h3><p>Saúde mental e bem-estar</p></div>
-            <a class="home-specialty__action" href="https://wa.me/5598989272727?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20uma%20consulta%20de%20Psiquiatria%20na%20ConsultaJ%C3%A124h.%20Podem%20me%20orientar%20sobre%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" aria-label="Solicitar consulta de Psiquiatria pelo WhatsApp">Solicitar consulta <span aria-hidden="true">→</span></a>
+            <div class="home-specialty__body"><h3>Psiquiatria</h3><p class="home-specialty__name">Dr. Augusto Cézar de Carvalho Souza</p><p class="home-specialty__credential">CRM-MA 5409 · RQE 2351</p><span class="home-specialty__status">Agenda em implantação</span></div>
           </article>
         </div>
-        <p class="home-specialties__note">A equipe confirma a disponibilidade pelo WhatsApp. Sem reserva automática ou cobrança.</p>
+        <p class="home-specialties__note">Agenda especializada em implantação. Agendamento e pagamento pelo site serão liberados após a abertura.</p>
       </div>
     </section>
 
