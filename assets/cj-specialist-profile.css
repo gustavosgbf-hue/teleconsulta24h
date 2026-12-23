@@ -1,0 +1,30 @@
+/* Specialty discovery in landing pages; clinical checkout styles untouched. */
+html body button.home-specialty{font:inherit;cursor:pointer;display:flex;align-items:center;text-align:left;min-height:86px;padding:18px 20px;gap:12px;color:#1b3028;width:100%}
+.home-specialty__label{flex:1;min-width:0;font:600 1.16rem/1.2 Outfit,Manrope,sans-serif;letter-spacing:-.025em}
+.home-specialty__arrow,.cjx-specialty__arrow{font-size:1.45rem;font-weight:500;line-height:1;flex:none;opacity:.7}
+html body button.home-specialty:hover{border-color:#b8d7c5;background:#eaf6ef}
+html body button.cjx-specialty{appearance:none;cursor:pointer;width:100%;display:flex;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;min-height:64px;gap:8px;padding:12px}
+html body button.cjx-specialty:hover{border-color:#a8d4c37a;background:#a8d4c324}
+html body button.cjx-specialty .cjx-specialty__head{flex:1}
+html body button.home-specialty:focus-visible,html body button.cjx-specialty:focus-visible{outline:2px solid #31a876;outline-offset:3px}
+@media(max-width:680px){html body button.home-specialty{padding:13px 10px;min-height:82px;gap:7px}.home-specialty__label{font-size:1rem}.home-specialty__icon{width:32px;height:32px;flex:0 0 32px;margin-bottom:0}.home-specialty__icon svg{width:19px;height:19px}}
+@media(max-width:390px){html body button.cjx-specialty{padding:10px 9px;gap:4px}.cjx-specialty__head{flex-direction:column;align-items:flex-start;gap:5px}.cjx-specialty strong{font-size:.9rem;overflow-wrap:anywhere}.cjx-specialty__icon{width:26px;height:26px}.home-specialty__label{font-size:.91rem}.home-specialty__arrow,.cjx-specialty__arrow{font-size:1.15rem}}
+dialog#cj-specialist-profile{border:1px solid #dbe8e0;border-radius:26px;background:#f7faf8;color:#182d24;padding:0;width:min(100% - 36px,460px);max-width:none;max-height:90dvh;overflow:auto;box-shadow:0 26px 100px #0004;font-family:Outfit,Manrope,system-ui,sans-serif}
+dialog#cj-specialist-profile::backdrop{background:rgba(3,15,11,.72);backdrop-filter:blur(5px)}
+.cj-specialist-sheet{padding:26px;text-align:left}
+.cj-specialist-sheet__header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.cj-specialist-sheet__kicker{margin:0;color:#426958;font-weight:700;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}
+.cj-specialist-sheet__close{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#e8eee9;color:#233b30;border:0;cursor:pointer}
+.cj-specialist-sheet__close svg{width:19px;height:19px}
+.cj-specialist-sheet__person{display:flex;gap:15px;align-items:center;margin:0 0 24px}
+.cj-specialist-sheet__avatar{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;background:#e0efe5;border:1px solid #d0e4d8;color:#236e4c;border-radius:20px;font-size:1.12rem;font-weight:650}
+.cj-specialist-sheet__name{margin:0 0 5px;color:#10271d;font-size:1.25rem;line-height:1.22;letter-spacing:-.025em;font-weight:600}
+.cj-specialist-sheet__credentials{margin:0;color:#586e62;font-size:.81rem;line-height:1.45}
+.cj-specialist-sheet__cta{width:100%;min-height:53px;border-radius:14px;border:0;background:#126a49;color:#fff;font:600 1rem/1.25 Outfit,Manrope,sans-serif;cursor:pointer;padding:13px 15px;transition:background .15s}
+.cj-specialist-sheet__cta:hover{background:#115a40}
+.cj-specialist-sheet__cta:disabled{opacity:.65;cursor:wait}
+.cj-specialist-sheet__status{color:#52685b;background:#eaf1ec;border-radius:10px;padding:12px;margin:12px 0 0;font-size:.86rem;line-height:1.5}
+.cj-specialist-sheet__status[hidden]{display:none}
+.cj-specialist-sheet__cta:focus-visible,.cj-specialist-sheet__close:focus-visible{outline:2px solid #2a9667;outline-offset:3px}
+@media(max-width:680px){dialog#cj-specialist-profile{margin:auto 0 0;width:100%;max-width:none;border-radius:25px 25px 0 0;border-bottom:none;border-left:none;border-right:none;max-height:88dvh}.cj-specialist-sheet{padding:20px 20px calc(24px + env(safe-area-inset-bottom))}.cj-specialist-sheet::before{content:'';display:block;width:36px;height:4px;border-radius:4px;background:#cfded4;margin:-4px auto 13px}}
+@media(max-width:360px){html body button.home-specialty{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.home-specialty__icon{grid-column:1;grid-row:1}.home-specialty__label{grid-column:1/-1;grid-row:2}.home-specialty__arrow{grid-column:2;grid-row:1}}
