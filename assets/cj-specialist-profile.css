@@ -30,8 +30,32 @@ dialog#cj-specialist-profile::backdrop{background:rgba(3,15,11,.72);backdrop-fil
 @media(max-width:360px){html body button.home-specialty{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.home-specialty__icon{grid-column:1;grid-row:1}.home-specialty__label{grid-column:1/-1;grid-row:2}.home-specialty__arrow{grid-column:2;grid-row:1}}
 .cj-specialist-sheet__cta[hidden],.cj-specialist-request[hidden]{display:none}.cj-specialist-sheet__close:disabled{opacity:.65;cursor:wait}
 
-/* Three-specialty layout: show every option without clipping on narrow phones. */
-@media(min-width:900px){.home-specialties__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:899px){.home-specialties__grid>[data-cj-specialty="ginecologia"]{grid-column:1/-1}}
-.cjx-specialties__grid>[data-cj-specialty="ginecologia"]{grid-column:1/-1}
-@media(max-width:390px){html body button.cjx-specialty[data-cj-specialty="ginecologia"] .cjx-specialty__head{flex-direction:row;align-items:center}}
+/* Compact, even specialty tiles. Full professional details stay in the sheet. */
+.home-specialties__grid,.cjx-specialties__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:900px){.home-specialties__grid{max-width:960px}}
+html body button.home-specialty{min-height:64px!important;padding:11px 13px;gap:9px;border-radius:14px;background:#f8fbf9;box-shadow:none}
+.home-specialty__icon{width:32px;height:32px;flex:0 0 32px;border-radius:10px;margin:0}
+.home-specialty__icon svg{width:18px;height:18px}
+.home-specialty__label{font-size:1rem;line-height:1.2}
+.home-specialty__arrow,.cjx-specialty__arrow{font-size:1.05rem;opacity:.65}
+html body button.cjx-specialty{display:grid;grid-template-columns:1fr;min-height:62px!important;padding:9px 8px;border-radius:11px;gap:5px;align-content:center;text-align:center;background:rgba(168,212,195,.07);border-color:rgba(168,212,195,.22)}
+html body button.cjx-specialty .cjx-specialty__head{flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0}
+.cjx-specialty__icon{width:25px;height:25px;flex:0 0 25px;border-radius:8px}
+.cjx-specialty__icon svg{width:17px;height:17px}
+.cjx-specialty strong{font-size:.81rem;line-height:1.15;letter-spacing:-.02em;overflow-wrap:normal}
+.cjx-specialty__arrow{display:none}
+.cj-specialty-short{display:none}
+@media(max-width:899px){
+  html body button.home-specialty{display:grid;grid-template-columns:1fr;place-items:center;align-content:center;min-height:72px!important;padding:9px 6px;gap:6px;border-radius:12px;text-align:center}
+  html body button.home-specialty .home-specialty__icon{grid-column:auto;grid-row:auto;width:28px;height:28px;flex:0 0 28px;border-radius:9px}
+  html body button.home-specialty .home-specialty__label{grid-column:auto;grid-row:auto;font-size:.79rem;line-height:1.15;min-width:0;letter-spacing:-.015em}
+  .home-specialty__arrow{display:none}
+  .home-specialty__label .cj-specialty-full{display:none}
+  .home-specialty__label .cj-specialty-short{display:inline}
+}
+@media(max-width:390px){
+  .home-specialties__grid,.cjx-specialties__grid{gap:6px}
+  html body button.home-specialty{padding:8px 4px;min-height:66px!important}
+  html body button.cjx-specialty{padding:8px 4px;min-height:59px!important}
+  .cjx-specialty strong,html body button.home-specialty .home-specialty__label{font-size:.75rem}
+}
