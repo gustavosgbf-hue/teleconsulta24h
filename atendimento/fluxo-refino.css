@@ -1,0 +1,61 @@
+/* Telas de passagem do atendimento: carregando, CPF, dados e espera. SOMENTE VISUAL.
+   Segue o tema claro/escuro do patient-visual-1116 (variaveis --cjv-*). */
+html.cjv:not(.cj-clinical-test) body{background:var(--cjv-bg);color:var(--cjv-ink)}
+html.cjv:not(.cj-clinical-test) body>.bg-glow{display:none}
+html.cjv:not(.cj-clinical-test) body>.nav{background:var(--cjv-bg)!important;border-bottom:1px solid var(--cjv-line)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.cjv:not(.cj-clinical-test) .nav__brand>.live-dot{display:none!important}
+html.cjv:not(.cj-clinical-test) .nav__brand,html.cjv:not(.cj-clinical-test) .nav__brand span{font-family:Outfit,system-ui,sans-serif!important;font-style:normal!important;font-weight:700!important;font-size:1.2rem!important;letter-spacing:-.035em!important}
+html.cjv:not(.cj-clinical-test) .nav__brand :is(.c1,.tag24){margin:0!important;background:none!important;color:var(--cjv-ink)!important;-webkit-text-fill-color:var(--cjv-ink)!important}
+html.cjv:not(.cj-clinical-test) .nav__brand .c2{background:none!important;color:var(--cjv-main)!important;-webkit-text-fill-color:var(--cjv-main)!important}
+html.cjv:not(.cj-clinical-test) #nav-step{color:var(--cjv-ink3)!important;font-size:.82rem!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
+
+/* carregando */
+html.cjv:not(.cj-clinical-test) .loading-overlay{background:var(--cjv-bg)}
+html.cjv:not(.cj-clinical-test) .loading-spinner{border-color:var(--cjv-line);border-top-color:var(--cjv-main)}
+html.cjv:not(.cj-clinical-test) .loading-txt{font-size:1rem;color:var(--cjv-ink2)}
+
+/* CPF e dados */
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .s-card{border:0;border-radius:28px;background:var(--cjv-card);box-shadow:0 24px 60px -34px rgba(10,31,23,.45)}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .s-card>div:first-child{padding:28px 24px 0!important;border:0!important;text-align:left!important}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .s-card>div:first-child>div:nth-child(1){display:none}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .s-card>div:first-child>div:nth-child(2){font:700 1.55rem/1.15 Outfit,system-ui,sans-serif!important;letter-spacing:-.03em;color:var(--cjv-ink)}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .s-card>div:first-child>div:nth-child(3){font-size:1rem!important;font-weight:400!important;line-height:1.45!important;color:var(--cjv-ink2)!important}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .s-body{padding:20px 24px 26px!important;gap:16px!important}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .f-label{margin-bottom:7px;font-size:.9rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--cjv-ink)}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .f-label span{color:var(--cjv-ink2)!important;font-weight:400!important}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .f-label~div{font-size:.84rem!important;color:var(--cjv-ink2)!important}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .f-input{min-height:54px;padding:13px 16px;border:1.5px solid var(--cjv-ink3);border-radius:16px;background:var(--cjv-field);color:var(--cjv-ink);font-size:1.08rem;font-weight:500}
+html.cjv[data-cjv-theme=light]:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .f-input{border-color:#c3d1c1}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .f-input::placeholder{color:var(--cjv-ink3);font-weight:400}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .f-input:focus{border-color:var(--cjv-main);box-shadow:0 0 0 4px rgba(139,221,134,.3)}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .cta{min-height:56px;border-radius:18px;background:#123d2d;color:#f4f1ea;font-size:1.06rem;box-shadow:none;transform:none}
+html.cjv[data-cjv-theme=dark]:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .cta{background:#8bdd86;color:#002017}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .cta-ghost{min-height:46px;border:0;color:var(--cjv-ink2);font-size:.98rem}
+html.cjv:not(.cj-clinical-test) :is(#s-cpf,#s-dados) .card-err{border:0;border-radius:14px;background:#fdeee8;color:#8f2d1b;font-size:.92rem;padding:11px 14px}
+
+/* espera pelo medico */
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active){background:var(--cjv-bg)!important;color:var(--cjv-ink)}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .s-inner{padding-top:36px!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .espera-anim{position:relative;width:64px!important;height:64px!important;margin:0 0 24px!important;border:0!important;border-radius:50%!important;background:var(--cjv-chip)!important;box-shadow:none!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .espera-anim::before{content:"";display:block!important;position:absolute;inset:0;border-radius:50%;background:var(--cjv-dot);opacity:0;animation:fluxoOnda 2.4s ease-out infinite}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .espera-anim:not(.cj-ready)::after{width:24px!important;height:24px!important;border:3px solid var(--cjv-line)!important;border-top-color:var(--cjv-main)!important}
+@keyframes fluxoOnda{0%{transform:scale(.9);opacity:.35}70%,100%{transform:scale(1.7);opacity:0}}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .espera-titulo{font-size:1.8rem!important;font-weight:700!important;line-height:1.1!important;letter-spacing:-.035em!important;color:var(--cjv-ink)!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .espera-sub{font-size:1.06rem!important;font-weight:400!important;line-height:1.5!important;color:var(--cjv-ink2)!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .espera-status{font-size:.9rem!important;color:var(--cjv-ink2)!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) :is(#esperaFila,#esperaDemora,#aviso-horario-espera){padding:12px 16px!important;border:0!important;border-radius:16px!important;background:var(--cjv-chip)!important;color:var(--cjv-ink)!important;font-size:.94rem!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .cj-access-card{padding:18px!important;border:0!important;border-radius:24px!important;background:var(--cjv-card)!important;box-shadow:0 20px 50px -34px rgba(10,31,23,.45)!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .cj-access-icon{width:42px!important;height:42px!important;border:0!important;border-radius:14px!important;background:var(--cjv-chip)!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .cj-access-icon svg{width:20px!important;height:20px!important;color:var(--cjv-chipt)!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .cj-access-title{font-size:1.04rem!important;font-weight:600!important;color:var(--cjv-ink)!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .cj-access-sub{font-size:.9rem!important;line-height:1.45!important;color:var(--cjv-ink2)!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .cj-access-btn{min-height:46px;padding:10px 18px!important;border:0!important;border-radius:14px!important;background:var(--cjv-chip)!important;color:var(--cjv-chipt)!important;font-size:.96rem!important;font-weight:600!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .cj-device-row{margin-top:12px!important;padding-top:8px!important;border-top-color:var(--cjv-line)!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .cj-device-action{min-height:40px;font-size:.92rem!important;font-weight:600!important;color:var(--cjv-chipt)!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .cj-return-link button{min-height:44px;font-size:.9rem!important;color:var(--cjv-ink2)!important}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .cj-return-link svg{color:var(--cjv-ink2);opacity:1!important}
+@media(prefers-reduced-motion:reduce){html.cjv #s-espera .espera-anim::before{animation:none!important}}
+html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .espera-anim:not(.cj-ready)::after{position:absolute!important;inset:0!important;margin:auto!important;box-shadow:none!important;transform-origin:50% 50%!important;animation:fluxoGira 1s linear infinite!important}
+@keyframes fluxoGira{to{transform:rotate(360deg)}}
+html.cjv:not(.cj-clinical-test) .nav__brand .tag24{opacity:1!important}
+@media(prefers-reduced-motion:reduce){html.cjv #s-espera .espera-anim::after{animation:none!important}}
