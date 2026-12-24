@@ -1,0 +1,14 @@
+/* Pagamento confirmado: mesma linguagem da /consulta/. SOMENTE VISUAL. */
+html body{background:#f4f1ea;color:#123d2d}
+html body .dot{display:none}
+html body .logo{font-family:Outfit,system-ui,sans-serif;font-style:normal;font-weight:700;font-size:1.35rem;letter-spacing:-.035em}
+html body .logo :is(.c1,.c3){font-size:inherit;font-weight:700;color:#123d2d;-webkit-text-fill-color:#123d2d}
+html body .logo .c2{background:none;color:#237a47;-webkit-text-fill-color:#237a47}
+html body .card{border:0;border-radius:32px;background:#fff;padding:44px 28px 38px;box-shadow:0 30px 70px -40px rgba(18,61,45,.5)}
+html body .check{width:72px;height:72px;margin-bottom:24px;background:#8bdd86;color:#002017;font-size:1.8rem;box-shadow:none;animation:cfPop .5s cubic-bezier(.2,1.6,.4,1) backwards}
+html body h1{font-size:1.9rem;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+html body p{font-size:1.06rem;color:#45614f}
+html body .loader{border-color:#dcead9;border-top-color:#237a47}
+html body .small{font-size:.92rem;color:#45614f}
+@keyframes cfPop{from{transform:scale(.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){html body .check{animation:none}}
