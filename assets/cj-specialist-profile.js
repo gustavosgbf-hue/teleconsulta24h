@@ -37,7 +37,7 @@
     </div></fieldset>
     <p class="note">O pagamento será solicitado somente após a confirmação do horário.</p>
     <label class="field">Nome completo<input name="nome" autocomplete="name" minlength="2" maxlength="120" required></label>
-    <label class="field">Telefone ou e-mail<input name="contato" type="text" placeholder="(DDD) 90000-0000 ou e-mail" maxlength="160" required></label>
+    <label class="field">E-mail (preferencial) ou telefone<input name="contato" type="text" placeholder="seu@email.com ou telefone com DDD" maxlength="160" required></label>
     <label class="field">Melhor período<select name="preferencia" required><option value="qualquer">Qualquer horário</option><option value="manha">Manhã</option><option value="tarde">Tarde</option><option value="noite">Noite</option></select></label>
     <label class="consent"><input type="checkbox" name="consentimento" required><span>Autorizo o contato da ConsultaJá24h para combinar o horário desta consulta. <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Política de privacidade</a>.</span></label>
     <button type="submit">Enviar solicitação</button>
