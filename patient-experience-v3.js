@@ -130,10 +130,14 @@
       ret.querySelector('button').onclick=function(){try{if(typeof copiarLinkRetorno==='function')copiarLinkRetorno();this.textContent='Link copiado';var b=this;setTimeout(function(){b.textContent='Copiar link de acesso'},1600)}catch(e){}};
     }
     if(window.__cjModoTeste)return;
-    accessCard=document.getElementById('cjAccessCard');if(!accessCard){accessCard=document.createElement('section');accessCard.id='cjAccessCard';accessCard.className='cj-access-card';var target=document.getElementById('cjReturnCompact');wait.insertBefore(accessCard,target||document.querySelector('.chat-consulta'));}
-    var active=!!token(),d=deviceCopy();accessCard.className='cj-access-card'+(active?' cj-access-success':'');
-    accessCard.innerHTML='<div class="cj-access-head"><div class="cj-access-icon">'+svg('folder')+'</div><div class="cj-access-copy"><div class="cj-access-title">'+(active?'Seu acesso está pronto':'Seu acesso ConsultaJá24h')+'</div><div class="cj-access-sub">'+(active?'Consultas, documentos e este atendimento ficam organizados na sua área.':'Ative gratuitamente enquanto aguarda. Depois você retoma consultas e documentos sem depender deste link.')+'</div><div class="cj-access-actions"><button class="cj-access-btn" id="cjAccessMain">'+(active?'Abrir minha área':'Ativar meu acesso')+'</button>'+(active?'<button class="cj-access-btn secondary" id="cjNewConsult">Nova consulta</button>':'')+'</div><div class="cj-access-foot">Opcional. Seu atendimento continua normalmente.</div></div></div><div class="cj-device-row"><div class="cj-device-note">'+esc(d.note)+'</div><button class="cj-device-action" id="cjDeviceBtn" '+((isStandalone()&&window.Notification&&Notification.permission==='granted')?'disabled':'')+'>'+esc(d.label)+'</button></div>';
-    document.getElementById('cjAccessMain').onclick=function(){if(active)location.href='/conta/';else beginAccess()};var nc=document.getElementById('cjNewConsult');if(nc)nc.onclick=function(){location.href='/consulta/?utm_source=area_paciente&utm_medium=owned&utm_campaign=nova_consulta'};var db=document.getElementById('cjDeviceBtn');if(db&&!db.disabled)db.onclick=deviceAction;
+    // Sem convite para o app aqui: o medico costuma assumir em poucos minutos.
+    // O convite fica no fim da consulta (patient-chat-ux-v6.js). Resta so o aviso de mensagens.
+    accessCard=document.getElementById('cjAccessCard');if(accessCard){accessCard.remove();accessCard=null}
+    var compact=document.getElementById('cjReturnCompact'),aviso=document.getElementById('cjDeviceBtn');
+    var podeAvisar=!isIOS()&&!window.ReactNativeWebView&&!!window.Notification&&Notification.permission==='default';
+    if(!podeAvisar){if(aviso)aviso.remove();return}
+    if(!aviso&&compact){aviso=document.createElement('button');aviso.type='button';aviso.id='cjDeviceBtn';aviso.textContent='Ativar notificações';
+      aviso.onclick=async function(){if(typeof window.cjAtivarPushPaciente==='function'){await window.cjAtivarPushPaciente();setTimeout(renderAccessCard,250)}};compact.appendChild(aviso)}
   }
 
   var cjConsultWasActive=false;

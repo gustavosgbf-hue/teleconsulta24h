@@ -59,3 +59,5 @@ html.cjv:not(.cj-clinical-test) #s-espera:not(.cj-consult-active) .espera-anim:n
 @keyframes fluxoGira{to{transform:rotate(360deg)}}
 html.cjv:not(.cj-clinical-test) .nav__brand .tag24{opacity:1!important}
 @media(prefers-reduced-motion:reduce){html.cjv #s-espera .espera-anim::after{animation:none!important}}
+#s-espera:not(.cj-consult-active) .cj-return-link{flex-wrap:wrap}
+#s-espera:not(.cj-consult-active) #cjDeviceBtn{margin-left:14px;text-decoration:underline;text-underline-offset:3px}
