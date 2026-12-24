@@ -537,12 +537,14 @@
  .mobile-app-home__primary .mobile-app-home__price strong{font-size:1.55rem}
  .mobile-app-home__primary b{background:#a8d4c3;color:#071a14;border-radius:12px;min-height:49px;margin-top:15px;box-shadow:none;font-size:.91rem}
  .mobile-app-home__grid{gap:10px;margin-top:10px}
- .mobile-app-home__service{min-height:107px;padding:14px;border-radius:16px;background:#ffffff07;border:1px solid #ffffff17}
+ .mobile-app-home__service{box-sizing:border-box;min-height:80px;padding:9px 10px;border-radius:13px;background:#ffffff07;border:1px solid #ffffff17}
  .mobile-app-home__service--featured{background:#a8d4c30c;border-color:#a8d4c32e}
  .mobile-app-home__service-icon,.mobile-app-home__psych-badge{background:#a8d4c316;color:#a8d4c3;border-color:#a8d4c32e}
- .mobile-app-home__service strong{font-size:.86rem;margin-top:9px}
+ .mobile-app-home__service strong{font-size:.83rem;margin-top:5px}
+ .mobile-app-home__service-icon{width:26px;height:26px;border-radius:8px}
  .mobile-app-home__service small,.mobile-app-home__psych small{color:#aabdb4;font-size:.72rem}
- .mobile-app-home__psych{border-radius:16px;padding:12px 14px}
+ .mobile-app-home__psych{border-radius:13px;padding:9px 12px;gap:9px}
+ .mobile-app-home__psych-badge{width:30px;height:30px;border-radius:9px}
  .mobile-app-home__psych small{white-space:normal}
  .mobile-app-home__proof{padding:16px 0 0;font-size:.69rem;color:#b2c3bb;gap:7px 12px}
  .mobile-app-home__proof strong{color:#e1f2d8;font-size:.71rem}
@@ -631,7 +633,7 @@
     .home-specialties__note::before{margin-top:5px}
   }
 </style>
-<link rel="stylesheet" href="/assets/cj-specialist-profile.css?v=20261223b">
+<link rel="stylesheet" href="/assets/cj-specialist-profile.css?v=20261224b">
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NN2WKSD6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -678,7 +680,7 @@
     <a class="mobile-app-home__service" href="#especialidades">
       <span class="mobile-app-home__service-icon">+</span>
       <strong>Especialistas</strong>
-      <small>Endocrino e Psiquiatria · Conheça</small>
+      <small>3 especialidades</small>
     </a>
   </div>
 
@@ -718,7 +720,7 @@
           <div class="hero__actions">
             <a class="home-consult-cta js-web-link" href="/consulta/" data-placement="hero">Iniciar consulta agora <span aria-hidden="true">→</span></a>
             <a class="hero-specialties-link" href="#especialidades">
-              <span><strong>Novas especialidades</strong><small>Endocrinologia e Psiquiatria · Conheça a equipe</small></span>
+              <span><strong>Novas especialidades</strong><small>Endocrinologia, Psiquiatria e Ginecologia · Conheça a equipe</small></span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </a>
             <div class="hero__app-label">Baixe grátis e tenha a ConsultaJá24h sempre à mão.</div>
@@ -747,17 +749,21 @@
           <p class="section-lead">Escolha uma especialidade para conhecer o profissional.</p>
         </div>
         <div class="home-specialties__grid">
-          <button type="button" class="home-specialty" data-cj-specialty="endocrinologia" aria-haspopup="dialog">
+          <button type="button" class="home-specialty" data-cj-specialty="endocrinologia" aria-label="Endocrinologia" aria-haspopup="dialog">
             <div class="home-specialty__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c-1.5-2-2.7-5.5-5.5-5.5C3.8 5.5 3 8.1 3 11c0 4 2.4 7.5 5.4 7.5 1.5 0 2.7-1.1 3.6-3.7.9 2.6 2.1 3.7 3.6 3.7 3 0 5.4-3.5 5.4-7.5 0-2.9-.8-5.5-3.5-5.5-2.8 0-4 3.5-5.5 5.5Z"/><path d="M12 11v4"/></svg>
             </div>
-            <strong class="home-specialty__label">Endocrinologia</strong><span class="home-specialty__arrow" aria-hidden="true">›</span>
+            <strong class="home-specialty__label"><span class="cj-specialty-full">Endocrinologia</span><span class="cj-specialty-short">Endocrinologia</span></strong><span class="home-specialty__arrow" aria-hidden="true">›</span>
           </button>
           <button type="button" class="home-specialty" data-cj-specialty="psiquiatria" aria-haspopup="dialog">
             <div class="home-specialty__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3.5 3.5 0 0 0-6.6 1.6A3.7 3.7 0 0 0 4 13a3.7 3.7 0 0 0 2.6 5.8A3.5 3.5 0 0 0 12 19m0-14a3.5 3.5 0 0 1 6.6 1.6A3.7 3.7 0 0 1 20 13a3.7 3.7 0 0 1-2.6 5.8A3.5 3.5 0 0 1 12 19m0-14v14M7 9c0 2 1 3 3 3M17 9c0 2-1 3-3 3"/></svg>
             </div>
             <strong class="home-specialty__label">Psiquiatria</strong><span class="home-specialty__arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="home-specialty" data-cj-specialty="ginecologia" aria-label="Ginecologia e Obstetrícia" aria-haspopup="dialog">
+            <div class="home-specialty__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="5.5"/><path d="M12 14v7m-3.5-3.5h7"/></svg></div>
+            <strong class="home-specialty__label"><span class="cj-specialty-full">Ginecologia e Obstetrícia</span><span class="cj-specialty-short">Ginecologia</span></strong><span class="home-specialty__arrow" aria-hidden="true">›</span>
           </button>
         </div>
       </div>
@@ -1199,6 +1205,6 @@
   });
 })();
 </script>
-<script defer src="/assets/cj-specialist-profile.js?v=20261223b"></script>
+<script defer src="/assets/cj-specialist-profile.js?v=20261224a"></script>
 </body>
 </html>
