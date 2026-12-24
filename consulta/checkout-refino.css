@@ -121,3 +121,33 @@ html.cj-embedded-checkout #moOverlay#moOverlay{background:#002017!important}
 @media(min-width:641px){#moOverlay#moOverlay .mo-box{border-radius:30px;box-shadow:0 30px 80px -24px rgba(0,26,18,.6)}#moOverlay#moOverlay .mo-step,#moOverlay#moOverlay .mo-exit{padding:6px 24px 26px}#moOverlay#moOverlay .mo-head{padding:20px 24px 12px}}
 @media(max-width:374px){#moOverlay#moOverlay .mtab{gap:8px;padding:8px}#moOverlay#moOverlay .mtab__icon{flex-basis:30px;width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){#moOverlay#moOverlay *{transition:none!important}}
+
+/* celular: mais compacto, para o passo do telefone caber na tela */
+@media(max-width:640px){
+#moOverlay#moOverlay .mo-head{padding:12px 18px 8px}
+#moOverlay#moOverlay .mo-head h3{font-size:1.2rem}
+#moOverlay#moOverlay .mo-x{width:32px;height:32px;font-size:.78rem}
+#moOverlay#moOverlay .mo-x::after{inset:-7px}
+#moOverlay#moOverlay .mo-step,#moOverlay#moOverlay .mo-exit{padding:4px 18px calc(16px + env(safe-area-inset-bottom,0px));gap:11px}
+#moOverlay#moOverlay #moModoHeader{display:none!important}
+#moOverlay#moOverlay #moStep1>div:has(#moResumoPreco),#moOverlay#moOverlay .mprice{padding:11px 14px!important;border-radius:15px!important}
+#moOverlay#moOverlay #moStep1>div:has(#moResumoPreco)>div:first-child{font-size:.8rem!important}
+#moOverlay#moOverlay #moResumoProduto,#moOverlay#moOverlay .mprice__product{font-size:.94rem!important}
+#moOverlay#moOverlay #moResumoPreco{font-size:1.2rem!important}
+#moOverlay#moOverlay .mprice__meta{font-size:.8rem}
+#moOverlay#moOverlay .mpriceval{font-size:1.4rem}
+#moOverlay#moOverlay #moStep1>#moRegraPediatriaInicio+p{margin:4px 0 -8px!important;font-size:1.04rem!important}
+#moOverlay#moOverlay #moStep1>p:not(.mtrust){font-size:.84rem!important;line-height:1.4!important}
+#moOverlay#moOverlay .ml,#moOverlay#moOverlay .mpatient-choice__title,#moOverlay#moOverlay .mpay-eyebrow{font-size:.84rem}
+#moOverlay#moOverlay .ml{margin-bottom:5px}
+#moOverlay#moOverlay .mi{min-height:48px;padding:10px 14px;border-radius:14px;font-size:16px}
+#moOverlay#moOverlay .mpatient-choice__title{margin-bottom:6px}
+#moOverlay#moOverlay .mpatient-choice__options{border-radius:15px}
+#moOverlay#moOverlay .mpatient-choice__btn{min-height:40px;border-radius:12px;font-size:.9rem}
+#moOverlay#moOverlay .mpatient-choice__note{margin-top:6px;font-size:.78rem;line-height:1.35}
+#moOverlay#moOverlay .mcta{min-height:50px;padding:12px 20px;border-radius:16px;font-size:1rem}
+#moOverlay#moOverlay .mtrust{font-size:.78rem!important;line-height:1.4}
+#moOverlay#moOverlay .mtab{min-height:54px}
+#moOverlay#moOverlay .mtab__label{font-size:.94rem}
+#moOverlay#moOverlay :is(.mpix-alert,.msecure-note,.mnote,.mhelp){font-size:.8rem;line-height:1.4}
+}
