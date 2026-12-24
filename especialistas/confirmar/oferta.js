@@ -14,8 +14,8 @@ async function call(path,body){
 }
 function show(d){
  state=d.estado;$('details').hidden=false;$('doctor').textContent=d.profissional;$('slot').textContent=date(d.horario);$('value').textContent='Consulta por chat · '+money(d.valor_centavos);
- $('payment').hidden=d.estado!=='ofertada'&&!(d.estado==='aguardando_pagamento'&&!d.codigo);for(const button of $('payment').querySelectorAll('button'))button.hidden=d.estado==='aguardando_pagamento'&&button.value!==d.metodo;$('pix').hidden=true;$('resume').hidden=true;$('portal').hidden=d.estado!=='confirmada';
- if(d.estado==='ofertada'){$('title').textContent='Confirme seu horário';status('Horário disponível. Inicie o pagamento até '+date(d.expira_em)+'.');}
+ $('payment').hidden=d.estado!=='ofertada'&&!(d.estado==='aguardando_pagamento'&&!d.codigo);for(const button of $('payment').querySelectorAll('button'))button.hidden=d.estado==='aguardando_pagamento'?button.value!==d.metodo:!(d.metodos_disponiveis||[]).includes(button.value);$('pix').hidden=true;$('resume').hidden=true;$('portal').hidden=d.estado!=='confirmada';
+ if(d.estado==='ofertada'){$('title').textContent='Confirme seu horário';status((d.metodos_disponiveis||[]).length?'Horário disponível. Inicie o pagamento até '+date(d.expira_em)+'.':'Pagamento temporariamente indisponível. Tente novamente.');}
  else if(d.estado==='confirmada'){$('title').textContent='Consulta confirmada';status('Recebemos seu pagamento. Acesse sua conta no horário marcado. Se for seu primeiro atendimento, confira o e-mail para criar a senha.');clearInterval(polling);}
  else if(d.estado==='aguardando_pagamento'){$('title').textContent='Aguardando pagamento';status('Seu horário está reservado enquanto o pagamento é processado.');if(d.metodo==='pix'&&d.codigo){$('pixCode').value=d.codigo;$('pix').hidden=false;}if(d.metodo==='cartao'&&goodStripe(d.codigo)){$('resume').hidden=false;$('resume').onclick=()=>location.assign(d.codigo);}}
  else if(d.estado==='reconciliar'){$('title').textContent='Pagamento em conferência';status('Não faça outro pagamento. Estamos verificando o status desta reserva.');}
