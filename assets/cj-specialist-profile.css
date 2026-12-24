@@ -88,4 +88,29 @@ dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in r
 @media(max-width:680px){dialog#cj-specialist-profile{width:calc(100% - 20px);max-width:440px;margin:auto auto calc(14px + env(safe-area-inset-bottom,0px));border-radius:30px}.cj-specialist-sheet{padding:18px}.cj-specialist-sheet::before{content:none}}
 @media(prefers-reduced-motion:reduce){dialog#cj-specialist-profile,dialog#cj-specialist-profile::backdrop,.cj-specialist-sheet__avatar{animation:none}.cj-specialist-sheet__cta{transition:none}}
 
-.cj-specialist-sheet__picker{display:flex;gap:8px;margin:0 56px 14px 0}.cj-specialist-sheet__picker[hidden]{display:none}.cj-specialist-sheet__picker button{flex:1;padding:9px 10px;border-radius:999px;border:1px solid #cfe0d5;background:#fff;color:#1d4d37;font:600 .92rem/1.2 inherit;cursor:pointer}.cj-specialist-sheet__picker button[aria-selected="true"]{background:#1d6a43;border-color:#1d6a43;color:#fff}
+
+.cj-specialist-sheet__list{display:grid;gap:10px;margin:0 52px 4px 0}.cj-specialist-sheet__list[hidden],.cj-specialist-sheet__person[hidden],.cj-specialist-sheet__back[hidden]{display:none}
+.cj-specialist-sheet__back{background:none;border:0;padding:0 0 12px;color:#1d6a43;font:600 .95rem/1.2 inherit;cursor:pointer}
+.cj-doc-row{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border:1px solid #d7e5db;border-radius:18px;background:#fff;text-align:left;cursor:pointer;color:#13251c;font:inherit;transition:border-color .15s,transform .15s}
+.cj-doc-row:hover{border-color:#9cc9ad}.cj-doc-row:active{transform:scale(.99)}
+.cj-doc-row__avatar{width:56px;height:56px;flex:0 0 56px;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:#e0efe5;color:#1d6a43;font-weight:650}
+.cj-doc-row__avatar img,.cj-all__mini img{width:100%;height:100%;object-fit:cover;display:block}
+.cj-doc-row__text{display:grid;gap:2px;flex:1;min-width:0}.cj-doc-row__text strong{font-size:1rem;line-height:1.25}
+.cj-doc-row__kicker{color:#1d6a43;font-size:.9rem}.cj-doc-row__cred{color:#5b6b62;font-size:.82rem}
+.cj-doc-row__arrow{color:#1d6a43;font-size:1.4rem}
+.cj-all{margin-top:16px}
+.cj-all__toggle{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid #d7e5db;border-radius:18px;background:#fff;cursor:pointer;font:inherit;color:#13251c}
+.cj-all__stack{display:flex}.cj-all__mini{width:34px;height:34px;border-radius:11px;overflow:hidden;display:grid;place-items:center;background:#e0efe5;color:#1d6a43;font-size:.7rem;font-weight:700;border:2px solid #fff;margin-left:-8px}.cj-all__mini:first-child{margin-left:0}
+.cj-all__label{flex:1;text-align:left;font-weight:650}
+.cj-all__count{min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#1d6a43;color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;transition:transform .3s}
+.cj-all.is-open .cj-all__count{transform:rotate(360deg)}
+.cj-all__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.cj-all.is-open .cj-all__panel{grid-template-rows:1fr}
+.cj-all__inner{overflow:hidden}
+.cj-all__chips{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 10px}
+.cj-all__chips button{padding:8px 13px;border-radius:999px;border:1px solid #cfe0d5;background:#fff;color:#1d4d37;font:600 .88rem/1.2 inherit;cursor:pointer}
+.cj-all__chips button[aria-pressed="true"]{background:#1d6a43;border-color:#1d6a43;color:#fff}
+.cj-all__rows{display:grid;gap:10px;padding-bottom:4px}
+@media(prefers-reduced-motion:reduce){.cj-all__panel,.cj-all__count{transition:none}}
+.cj-specialist-sheet__bio{margin:2px 0 16px;color:#3d5046;font-size:.92rem;line-height:1.5;max-height:9.2em;overflow:hidden;position:relative;cursor:pointer}.cj-specialist-sheet__bio[hidden]{display:none}.cj-specialist-sheet__bio p{margin:0 0 .6em}.cj-specialist-sheet__bio:not(.is-open)::after{content:"Ler mais";position:absolute;right:0;bottom:0;padding-left:40px;background:linear-gradient(90deg,transparent,#eef4ef 35%);color:#1d6a43;font-weight:650}.cj-specialist-sheet__bio.is-open{max-height:none}
+.cj-doc-row__micro{color:#2f4a3c;font-size:.84rem;line-height:1.35;margin-top:3px}
