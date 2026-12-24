@@ -61,3 +61,11 @@ html.cjv:not(.cj-clinical-test) .nav__brand .tag24{opacity:1!important}
 @media(prefers-reduced-motion:reduce){html.cjv #s-espera .espera-anim::after{animation:none!important}}
 #s-espera:not(.cj-consult-active) .cj-return-link{flex-wrap:wrap}
 #s-espera:not(.cj-consult-active) #cjDeviceBtn{margin-left:14px;text-decoration:underline;text-underline-offset:3px}
+
+/* fim da consulta: guardar o documento no app */
+html.cjv #s-encerrado .cj-save-docs{margin-top:12px}
+html.cjv #s-encerrado .cj-save-docs__btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 18px;border-radius:18px;background:#123d2d;color:#f4f1ea;font:700 1.04rem/1.2 Outfit,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;transition:transform .16s}
+html.cjv[data-cjv-theme=dark] #s-encerrado .cj-save-docs__btn{background:#8bdd86;color:#002017}
+html.cjv #s-encerrado .cj-save-docs__btn:active{transform:scale(.98)}
+html.cjv #s-encerrado .cj-save-docs__btn svg{width:21px;height:21px;flex:none}
+html.cjv #s-encerrado .cj-save-docs__sub{margin:9px 6px 0;font:400 .88rem/1.45 Outfit,system-ui,sans-serif;text-align:center;color:var(--cjv-ink2)}
