@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const doctors = Object.freeze({
-    endocrinologia: { name: 'Dra. Mariana J. Franco', specialty: 'Endocrinologia', credentials: 'CRM-SP 236748 · RQE 136829', initials: 'MF', photo: 'https://arquivos.consultaja24h.com.br/especialistas/11_1774627222500.jpg', prices: { chat: 'R$ 250,00', video: 'R$ 250,00' } },
+    endocrinologia: { name: 'Dra. Mariana J. Franco', specialty: 'Endocrinologia', credentials: 'CRM-SP 236748 · RQE 136829', initials: 'MF', photo: 'https://arquivos.consultaja24h.com.br/especialistas/11_1774627222500.jpg', prices: { chat: 'R$ 250,00', video: 'R$ 270,00' } },
     ginecologia: { name: 'Dra. Margareth Menezes Siqueira', specialty: 'Ginecologia e Obstetrícia', credentials: 'CRM-SP 55650 · RQE 138824', initials: 'MS' },
     psiquiatria: { name: 'Dr. Augusto Cézar de Carvalho Souza', specialty: 'Psiquiatria', credentials: 'CRM-MA 5409 · RQE 2351', initials: 'AS', photo: '/assets/especialistas/augusto.jpg' },
   });
