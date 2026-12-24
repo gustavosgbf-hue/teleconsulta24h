@@ -2,8 +2,8 @@
   'use strict';
   // Lista temporária até cada médico ter perfil no painel V4. Ordem = ordem de exibição.
   const DOCS = Object.freeze([
-    { key: 'endocrinologia', name: 'Dr. Jonathan Oliveira de Medeiros', specialty: 'Endocrinologista', credentials: 'CRM-RJ 1097270 · RQE 34202 · RQE 44825', initials: 'JM', photo: '/assets/especialistas/jonathan.jpg' },
-    { key: 'endocrinologia', name: 'Dra. Mariana J. Franco', specialty: 'Endocrinologista', credentials: 'CRM-SP 236748 · RQE 136829', initials: 'MF', photo: 'https://arquivos.consultaja24h.com.br/especialistas/11_1774627222500.jpg', prices: { chat: 'R$ 250,00', video: 'R$ 270,00' }, bio: "Sou médica formada pela Universidade Anhembi Morumbi (SP), com especialização em Clínica Médica pelo Hospital do Servidor Público Estadual de São Paulo e Endocrinologia pelo Hospital Santa Marcelina (SP).\n\nAcredito em uma medicina centrada no paciente, com escuta ativa, atenção genuína e cuidado individualizado. Busco compreender não apenas as queixas, mas o contexto de cada pessoa, valorizando uma abordagem completa e humanizada.\n\nMinhas consultas são conduzidas com responsabilidade e propósito: cada orientação e prescrição é pensada de forma criteriosa, respeitando as particularidades de cada paciente, como se fosse único. Meu objetivo é promover saúde de forma consistente, acolhedora e baseada em evidências." },
+    { key: 'endocrinologia', name: 'Dr. Jonathan Oliveira de Medeiros', specialty: 'Endocrinologista', credentials: 'CRM-RJ 1097270 · RQE 34202 · RQE 44825', initials: 'JM', photo: '/assets/especialistas/jonathan.jpg', micro: 'Endocrinologia pela UFRJ, Clínica Médica pela UERJ' },
+    { key: 'endocrinologia', name: 'Dra. Mariana J. Franco', specialty: 'Endocrinologista', credentials: 'CRM-SP 236748 · RQE 136829', initials: 'MF', photo: 'https://arquivos.consultaja24h.com.br/especialistas/11_1774627222500.jpg', prices: { chat: 'R$ 250,00', video: 'R$ 270,00' }, micro: 'Endocrinologia pelo Hospital Santa Marcelina (SP)', bio: "Sou médica formada pela Universidade Anhembi Morumbi (SP), com especialização em Clínica Médica pelo Hospital do Servidor Público Estadual de São Paulo e Endocrinologia pelo Hospital Santa Marcelina (SP).\n\nAcredito em uma medicina centrada no paciente, com escuta ativa, atenção genuína e cuidado individualizado. Busco compreender não apenas as queixas, mas o contexto de cada pessoa, valorizando uma abordagem completa e humanizada.\n\nMinhas consultas são conduzidas com responsabilidade e propósito: cada orientação e prescrição é pensada de forma criteriosa, respeitando as particularidades de cada paciente, como se fosse único. Meu objetivo é promover saúde de forma consistente, acolhedora e baseada em evidências." },
     { key: 'psiquiatria', name: 'Dr. Augusto Cézar de Carvalho Souza', specialty: 'Psiquiatra', credentials: 'CRM-MA 5409 · RQE 2351', initials: 'AS', photo: '/assets/especialistas/augusto.jpg' },
     { key: 'ginecologia', name: 'Dra. Margareth Menezes Siqueira', specialty: 'Ginecologista e obstetra', credentials: 'CRM-SP 55650 · RQE 138824', initials: 'MS' },
   ]);
@@ -20,7 +20,8 @@
     const n=document.createElement('strong');n.textContent=doc.name;
     const k=document.createElement('span');k.className='cj-doc-row__kicker';k.textContent=doc.specialty;
     const c=document.createElement('span');c.className='cj-doc-row__cred';c.textContent=doc.credentials;
-    t.append(n,k,c);const a=document.createElement('span');a.className='cj-doc-row__arrow';a.setAttribute('aria-hidden','true');a.textContent='›';
+    t.append(n,k,c);
+    if(doc.micro){const m=document.createElement('span');m.className='cj-doc-row__micro';m.textContent=doc.micro;t.append(m)}const a=document.createElement('span');a.className='cj-doc-row__arrow';a.setAttribute('aria-hidden','true');a.textContent='›';
     b.append(t,a);b.addEventListener('click',()=>onPick(doc,b));return b;
   }
   const endpoint = 'https://triagem-api.onrender.com/api/especialistas/solicitacoes';

@@ -113,3 +113,4 @@ dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in r
 .cj-all__rows{display:grid;gap:10px;padding-bottom:4px}
 @media(prefers-reduced-motion:reduce){.cj-all__panel,.cj-all__count{transition:none}}
 .cj-specialist-sheet__bio{margin:2px 0 16px;color:#3d5046;font-size:.92rem;line-height:1.5;max-height:9.2em;overflow:hidden;position:relative;cursor:pointer}.cj-specialist-sheet__bio[hidden]{display:none}.cj-specialist-sheet__bio p{margin:0 0 .6em}.cj-specialist-sheet__bio:not(.is-open)::after{content:"Ler mais";position:absolute;right:0;bottom:0;padding-left:40px;background:linear-gradient(90deg,transparent,#eef4ef 35%);color:#1d6a43;font-weight:650}.cj-specialist-sheet__bio.is-open{max-height:none}
+.cj-doc-row__micro{color:#2f4a3c;font-size:.84rem;line-height:1.35;margin-top:3px}
