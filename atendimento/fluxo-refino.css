@@ -65,5 +65,5 @@ html.cjv #s-espera:not(.cj-consult-active) .cj-app-card .cj-access-sub{margin-to
 #s-espera .cj-stores{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
 #s-espera .cj-store{display:block;border-radius:9px}
 #s-espera .cj-store img{display:block;height:46px;width:auto}
-#s-espera .cj-store--gp img{height:62px;margin:-8px -9px}
+#s-espera .cj-store--gp img{height:62px;margin:-8px 0}
 #s-espera .cj-app-card .cj-device-row{gap:20px}
