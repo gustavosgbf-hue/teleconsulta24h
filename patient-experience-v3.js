@@ -131,9 +131,20 @@
     }
     if(window.__cjModoTeste)return;
     accessCard=document.getElementById('cjAccessCard');if(!accessCard){accessCard=document.createElement('section');accessCard.id='cjAccessCard';accessCard.className='cj-access-card';var target=document.getElementById('cjReturnCompact');wait.insertBefore(accessCard,target||document.querySelector('.chat-consulta'));}
-    var active=!!token(),d=deviceCopy();accessCard.className='cj-access-card'+(active?' cj-access-success':'');
-    accessCard.innerHTML='<div class="cj-access-head"><div class="cj-access-icon">'+svg('folder')+'</div><div class="cj-access-copy"><div class="cj-access-title">'+(active?'Seu acesso está pronto':'Seu acesso ConsultaJá24h')+'</div><div class="cj-access-sub">'+(active?'Consultas, documentos e este atendimento ficam organizados na sua área.':'Ative gratuitamente enquanto aguarda. Depois você retoma consultas e documentos sem depender deste link.')+'</div><div class="cj-access-actions"><button class="cj-access-btn" id="cjAccessMain">'+(active?'Abrir minha área':'Ativar meu acesso')+'</button>'+(active?'<button class="cj-access-btn secondary" id="cjNewConsult">Nova consulta</button>':'')+'</div><div class="cj-access-foot">Opcional. Seu atendimento continua normalmente.</div></div></div><div class="cj-device-row"><div class="cj-device-note">'+esc(d.note)+'</div><button class="cj-device-action" id="cjDeviceBtn" '+((isStandalone()&&window.Notification&&Notification.permission==='granted')?'disabled':'')+'>'+esc(d.label)+'</button></div>';
-    document.getElementById('cjAccessMain').onclick=function(){if(active)location.href='/conta/';else beginAccess()};var nc=document.getElementById('cjNewConsult');if(nc)nc.onclick=function(){location.href='/consulta/?utm_source=area_paciente&utm_medium=owned&utm_campaign=nova_consulta'};var db=document.getElementById('cjDeviceBtn');if(db&&!db.disabled)db.onclick=deviceAction;
+    // Convite para o app: so a loja do aparelho. A consulta segue normal pelo navegador.
+    if(window.ReactNativeWebView){accessCard.remove();return}
+    var active=!!token(),ios=isIOS(),android=isAndroid(),podeAvisar=!ios&&!!window.Notification&&Notification.permission!=='granted';
+    function selo(loja){return loja==='apple'
+      ?'<a class="cj-store" data-loja="apple" href="https://apps.apple.com/app/consultaj%C3%A124h/id6803718849" target="_blank" rel="noopener"><img src="/assets/store-badges/app-store.svg" alt="Baixar na App Store" width="132" height="44"></a>'
+      :'<a class="cj-store cj-store--gp" data-loja="google" href="https://play.google.com/store/apps/details?id=com.consultaja24h.app&referrer='+encodeURIComponent('utm_source=site&utm_medium=atendimento&utm_campaign=espera')+'" target="_blank" rel="noopener"><img src="/assets/store-badges/google-play.png" alt="Disponível no Google Play" width="148" height="57"></a>'}
+    accessCard.className='cj-access-card cj-app-card';
+    accessCard.innerHTML='<div class="cj-access-title">Prefere continuar no app?</div><div class="cj-access-sub">Entre com o mesmo celular e CPF e confirme o código no e-mail. Sua consulta aparece lá, de onde parou. Ou continue por aqui, normalmente.</div><div class="cj-stores">'+(ios?selo('apple'):android?selo('google'):selo('apple')+selo('google'))+'</div>'+
+      (podeAvisar||active?'<div class="cj-device-row">'+(podeAvisar?'<button type="button" class="cj-device-action" id="cjDeviceBtn">Ativar notificações</button>':'')+(active?'<button type="button" class="cj-device-action" id="cjAccessMain">Abrir minha área</button>':'')+'</div>':'');
+    [].forEach.call(accessCard.querySelectorAll('.cj-store'),function(a){a.addEventListener('click',function(){
+      try{var apple=a.getAttribute('data-loja')==='apple';window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:apple?'app_store_click':'google_play_click',placement:'atendimento_espera',store:apple?'app_store':'google_play'})}catch(e){}
+    })});
+    var am=document.getElementById('cjAccessMain');if(am)am.onclick=function(){location.href='/conta/'};
+    var db=document.getElementById('cjDeviceBtn');if(db)db.onclick=async function(){if(typeof window.cjAtivarPushPaciente==='function'){await window.cjAtivarPushPaciente();setTimeout(renderAccessCard,250)}};
   }
 
   var cjConsultWasActive=false;
