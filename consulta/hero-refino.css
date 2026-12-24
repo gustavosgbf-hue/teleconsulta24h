@@ -1,0 +1,87 @@
+/* Topo da /consulta/: uma acao por tela, celular saindo do rodape do hero. */
+html body .nav{background:rgba(0,26,18,.82)!important;border-bottom-color:rgba(242,238,228,.08)!important;box-shadow:none!important}
+html body .nav__logo{font-weight:700!important;letter-spacing:-.035em!important;text-shadow:none!important}
+html body .nav__logo .c1,html body .nav__logo .c3{font-size:1em!important;font-weight:700!important;letter-spacing:inherit!important;margin:0!important;color:#f4f1ea!important;-webkit-text-fill-color:#f4f1ea!important}
+html body .nav__logo .c2{font-size:1em!important;font-weight:700!important;letter-spacing:inherit!important;margin:0!important;color:#8bdd86!important;-webkit-text-fill-color:#8bdd86!important}
+
+html body .cjx-hero{--pw:clamp(318px,25vw,356px);background:radial-gradient(56% 78% at 75% 62%,#13492f 0,rgba(19,73,47,0) 72%),#002017}
+html body .cjx-hero .cjx-hero__glow{display:none}
+html body .cjx-hero .cjx-hero__in{align-items:stretch;gap:56px;padding:0 32px;min-height:0;height:clamp(600px,calc(100svh - 66px),760px);grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+html body .cjx-hero .cjx-copy{max-width:600px;align-self:center;padding:36px 0 40px}
+html body .cjx-hero .cjx-h1{margin-top:22px;font-weight:700;font-size:clamp(2.9rem,4.7vw,4.25rem);line-height:1.02;letter-spacing:-.045em}
+html body .cjx-hero .cjx-sub{margin-top:20px;font-size:1.2rem;color:rgba(242,238,228,.8);max-width:420px}
+html body .cjx-hero .cjx-ctas{margin-top:34px;gap:14px 24px;flex-direction:row-reverse;justify-content:flex-end}
+html body .cjx-hero .cjx-price{margin:0;gap:0;flex-direction:column;align-items:flex-start}
+html body .cjx-hero .cjx-price__v{font-size:1.7rem;font-weight:700;letter-spacing:-.035em}
+html body .cjx-hero .cjx-price__n{padding:0;border:0;margin-top:5px;font-size:.86rem;color:rgba(242,238,228,.72)}
+html body .cjx-hero .cjx-price__n br{display:none}
+html body .cjx-hero #heroCTA{margin:0!important;min-height:62px;padding:0 28px 0 30px;border-radius:18px;font-weight:700;font-size:1.1rem;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+html body .cjx-hero .cjx-meta{order:-1!important;margin:0;font-size:.9rem;color:rgba(242,238,228,.72)}
+html body .cjx-hero .cjx-trust{margin:44px 0 0;padding:0;max-width:none;border:0;justify-content:flex-start;gap:14px 22px}
+html body .cjx-hero .cjx-trust .cjx-apps,html body .cjx-hero .cjx-trust #heroSecurity{margin:0!important}
+html body .cjx-hero .cjx-trust .hero__app-proof-label{display:none}
+html body .cjx-hero .cjx-trust #heroSecurity{color:rgba(242,238,228,.72)!important}
+
+/* celular */
+html body .cjx-hero .cjx-stage{justify-content:flex-start;padding-top:44px;overflow:hidden}
+html body .cjx-hero .cjx-phone{aspect-ratio:9/23;font-size:calc(var(--pw)/20.5);animation:none;will-change:auto;box-shadow:0 0 0 1px rgba(255,255,255,.07) inset,0 0 0 .14em #060b09 inset,0 40px 80px -30px rgba(0,0,0,.7)}
+html body .cjx-hero .cjx-screen{background:#f4f1ea}
+html body .cjx-hero .cjx-input,html body .cjx-hero .cjx-sheet,html body .cjx-hero .cjx-tri__foot{visibility:hidden}
+html body .cjx-hero .cjx-chat{gap:.62em;padding-top:1.1em}
+html body .cjx-hero .cjx-b{font-size:.8em}
+html body .cjx-hero .cjx-tabs{position:absolute;bottom:66px;left:50%;transform:translateX(-50%);margin:0;z-index:4;background:#0b3325;border-color:transparent}
+html body .cjx-hero .cjx-tab{min-height:44px;padding:0 12px;font-size:.88rem}
+html body .cjx-hero .cjx-disc{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);margin:0;width:calc(var(--pw) - 48px);max-width:none;z-index:4;font-size:.75rem;line-height:1.35;color:#4c6656}
+
+/* especialistas e renovacao */
+.cjx-care{background:#f4f1ea;color:#123d2d;font-family:Outfit,system-ui,sans-serif;position:relative;z-index:1}
+.cjx-care__in{max-width:1180px;margin:0 auto;padding:76px 32px 80px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px;align-items:stretch}
+html body .cjx-care h2{margin:0;font:700 clamp(1.9rem,3vw,2.6rem)/1.08 Outfit,system-ui,sans-serif;letter-spacing:-.035em;color:#123d2d;text-align:left}
+.cjx-care__lead{margin:14px 0 0;font-size:1.08rem;line-height:1.5;color:#45614f;max-width:440px}
+.cjx-care__list{margin-top:30px;border-top:1px solid rgba(18,61,45,.16)}
+html body .cjx-care button.cjx-specialty{display:flex;flex-direction:row;align-items:center;justify-content:space-between;width:100%;min-height:76px!important;padding:0 6px;gap:16px;background:transparent;border:0;border-bottom:1px solid rgba(18,61,45,.16);border-radius:0;color:#123d2d;text-align:left;transition:background .18s,padding .18s}
+html body .cjx-care button.cjx-specialty:hover{background:rgba(18,61,45,.05);padding-left:14px}
+html body .cjx-care button.cjx-specialty:focus-visible{outline:3px solid #237a47;outline-offset:2px}
+html body .cjx-care button.cjx-specialty .cjx-specialty__head{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}
+html body .cjx-care .cjx-specialty__icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#dcead9;color:#1d6a43}
+html body .cjx-care .cjx-specialty__icon svg{width:23px;height:23px}
+html body .cjx-care .cjx-specialty strong{font-size:1.2rem;font-weight:600;letter-spacing:-.02em}
+html body .cjx-care .cjx-specialty__arrow{display:block;font-size:1.7rem;opacity:1;color:#237a47}
+.cjx-care__renew{display:flex;flex-direction:column;align-items:flex-start;padding:32px;border-radius:26px;background:#123d2d;color:#f4f1ea;text-decoration:none;transition:background .18s}
+.cjx-care__renew:hover{background:#174b38}
+.cjx-care__renew:focus-visible{outline:3px solid #237a47;outline-offset:4px}
+.cjx-care__renew-ic{width:52px;height:52px;border-radius:16px;background:rgba(139,221,134,.14);display:grid;place-items:center;margin-bottom:auto}
+.cjx-care__renew-ic svg{width:26px;height:26px}
+.cjx-care__renew-t{margin-top:44px;font-size:1.7rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.cjx-care__renew-s{margin-top:10px;font-size:1.02rem;line-height:1.5;color:rgba(244,241,234,.8)}
+.cjx-care__renew-go{margin-top:24px;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:1.04rem;color:#8bdd86}
+.cjx-care__renew-go svg{transition:transform .18s}
+.cjx-care__renew:hover .cjx-care__renew-go svg{transform:translateX(4px)}
+
+@media(min-width:861px) and (max-width:1400px){html body .cjx-hero .cjx-tab{padding:0 10px;font-size:.82rem}}
+@media(max-width:860px){
+html body .cjx-hero{--pw:min(78vw,318px);background:radial-gradient(90% 40% at 50% 78%,#13492f 0,rgba(19,73,47,0) 75%),#002017}
+html body .cjx-hero .cjx-hero__in{display:block;height:auto;padding:0 20px}
+html body .cjx-hero .cjx-copy{max-width:420px;padding:26px 0 0}
+html body .cjx-hero .cjx-h1{margin-top:18px;font-size:clamp(2.5rem,11.6vw,3.3rem);line-height:1.02}
+html body .cjx-hero .cjx-sub{margin-top:14px;font-size:1.08rem;max-width:320px}
+html body .cjx-hero .cjx-ctas{margin-top:24px;flex-direction:column;align-items:center;gap:14px}
+html body .cjx-hero .cjx-price{flex-direction:row;align-items:baseline;gap:10px;margin-bottom:6px}
+html body .cjx-hero .cjx-price__v{font-size:1.75rem}
+html body .cjx-hero .cjx-price__n{margin:0;font-size:.92rem}
+html body .cjx-hero #heroCTA{width:100%;max-width:none;min-height:60px}
+html body .cjx-hero .cjx-meta{order:0!important;font-size:.88rem}
+html body .cjx-hero .cjx-trust{margin-top:22px;justify-content:center;gap:14px}
+html body .cjx-hero .cjx-stage{height:min(560px,142vw);padding-top:34px;overflow:hidden}
+html body .cjx-hero .cjx-tabs{bottom:62px}
+html body .cjx-hero .cjx-tab{padding:0 9px;font-size:.82rem}
+html body .cjx-hero .cjx-tabs{gap:1px}
+html body .cjx-hero .cjx-b--wide{display:none}
+html body .cjx-hero .cjx-disc{bottom:14px}
+.cjx-care__in{grid-template-columns:1fr;gap:36px;padding:52px 20px 56px}
+.cjx-care__renew{padding:26px}
+.cjx-care__renew-t{margin-top:28px;font-size:1.5rem}
+html body .cjx-care button.cjx-specialty{min-height:70px!important}
+html body .cjx-care button.cjx-specialty .cjx-specialty__head{flex-direction:row;align-items:center}
+}
+@media(max-width:374px){html body .cjx-hero .cjx-tab{padding:0 8px;font-size:.78rem}}
