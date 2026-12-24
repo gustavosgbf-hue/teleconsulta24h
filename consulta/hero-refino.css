@@ -1,5 +1,5 @@
 /* Topo da /consulta/: uma acao por tela, celular saindo do rodape do hero. */
-html body .nav{background:rgba(0,26,18,.82)!important;border-bottom-color:rgba(242,238,228,.08)!important;box-shadow:none!important}
+html body .nav{background:#001a12!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:rgba(242,238,228,.08)!important;box-shadow:none!important}
 html body .nav__logo{font-weight:700!important;letter-spacing:-.035em!important;text-shadow:none!important}
 html body .nav__logo .c1,html body .nav__logo .c3{font-size:1em!important;font-weight:700!important;letter-spacing:inherit!important;margin:0!important;color:#f4f1ea!important;-webkit-text-fill-color:#f4f1ea!important}
 html body .nav__logo .c2{font-size:1em!important;font-weight:700!important;letter-spacing:inherit!important;margin:0!important;color:#8bdd86!important;-webkit-text-fill-color:#8bdd86!important}
@@ -86,3 +86,32 @@ html body .cjx-care button.cjx-specialty{min-height:70px!important}
 html body .cjx-care button.cjx-specialty .cjx-specialty__head{flex-direction:row;align-items:center}
 }
 @media(max-width:374px){html body .cjx-hero .cjx-disc{width:calc(var(--pw) - 16px);font-size:.66rem}html body .cjx-hero .cjx-tab{padding:0 5px;font-size:.74rem}}
+/* escala no celular */
+@media(max-width:860px){
+html body .cjx-hero .cjx-copy{padding-top:20px}
+html body .cjx-hero .cjx-h1{margin-top:14px;font-size:clamp(2.15rem,10vw,2.75rem)}
+html body .cjx-hero .cjx-sub{margin-top:10px;font-size:1rem;line-height:1.45;max-width:300px}
+html body .cjx-hero .cjx-ctas{margin-top:18px;gap:10px}
+html body .cjx-hero .cjx-price{margin-bottom:2px}
+html body .cjx-hero .cjx-price__v{font-size:1.5rem}
+html body .cjx-hero .cjx-price__n{font-size:.86rem}
+html body .cjx-hero #heroCTA{min-height:54px;font-size:1.02rem;border-radius:16px}
+html body .cjx-hero .cjx-renovar{min-height:48px;font-size:.96rem;border-radius:16px}
+html body .cjx-hero .cjx-meta{font-size:.82rem}
+html body .cjx-hero .cjx-jump{font-size:.92rem;margin-top:-12px}
+html body .cjx-hero .cjx-trust{margin-top:4px}
+html body .cjx-hero .cjx-trust .cjx-store-badge{height:32px}
+html body .cjx-hero .cjx-trust .cjx-store-badge--gp{height:42px;margin:-5px}
+.cjx-care__in{padding:32px 20px 34px;gap:16px}
+html body .cjx-care h2{font-size:1.4rem}
+.cjx-care__lead{margin-top:6px;font-size:.94rem;line-height:1.45}
+html body .cjx-care button.cjx-specialty{min-height:54px!important;padding:0 2px}
+html body .cjx-care button.cjx-specialty .cjx-specialty__head{gap:12px}
+html body .cjx-care .cjx-specialty__icon{width:34px;height:34px;flex:0 0 34px;border-radius:11px}
+html body .cjx-care .cjx-specialty__icon svg{width:19px;height:19px}
+html body .cjx-care .cjx-specialty strong{font-size:1rem}
+html body .cjx-care .cjx-specialty__arrow{font-size:1.35rem}
+html body .sticky-cta{background:#001a12;border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body .sticky-cta__button{min-height:50px;padding:12px 16px;font-size:.94rem;font-weight:700;border-radius:15px;box-shadow:none!important}
+html body .sticky-cta__price{font-weight:700}
+}
