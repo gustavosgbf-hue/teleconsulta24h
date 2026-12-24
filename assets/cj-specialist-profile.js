@@ -2,6 +2,7 @@
   'use strict';
   const doctors = Object.freeze({
     endocrinologia: { name: 'Dr. Jonathan Oliveira de Medeiros', specialty: 'Endocrinologia', credentials: 'CRM-RJ 1097270 · RQE 44825', initials: 'JM' },
+    ginecologia: { name: 'Dra. Margareth Menezes Siqueira', specialty: 'Ginecologia e Obstetrícia', credentials: 'CRM-SP 55650 · RQE 138824', initials: 'MS' },
     psiquiatria: { name: 'Dr. Augusto Cézar de Carvalho Souza', specialty: 'Psiquiatria', credentials: 'CRM-MA 5409 · RQE 2351', initials: 'AS' },
   });
   const endpoint = 'https://triagem-api.onrender.com/api/especialistas/solicitacoes';
