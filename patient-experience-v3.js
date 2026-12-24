@@ -130,21 +130,14 @@
       ret.querySelector('button').onclick=function(){try{if(typeof copiarLinkRetorno==='function')copiarLinkRetorno();this.textContent='Link copiado';var b=this;setTimeout(function(){b.textContent='Copiar link de acesso'},1600)}catch(e){}};
     }
     if(window.__cjModoTeste)return;
-    accessCard=document.getElementById('cjAccessCard');if(!accessCard){accessCard=document.createElement('section');accessCard.id='cjAccessCard';accessCard.className='cj-access-card';var target=document.getElementById('cjReturnCompact');wait.insertBefore(accessCard,target||document.querySelector('.chat-consulta'));}
-    // Convite para o app: so a loja do aparelho. A consulta segue normal pelo navegador.
-    if(window.ReactNativeWebView){accessCard.remove();return}
-    var active=!!token(),ios=isIOS(),android=isAndroid(),podeAvisar=!ios&&!!window.Notification&&Notification.permission!=='granted';
-    function selo(loja){return loja==='apple'
-      ?'<a class="cj-store" data-loja="apple" href="https://apps.apple.com/app/consultaj%C3%A124h/id6803718849" target="_blank" rel="noopener"><img src="/assets/store-badges/app-store.svg" alt="Baixar na App Store" width="132" height="44"></a>'
-      :'<a class="cj-store cj-store--gp" data-loja="google" href="https://play.google.com/store/apps/details?id=com.consultaja24h.app&referrer='+encodeURIComponent('utm_source=site&utm_medium=atendimento&utm_campaign=espera')+'" target="_blank" rel="noopener"><img src="/assets/store-badges/google-play.png" alt="Disponível no Google Play" width="148" height="57"></a>'}
-    accessCard.className='cj-access-card cj-app-card';
-    accessCard.innerHTML='<div class="cj-access-title">Prefere continuar no app?</div><div class="cj-access-sub">Entre com o mesmo celular e CPF e confirme o código no e-mail. Sua consulta aparece lá, de onde parou. Ou continue por aqui, normalmente.</div><div class="cj-stores">'+(ios?selo('apple'):android?selo('google'):selo('apple')+selo('google'))+'</div>'+
-      (podeAvisar||active?'<div class="cj-device-row">'+(podeAvisar?'<button type="button" class="cj-device-action" id="cjDeviceBtn">Ativar notificações</button>':'')+(active?'<button type="button" class="cj-device-action" id="cjAccessMain">Abrir minha área</button>':'')+'</div>':'');
-    [].forEach.call(accessCard.querySelectorAll('.cj-store'),function(a){a.addEventListener('click',function(){
-      try{var apple=a.getAttribute('data-loja')==='apple';window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:apple?'app_store_click':'google_play_click',placement:'atendimento_espera',store:apple?'app_store':'google_play'})}catch(e){}
-    })});
-    var am=document.getElementById('cjAccessMain');if(am)am.onclick=function(){location.href='/conta/'};
-    var db=document.getElementById('cjDeviceBtn');if(db)db.onclick=async function(){if(typeof window.cjAtivarPushPaciente==='function'){await window.cjAtivarPushPaciente();setTimeout(renderAccessCard,250)}};
+    // Sem convite para o app aqui: o medico costuma assumir em poucos minutos.
+    // O convite fica no fim da consulta (patient-chat-ux-v6.js). Resta so o aviso de mensagens.
+    accessCard=document.getElementById('cjAccessCard');if(accessCard){accessCard.remove();accessCard=null}
+    var compact=document.getElementById('cjReturnCompact'),aviso=document.getElementById('cjDeviceBtn');
+    var podeAvisar=!isIOS()&&!window.ReactNativeWebView&&!!window.Notification&&Notification.permission==='default';
+    if(!podeAvisar){if(aviso)aviso.remove();return}
+    if(!aviso&&compact){aviso=document.createElement('button');aviso.type='button';aviso.id='cjDeviceBtn';aviso.textContent='Ativar notificações';
+      aviso.onclick=async function(){if(typeof window.cjAtivarPushPaciente==='function'){await window.cjAtivarPushPaciente();setTimeout(renderAccessCard,250)}};compact.appendChild(aviso)}
   }
 
   var cjConsultWasActive=false;
