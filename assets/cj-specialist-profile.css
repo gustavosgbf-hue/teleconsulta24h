@@ -90,7 +90,7 @@ dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in r
 
 
 .cj-specialist-sheet__list{display:grid;gap:10px;margin:0 52px 4px 0}.cj-specialist-sheet__list[hidden],.cj-specialist-sheet__person[hidden],.cj-specialist-sheet__back[hidden]{display:none}
-.cj-specialist-sheet__back{background:none;border:0;padding:0 0 12px;color:#1d6a43;font:600 .95rem/1.2 inherit;cursor:pointer}
+.cj-specialist-sheet__back{background:none;border:0;padding:0 0 12px;color:#1d6a43;font:600 .95rem/1.2 Outfit,Manrope,system-ui,sans-serif;cursor:pointer}
 .cj-doc-row{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border:1px solid #d7e5db;border-radius:18px;background:#fff;text-align:left;cursor:pointer;color:#13251c;font:inherit;transition:border-color .15s,transform .15s}
 .cj-doc-row:hover{border-color:#9cc9ad}.cj-doc-row:active{transform:scale(.99)}
 .cj-doc-row__avatar{width:56px;height:56px;flex:0 0 56px;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:#e0efe5;color:#1d6a43;font-weight:650}
@@ -108,9 +108,38 @@ dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in r
 .cj-all.is-open .cj-all__panel{grid-template-rows:1fr}
 .cj-all__inner{overflow:hidden}
 .cj-all__chips{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 10px}
-.cj-all__chips button{padding:8px 13px;border-radius:999px;border:1px solid #cfe0d5;background:#fff;color:#1d4d37;font:600 .88rem/1.2 inherit;cursor:pointer}
+.cj-all__chips button{padding:8px 13px;border-radius:999px;border:1px solid #cfe0d5;background:#fff;color:#1d4d37;font:600 .88rem/1.2 Outfit,Manrope,system-ui,sans-serif;cursor:pointer}
 .cj-all__chips button[aria-pressed="true"]{background:#1d6a43;border-color:#1d6a43;color:#fff}
 .cj-all__rows{display:grid;gap:10px;padding-bottom:4px}
 @media(prefers-reduced-motion:reduce){.cj-all__panel,.cj-all__count{transition:none}}
 .cj-specialist-sheet__bio{margin:2px 0 16px;color:#3d5046;font-size:.92rem;line-height:1.5;max-height:9.2em;overflow:hidden;position:relative;cursor:pointer}.cj-specialist-sheet__bio[hidden]{display:none}.cj-specialist-sheet__bio p{margin:0 0 .6em}.cj-specialist-sheet__bio:not(.is-open)::after{content:"Ler mais";position:absolute;right:0;bottom:0;padding-left:40px;background:linear-gradient(90deg,transparent,#eef4ef 35%);color:#1d6a43;font-weight:650}.cj-specialist-sheet__bio.is-open{max-height:none}
 .cj-doc-row__micro{color:#2f4a3c;font-size:.84rem;line-height:1.35;margin-top:3px}
+
+/* Warm, compact directory: cream background, a softly olive card surface. */
+.cj-all{margin-top:12px;font-family:Outfit,Manrope,system-ui,sans-serif}
+.cj-all__toggle{gap:9px;padding:8px 11px;min-height:48px;border-radius:14px;background:#e6e9da;border-color:#d3dac5;color:#183c2c;font:600 .94rem/1.25 Outfit,Manrope,system-ui,sans-serif;box-shadow:none}
+.cj-all__toggle:hover{background:#dfe5d3;border-color:#becab0}
+.cj-all__mini{width:29px;height:29px;border-radius:9px;border-color:#e6e9da;background:#d6e2cd;margin-left:-7px;font-size:.65rem}
+.cj-all__count{min-width:24px;height:24px; padding:0 6px;background:#345a3e;color:#fff;font-size:.77rem}
+.cj-all__chips{gap:6px;padding:10px 0 8px}
+.cj-all__chips button{font:600 .79rem/1.2 Outfit,Manrope,system-ui,sans-serif;min-height:35px;padding:7px 10px;background:#f5f3e9;border-color:#d1d8bf;color:#304d38;white-space:nowrap}
+.cj-all__chips button[aria-pressed="true"]{background:#345a3e;border-color:#345a3e;color:#fff}
+.cj-all__chips button:focus-visible,.cj-all__toggle:focus-visible,.cj-doc-row:focus-visible{outline:2px solid #397650;outline-offset:2px}
+.cj-all__rows,.cj-specialist-sheet__list{gap:7px}
+.cj-doc-row{gap:10px;padding:9px 10px;min-height:66px;border-radius:13px;background:#e7eadc;border-color:#d5ddc9;color:#203b2e;font:400 .92rem/1.25 Outfit,Manrope,system-ui,sans-serif}
+.cj-doc-row:hover{background:#dfe6d3;border-color:#b6c9ab}
+.cj-doc-row__avatar{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#d4e1ca;color:#345a3e}
+.cj-doc-row__text{gap:2px}
+.cj-doc-row__text strong{font-size:.91rem;font-weight:650;line-height:1.23;letter-spacing:-.012em}
+.cj-doc-row__kicker{color:#345a3e;font-size:.8rem;font-weight:500;line-height:1.2}
+.cj-doc-row__cred{color:#4c6050;font-size:.73rem;line-height:1.2}
+.cj-doc-row__micro{color:#435848;font-size:.75rem;line-height:1.25;margin-top:1px}
+.cj-doc-row__arrow{color:#3d6748;font-size:1.15rem;flex:none}
+@media(max-width:390px){
+ .cj-all__toggle{padding:8px 9px;gap:7px;font-size:.89rem}
+ .cj-all__chips{gap:5px}
+ .cj-all__chips button{padding:7px 8px;font-size:.75rem}
+ .cj-doc-row{padding:8px;gap:8px}
+ .cj-doc-row__avatar{width:40px;height:40px;flex-basis:40px}
+ .cj-doc-row__text strong{font-size:.87rem}
+}
