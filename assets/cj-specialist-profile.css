@@ -59,3 +59,31 @@ html body button.cjx-specialty .cjx-specialty__head{flex-direction:column;align-
   html body button.cjx-specialty{padding:8px 4px;min-height:59px!important}
   .cjx-specialty strong,html body button.home-specialty .home-specialty__label{font-size:.75rem}
 }
+
+/* Ficha flutuante: vidro claro, cresce a partir do card tocado. */
+dialog#cj-specialist-profile{--spring:cubic-bezier(.2,1.25,.35,1);width:min(100% - 24px,420px);margin:auto;border:0;border-radius:30px;background:rgba(252,253,251,.88);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 1.5px 0 rgba(255,255,255,.95),0 24px 60px -18px rgba(0,26,18,.5);transform-origin:var(--from-x,50%) var(--from-y,0);animation:cjSheetIn .46s var(--spring)}
+@supports (animation-timing-function:linear(0,1)){dialog#cj-specialist-profile{--spring:linear(0,.12 6%,.47 15%,.82 25%,1 34%,1.045 43%,1.04 52%,1.01 68%,.997 82%,1)}}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){dialog#cj-specialist-profile{background:#f8faf7}}
+dialog#cj-specialist-profile::backdrop{background:rgba(0,26,18,.38);-webkit-backdrop-filter:none;backdrop-filter:none;animation:cjFade .24s ease-out}
+dialog#cj-specialist-profile.is-closing{animation:cjSheetOut .2s cubic-bezier(.4,0,.9,.5) forwards}
+dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in reverse forwards}
+@keyframes cjSheetIn{from{opacity:0;transform:scale(.55,.4)}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes cjSheetOut{to{opacity:0;transform:scale(.7,.55)}}
+@keyframes cjFade{from{opacity:0}}
+@keyframes cjPop{from{transform:scale(.6)}to{transform:none}}
+.cj-specialist-sheet{padding:18px;position:relative}
+.cj-specialist-sheet__header{position:absolute;top:10px;right:10px;margin:0;z-index:1}
+.cj-specialist-sheet__close{background:transparent;position:relative}
+.cj-specialist-sheet__close::before{content:"";position:absolute;inset:6px;border-radius:50%;background:rgba(18,61,45,.09)}
+.cj-specialist-sheet__close svg{width:14px;height:14px;position:relative}
+.cj-specialist-sheet__person{gap:14px;margin:0 40px 18px 0}
+.cj-specialist-sheet__avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;border:0;overflow:hidden;background:#d3e8d3;color:#1d6a43;font-weight:600;animation:cjPop .5s var(--spring,ease-out) .05s backwards}
+.cj-specialist-sheet__avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.cj-specialist-sheet__name{margin:0;font-size:1.14rem;line-height:1.2;outline:none}
+.cj-specialist-sheet__kicker{margin:4px 0 0;font-size:.92rem;font-weight:500;letter-spacing:0;text-transform:none;color:#1d6a43}
+.cj-specialist-sheet__credentials{margin:3px 0 0;font-size:.78rem;color:#4c6656}
+.cj-specialist-sheet__cta{min-height:50px;border-radius:17px;background:#123d2d;transition:background .15s,transform .18s}
+.cj-specialist-sheet__cta:hover{background:#1b553f}
+.cj-specialist-sheet__cta:active{transform:scale(.975)}
+@media(max-width:680px){dialog#cj-specialist-profile{width:calc(100% - 20px);max-width:440px;margin:auto auto calc(14px + env(safe-area-inset-bottom,0px));border-radius:30px}.cj-specialist-sheet{padding:18px}.cj-specialist-sheet::before{content:none}}
+@media(prefers-reduced-motion:reduce){dialog#cj-specialist-profile,dialog#cj-specialist-profile::backdrop,.cj-specialist-sheet__avatar{animation:none}.cj-specialist-sheet__cta{transition:none}}

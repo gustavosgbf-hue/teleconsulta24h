@@ -49,7 +49,11 @@ html body .cjx-care h2{margin:0;font:700 clamp(1.9rem,3vw,2.6rem)/1.08 Outfit,sy
 .cjx-care__lead{margin:14px 0 0;font-size:1.08rem;line-height:1.5;color:#45614f;max-width:440px}
 .cjx-care__list{border-top:1px solid rgba(18,61,45,.16)}
 html body .cjx-care button.cjx-specialty{display:flex;flex-direction:row;align-items:center;justify-content:space-between;width:100%;min-height:76px!important;padding:0 6px;gap:16px;background:transparent;border:0;border-bottom:1px solid rgba(18,61,45,.16);border-radius:0;color:#123d2d;text-align:left;transition:background .18s,padding .18s}
-html body .cjx-care button.cjx-specialty:hover{background:rgba(18,61,45,.05);padding-left:14px}
+@media(hover:hover){html body .cjx-care button.cjx-specialty:hover{background:rgba(18,61,45,.05);padding-left:14px}}
+@media(hover:none){html body .cjx-care button.cjx-specialty:hover{background:transparent}}
+html body .cjx-care button.cjx-specialty{-webkit-tap-highlight-color:transparent}
+html body .cjx-care button.cjx-specialty .cjx-specialty__icon{transition:transform .22s cubic-bezier(.2,1.6,.4,1)}
+html body .cjx-care button.cjx-specialty:active .cjx-specialty__icon{transform:scale(.88)}
 html body .cjx-care button.cjx-specialty:focus-visible{outline:3px solid #237a47;outline-offset:2px}
 html body .cjx-care button.cjx-specialty .cjx-specialty__head{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}
 html body .cjx-care .cjx-specialty__icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#dcead9;color:#1d6a43}
