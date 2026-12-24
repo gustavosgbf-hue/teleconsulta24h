@@ -280,7 +280,7 @@ const API = window.API_BASE_URL || 'https://triagem-api.onrender.com';
 function getToken() { return localStorage.getItem('pac_token') || ''; }
 
 function escHtml(s) {
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
 async function safeJson(res) {
@@ -494,8 +494,8 @@ async function carregarAgendamentos() {
     }
     lista.innerHTML = data.agendamentos.map(ag => {
       const isEsp = ag.modulo === 'especialista';
-      const status = ag.pagamento_status === 'confirmado' ? 'confirmado'
-                   : ag.status === 'cancelado'            ? 'cancelado'
+      const status = ['cancelado','cancelada'].includes(ag.status) ? 'cancelado'
+                   : ag.pagamento_status === 'confirmado' ? 'confirmado'
                    : 'pendente';
       const statusLabel = { confirmado: 'Confirmado', pendente: 'Aguardando pagamento', cancelado: 'Cancelado' }[status];
 
@@ -516,16 +516,17 @@ async function carregarAgendamentos() {
       const agora = new Date();
       const horarioAg = new Date(ag.horario_agendado);
       const diffMin = (horarioAg - agora) / 1000 / 60;
-      const noHorario = diffMin >= -15 && diffMin <= 120;
+      const noHorario = diffMin >= -120 && diffMin <= 15;
+      const isChat = isEsp && ag.modalidade === 'chat';
       const podeEntrar = status === 'confirmado' && noHorario;
       
-      const meetBtn = (status === 'confirmado' && ag.link_sessao && noHorario)
+      const meetBtn = (status === 'confirmado' && (isChat || (ag.link_sessao && noHorario)))
         ? `<button onclick="abrirConsulta(${ag.id})" class="btn-meet-pac">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            Entrar na consulta
+            ${isChat ? (noHorario ? 'Entrar no chat' : 'Ver consulta') : 'Entrar na consulta'}
           </button>`
         : (status === 'confirmado' && ag.link_sessao && !noHorario
-          ? `<span style="font-size:.75rem;color:var(--ink-3);margin-top:6px;display:block">🕐 O link será disponibilizado no horário da consulta.</span>`
+          ? `<span style="font-size:.75rem;color:var(--ink-3);margin-top:6px;display:block">🕐 O acesso será disponibilizado no horário da consulta.</span>`
           : (status === 'confirmado' && !isEsp ? '<span style="font-size:.75rem;color:var(--ink-3);margin-top:6px;display:block">🔗 O link da sessão ainda será disponibilizado pelo profissional.</span>' : ''));
 
       const formularioBtn = (status === 'confirmado' && ag.formulario_url)
@@ -642,9 +643,19 @@ async function abrirConsulta(agendamentoId) {
   }
 }
 
+function renderMensagensConsulta(msgs){return msgs.length ? msgs.map(m => `
+        <div style="padding:10px 14px;border-radius:12px;max-width:80%;${m.autor === 'paciente' ? 'background:var(--psi-acc);color:#fff;align-self:flex-end' : 'background:#f5f5f5;color:var(--ink);align-self:flex-start'}">
+          <div style="font-size:.78rem;opacity:0.7;margin-bottom:4px">${m.autor === 'paciente' ? 'Você' : 'Profissional'}</div>
+          ${escHtml(m.texto)}
+          ${m.arquivo_url ? `<div style="margin-top:8px"><a href="${escHtml(m.arquivo_url)}" target="_blank" style="color:inherit;underline">📎 Arquivo</a></div>` : ''}
+        </div>
+      `).join('') : '<div style="text-align:center;color:var(--ink-3);font-size:.85rem">Nenhuma mensagem ainda</div>';}
+
 function renderizarConsulta(c) {
   const ag = c.agendamento;
   const msgs = c.mensagens || [];
+  const diff=(Date.now()-new Date(ag.horario_agendado).getTime())/60000;
+  const canWrite=ag.modalidade!=='chat'||(diff>=-15&&diff<=120&&!['encerrada','encerrado','cancelada','cancelado'].includes(ag.status));
   
   document.getElementById('consulta-conteudo').innerHTML = `
     <div style="padding:20px;border-bottom:1px solid var(--line)">
@@ -652,7 +663,7 @@ function renderizarConsulta(c) {
       <div style="font-size:.82rem;color:var(--ink-3)">${ag.tipo_consulta || 'Especialidade'} · ${fmtData(ag.horario_agendado)}</div>
     </div>
     <div style="padding:20px;border-bottom:1px solid var(--line)">
-      ${ag.link_sessao 
+      ${ag.modalidade==='chat' ? '<div style="color:var(--ink-3);font-size:.88rem">Consulta por chat · Envie mensagens e documentos ao profissional.</div>' : ag.link_sessao
         ? `<a href="${escHtml(ag.link_sessao)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--psi-acc);color:#fff;border-radius:10px;font-weight:600;text-decoration:none">
              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
              Abrir videochamada
@@ -660,15 +671,9 @@ function renderizarConsulta(c) {
         : '<div style="color:var(--ink-3);font-size:.88rem">⏳ Aguardando o médico iniciar a consulta...</div>'}
     </div>
     <div id="chat-mensagens" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:200px">
-      ${msgs.length ? msgs.map(m => `
-        <div style="padding:10px 14px;border-radius:12px;max-width:80%;${m.autor === 'paciente' ? 'background:var(--psi-acc);color:#fff;align-self:flex-end' : 'background:#f5f5f5;color:var(--ink);align-self:flex-start'}">
-          <div style="font-size:.78rem;opacity:0.7;margin-bottom:4px">${m.autor === 'paciente' ? 'Você' : 'Profissional'}</div>
-          ${escHtml(m.texto)}
-          ${m.arquivo_url ? `<div style="margin-top:8px"><a href="${escHtml(m.arquivo_url)}" target="_blank" style="color:inherit;underline">📎 Arquivo</a></div>` : ''}
-        </div>
-      `).join('') : '<div style="text-align:center;color:var(--ink-3);font-size:.85rem">Nenhuma mensagem ainda</div>'}
+      ${renderMensagensConsulta(msgs)}
     </div>
-    <div style="padding:16px;border-top:1px solid var(--line);display:flex;gap:8px">
+    <div id="chat-composer" ${canWrite?'':'hidden'} style="padding:16px;border-top:1px solid var(--line);${canWrite?'display:flex':'display:none'};gap:8px">
       <input id="msg-texto" type="text" placeholder="Digite sua mensagem..." style="flex:1;padding:12px;border:1px solid var(--line-mid);border-radius:10px;font-size:.9rem">
       <label for="msg-arquivo" style="padding:12px;border:1px solid var(--line-mid);border-radius:10px;cursor:pointer;font-size:1.2rem">📎</label>
       <input id="msg-arquivo" type="file" accept="image/*,.pdf" style="display:none" onchange="enviarMensagem(event)">
@@ -699,7 +704,7 @@ async function enviarMensagem(e) {
       const data = await res.json();
       if (!data.ok) throw new Error(data.error);
     } else {
-      const res = await apiFetch('/api/consulta/' + consultaAtual + '/mensagem', { json: { texto } });
+      const res = await apiFetch('/api/consulta/' + consultaAtual + '/mensagem', { method:'POST', json: { texto } });
       if (!res.ok) throw new Error(res.error);
     }
     document.getElementById('msg-texto').value = '';
@@ -712,6 +717,12 @@ async function enviarMensagem(e) {
   }
 }
 
+let chatRefreshBusy=false;
+setInterval(async()=>{
+ if(!consultaAtual||document.hidden||chatRefreshBusy)return;
+ const id=consultaAtual;chatRefreshBusy=true;
+ try{const d=await apiFetch('/api/consulta/'+id);if(d.ok&&consultaAtual===id){const el=document.getElementById('chat-mensagens');if(el){const nearBottom=el.scrollHeight-el.scrollTop-el.clientHeight<50;el.innerHTML=renderMensagensConsulta(d.mensagens||[]);if(nearBottom)el.scrollTop=el.scrollHeight;const ag=d.agendamento;const diff=(Date.now()-new Date(ag.horario_agendado).getTime())/60000;const composer=document.getElementById('chat-composer');if(composer&&ag.modalidade==='chat'){const allowed=diff>=-15&&diff<=120&&!['encerrada','encerrado','cancelada','cancelado'].includes(ag.status);composer.hidden=!allowed;composer.style.display=allowed?'flex':'none';}}}}catch{}finally{chatRefreshBusy=false;}
+},5000);
 function fecharConsulta() {
   document.getElementById('consulta-overlay').style.display = 'none';
   consultaAtual = null;
