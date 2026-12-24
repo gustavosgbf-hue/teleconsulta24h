@@ -77,7 +77,7 @@ dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in r
 .cj-specialist-sheet__close::before{content:"";position:absolute;inset:6px;border-radius:50%;background:rgba(18,61,45,.09)}
 .cj-specialist-sheet__close svg{width:14px;height:14px;position:relative}
 .cj-specialist-sheet__person{gap:14px;margin:0 40px 18px 0}
-.cj-specialist-sheet__avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;border:0;overflow:hidden;background:#d3e8d3;color:#1d6a43;font-weight:600;animation:cjPop .5s var(--spring,ease-out) .05s backwards}
+.cj-specialist-sheet__avatar{width:64px;height:64px;flex:0 0 64px;border-radius:18px;border:0;overflow:hidden;background:#d3e8d3;color:#1d6a43;font-weight:600;animation:cjPop .5s var(--spring,ease-out) .05s backwards}
 .cj-specialist-sheet__avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .cj-specialist-sheet__name{margin:0;font-size:1.14rem;line-height:1.2;outline:none}
 .cj-specialist-sheet__kicker{margin:4px 0 0;font-size:.92rem;font-weight:500;letter-spacing:0;text-transform:none;color:#1d6a43}

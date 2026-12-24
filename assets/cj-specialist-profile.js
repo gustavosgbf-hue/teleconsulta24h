@@ -1,9 +1,9 @@
 (function () {
   'use strict';
   const doctors = Object.freeze({
-    endocrinologia: { name: 'Dr. Jonathan Oliveira de Medeiros', specialty: 'Endocrinologia', credentials: 'CRM-RJ 1097270 · RQE 44825', initials: 'JM' },
+    endocrinologia: { name: 'Dra. Mariana J. Franco', specialty: 'Endocrinologia', credentials: 'CRM-SP 236748 · RQE 136829', initials: 'MF', photo: 'https://arquivos.consultaja24h.com.br/especialistas/11_1774627222500.jpg', prices: { chat: 'R$ 250,00', video: 'R$ 270,00' } },
     ginecologia: { name: 'Dra. Margareth Menezes Siqueira', specialty: 'Ginecologia e Obstetrícia', credentials: 'CRM-SP 55650 · RQE 138824', initials: 'MS' },
-    psiquiatria: { name: 'Dr. Augusto Cézar de Carvalho Souza', specialty: 'Psiquiatria', credentials: 'CRM-MA 5409 · RQE 2351', initials: 'AS' },
+    psiquiatria: { name: 'Dr. Augusto Cézar de Carvalho Souza', specialty: 'Psiquiatria', credentials: 'CRM-MA 5409 · RQE 2351', initials: 'AS', photo: '/assets/especialistas/augusto.jpg' },
   });
   const endpoint = 'https://triagem-api.onrender.com/api/especialistas/solicitacoes';
   const buttons = document.querySelectorAll('[data-cj-specialty]');
@@ -32,8 +32,8 @@
   form.autocomplete='on';
   form.innerHTML=`
     <fieldset><legend>Como prefere a consulta?</legend><div class="options">
-      <label class="option"><input type="radio" name="modalidade" value="chat" required><span><strong>Chat</strong><small>R$ 119,90</small></span></label>
-      <label class="option"><input type="radio" name="modalidade" value="video" required><span><strong>Vídeo + chat</strong><small>R$ 199,90</small></span></label>
+      <label class="option"><input type="radio" name="modalidade" value="chat" required><span><strong>Chat</strong><small data-price="chat">R$ 119,90</small></span></label>
+      <label class="option"><input type="radio" name="modalidade" value="video" required><span><strong>Vídeo + chat</strong><small data-price="video">R$ 199,90</small></span></label>
     </div></fieldset>
     <p class="note">O pagamento será solicitado somente após a confirmação do horário.</p>
     <label class="field">Nome completo<input name="nome" autocomplete="name" minlength="2" maxlength="120" required></label>
@@ -73,6 +73,7 @@
       reset();selected=key;lastTrigger=this;
       q('.cj-specialist-sheet__kicker').textContent=doc.specialty;
       q('.cj-specialist-sheet__name').textContent=doc.name;
+      dialog.querySelectorAll('[data-price]').forEach(el=>{const m=el.getAttribute('data-price');el.textContent=(doc.prices&&doc.prices[m])||(m==='chat'?'R$ 119,90':'R$ 199,90')});
       q('.cj-specialist-sheet__credentials').textContent=doc.credentials;
       const avatar=q('.cj-specialist-sheet__avatar');avatar.textContent=doc.initials;
       if(doc.photo){const img=new Image();img.alt='';img.onload=()=>{if(selected===key)avatar.replaceChildren(img)};img.src=doc.photo}
