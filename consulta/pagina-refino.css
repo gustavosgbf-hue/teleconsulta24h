@@ -1,0 +1,138 @@
+/* Secoes da /consulta/ abaixo do hero. Base clara, verde escuro so em avaliacoes e no fechamento. */
+.cjp{--ink:#123d2d;--soft:#45614f;--line:rgba(18,61,45,.16);--mint:#8bdd86;font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:#fff;position:relative;z-index:1;scroll-margin-top:58px;text-align:left}
+.cjp__in{max-width:1180px;margin:0 auto;padding:88px 32px}
+html body section.cjp{display:block!important;padding:0!important;margin:0!important;border:0!important}
+html body section#corpo-clinico.cjp{display:block!important;padding:0!important;background:#f4f1ea!important}
+html body .cjp h2{margin:0;font:700 clamp(2rem,3.4vw,2.9rem)/1.08 Outfit,system-ui,sans-serif;letter-spacing:-.035em;color:inherit;text-wrap:balance}
+.cjp__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.cjp a{color:inherit}
+.cjp a:focus-visible,.cjp button:focus-visible,.cjp-foot a:focus-visible{outline:3px solid #35a566;outline-offset:3px}
+.cjp-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:1.02rem;text-decoration:none}
+.cjp-link svg,.cjp-btn svg{transition:transform .18s}
+.cjp-link:hover svg,.cjp-btn:hover svg:last-child{transform:translateX(3px)}
+html body .cjp .cjp-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;width:auto;max-width:none;margin:0;padding:0 28px;border:0;border-radius:18px;font:700 1.08rem/1 Outfit,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;box-shadow:none!important;animation:none;opacity:1;transform:none;transition:background .18s}
+html body .cjp .cjp-btn--ink{background:#123d2d;color:#f4f1ea}
+html body .cjp .cjp-btn--ink:hover{background:#1b553f}
+
+/* como funciona */
+.cjp-how{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:96px;align-items:center}
+.cjp-how__text h2{max-width:560px}
+.cjp-steps{list-style:none;margin:40px 0 40px;padding:0;counter-reset:s;max-width:560px}
+.cjp-steps li{counter-increment:s;position:relative;padding:0 0 28px 60px}
+.cjp-steps li:last-child{padding-bottom:0}
+.cjp-steps li::before{content:counter(s);position:absolute;left:0;top:-3px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#dcead9;color:#1d6a43;font-weight:700;font-size:1.05rem}
+.cjp-steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:43px;bottom:11px;width:2px;background:#dcead9}
+html body .cjp-steps h3{margin:0;font:600 1.24rem/1.25 Outfit,system-ui,sans-serif;letter-spacing:-.02em;color:#123d2d}
+html body .cjp-steps p{margin:5px 0 0;font-size:1.04rem;line-height:1.5;color:var(--soft)}
+.cjp-how__video{position:relative;width:340px;aspect-ratio:9/16;border-radius:32px;overflow:hidden;background:#123d2d}
+html body .cjp-how__video video{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+html body .cjp-how__video .journey-demo__sound{position:absolute;right:14px;bottom:14px;min-height:44px;color:#f4f1ea}
+
+/* medicos */
+.cjp--docs{background:#f4f1ea}
+.cjp-docs{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:20px}
+.cjp-docs li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cjp-docs img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:#dcead9}
+.cjp-docs strong{margin-top:14px;font-weight:600;font-size:1rem;line-height:1.2;letter-spacing:-.01em}
+.cjp-docs span{margin-top:5px;font-size:.88rem;line-height:1.25;color:#1d6a43}
+.cjp-docs small{white-space:nowrap;margin-top:4px;font-size:.76rem;color:#5b7365}
+
+/* avaliacoes */
+.cjp--reviews{background:#123d2d;color:#f4f1ea}
+.cjp-rate{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;text-decoration:none}
+.cjp-rate span{color:#ffc93d;letter-spacing:.08em}
+.cjp-revs{margin:44px 0 32px;display:grid;grid-template-columns:1.25fr .9fr 1.25fr;gap:56px}
+.cjp-revs figure{margin:0;display:flex;flex-direction:column;gap:18px}
+.cjp-revs blockquote{margin:0;font-size:1.16rem;line-height:1.52;color:rgba(244,241,234,.92)}
+.cjp-revs figcaption{font-weight:600;color:var(--mint)}
+.cjp--reviews .cjp-link{color:rgba(244,241,234,.86)}
+
+/* app */
+.cjp--app{background:#fff}
+.cjp--app .cjp__in{padding-bottom:0}
+.cjp-app{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center;background:#e3efdf;border-radius:36px;padding:48px 72px;overflow:hidden}
+.cjp-app__text p{margin:16px 0 0;max-width:420px;font-size:1.1rem;line-height:1.5;color:#36543f}
+.cjp-app__stores{display:flex;align-items:center;gap:12px;margin-top:28px}
+.cjp-app__stores a{display:block}
+.cjp-app__stores img{height:44px;width:auto;display:block}
+.cjp-app__stores img.gp{height:58px;margin:-7px -8px}
+html body .cjp-app .product-story__video.cj24-install-preview{max-width:300px;border-radius:26px;overflow:hidden;border:0;box-shadow:none!important}
+
+/* duvidas */
+.cjp-faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:80px;align-items:start}
+.cjp-sos{margin:22px 0 0;max-width:340px;padding:18px 20px;border-radius:18px;background:#fdeee2;color:#7a3413;font-size:.98rem;line-height:1.5}
+.cjp-sos a{font-weight:700}
+html body .cjp-faq .faq{display:block;margin:0;border-top:1px solid var(--line)}
+html body .cjp-faq .faq-item{margin:0;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible}
+html body .cjp-faq .faq-q{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:68px;padding:14px 4px!important;background:none!important;border:0;text-align:left;font:600 1.12rem/1.3 Outfit,system-ui,sans-serif!important;letter-spacing:-.01em;color:#123d2d!important;cursor:pointer}
+html body .cjp-faq .faq-q svg{flex:none;width:20px;height:20px;color:#237a47!important;stroke:#237a47!important;transition:transform .2s}
+html body .cjp-faq .faq-item.open .faq-q svg{transform:rotate(45deg)}
+html body .cjp-faq .faq-a p{margin:0;padding:0 48px 22px 4px!important;font-size:1.04rem!important;line-height:1.55!important;color:#45614f!important}
+html body .cjp-faq .faq-a strong{color:#123d2d!important}
+
+/* fechamento e rodape */
+.cjp--final{background:radial-gradient(60% 120% at 50% 110%,#13492f 0,rgba(19,73,47,0) 75%),#002017;color:#f4f1ea;text-align:center}
+.cjp--final .cjp__in{padding:104px 32px 100px}
+html body .cjp--final h2{font-size:clamp(2.3rem,4.4vw,3.7rem);line-height:1.04;letter-spacing:-.045em;text-align:center}
+html body .cjp--final h2 em{font-style:normal;color:#8bdd86!important;-webkit-text-fill-color:currentColor;background:none}
+.cjp-final__btns{display:flex;justify-content:center;gap:14px;margin:36px 0 18px}
+html body .cjp .cjp-btn.cjp-btn--line{border:1.5px solid rgba(139,221,134,.5);background:rgba(139,221,134,.08);color:#f4f1ea;font-weight:600}
+html body .cjp .cjp-btn.cjp-btn--line:hover{background:rgba(139,221,134,.16)}
+.cjp-btn--line svg{width:21px;height:21px}
+.cjp--final p{margin:0;font-size:.96rem;color:rgba(242,238,228,.76)}
+html body footer.cjp-foot{margin:0;padding:0;border:0;border-top:1px solid rgba(242,238,228,.1);background:#001a12;font-family:Outfit,system-ui,sans-serif;text-align:left;position:relative;z-index:1}
+.cjp-foot .cjp__in{padding:36px 32px 44px}
+.cjp-foot nav{display:flex;flex-wrap:wrap;gap:4px 28px}
+html body .cjp-foot nav a{display:inline-flex;align-items:center;min-height:40px;color:rgba(242,238,228,.84);font-size:.94rem;text-decoration:none}
+html body .cjp-foot nav a:hover{color:#fff;text-decoration:underline}
+html body .cjp-foot p{margin:16px 0 0;max-width:760px;font-size:.84rem;line-height:1.55;color:rgba(242,238,228,.62)}
+
+@media(max-width:1100px) and (min-width:861px){.cjp-docs{grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 20px}.cjp-how{gap:48px}.cjp-app{padding:40px}}
+@media(max-width:860px){
+.cjp__in{padding:44px 20px}
+html body .cjp h2{font-size:1.6rem;line-height:1.12}
+.cjp-how{display:block}
+.cjp-steps{margin:24px 0 26px}
+.cjp-steps li{padding:0 0 20px 46px}
+.cjp-steps li::before{width:30px;height:30px;font-size:.92rem;top:-3px}
+.cjp-steps li:not(:last-child)::after{left:14px;top:33px;bottom:8px}
+html body .cjp-steps h3{font-size:1.06rem}
+html body .cjp-steps p{margin-top:3px;font-size:.95rem;line-height:1.45}
+html body .cjp .cjp-btn{width:100%;min-height:54px;font-size:1.02rem;border-radius:16px}
+.cjp-how__video{width:min(100%,250px);margin:32px auto 0;border-radius:26px}
+.cjp-link{font-size:.95rem}
+.cjp-docs{margin-top:22px;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px}
+.cjp-docs img{width:72px;height:72px}
+.cjp-docs strong{margin-top:10px;font-size:.88rem}
+.cjp-docs span{margin-top:3px;font-size:.78rem}
+.cjp-docs small{white-space:nowrap;font-size:.7rem}
+.cjp--docs .cjp__head{display:contents}
+.cjp--docs .cjp__in{display:flex;flex-direction:column}
+.cjp--docs .cjp-link{order:3;margin:18px auto 0}
+.cjp__head{gap:2px}
+.cjp-rate{font-size:.92rem}
+.cjp-revs{margin:18px -20px 16px;padding:0 20px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px;scrollbar-width:none}
+.cjp-revs::-webkit-scrollbar{display:none}
+.cjp-revs figure{flex:0 0 84%;scroll-snap-align:start;justify-content:space-between;padding:20px;border-radius:20px;background:rgba(244,241,234,.08)}
+.cjp-revs blockquote{font-size:.98rem;line-height:1.5}
+.cjp-app{display:block;padding:28px 22px 0;border-radius:26px}
+.cjp-app__text p{margin-top:10px;font-size:.96rem}
+.cjp-app__stores{margin-top:18px}
+.cjp-app__stores img{height:38px}.cjp-app__stores img.gp{height:50px;margin:-6px -7px}
+html body .cjp-app .product-story__video.cj24-install-preview{width:210px;max-width:210px;margin:24px auto 0;border-radius:22px 22px 0 0}
+.cjp-faq{display:flex;flex-direction:column;gap:20px;align-items:stretch}
+.cjp-faq>div:first-child{display:contents}
+.cjp-faq .faq{order:2}
+.cjp-sos{order:3;margin:4px 0 0;max-width:none;font-size:.92rem;padding:16px 18px}
+html body .cjp-faq .faq-q{min-height:54px;padding:12px 2px!important;font-size:1rem!important}
+html body .cjp-faq .faq-a p{padding:0 28px 16px 2px!important;font-size:.95rem!important}
+.cjp--final .cjp__in{padding:56px 20px 52px}
+html body .cjp--final h2{font-size:clamp(1.8rem,8vw,2.2rem)}
+.cjp-final__btns{flex-direction:column;gap:10px;margin:24px 0 14px}
+.cjp--final p{font-size:.86rem}
+.cjp-foot .cjp__in{padding:24px 20px calc(104px + env(safe-area-inset-bottom,0px))}
+.cjp-foot nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+html body .cjp-foot nav a{font-size:.88rem}
+html body .cjp-foot p{font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){.cjp *{transition:none!important}}
