@@ -107,11 +107,32 @@
       fetch('https://triagem-api.onrender.com/api/funil/evento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({modulo:'consulta',evento:evento,pagina:location.pathname,metadata:meta}),keepalive:true}).catch(function(){})}catch(e){}
   }
   function endViewOnce(aid,variante){if(!aid)return;var k='cj_end_app_card_view_'+aid;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}endFunil('app_card_view',aid,variante)}
+  /* Botao junto do documento: aparece no celular quando a consulta gerou PDF e, nesse caso,
+     substitui o cartao generico do app. Medido como variante 'botao_documento'. */
+  var endVistoEm=0;
+  function temDocumentos(){var d=q('#encerrado-documentos');return !!(d&&d.classList.contains('show')&&q('.enc-documento',d))}
+  function mountSaveDocs(host){
+    var box=q('#encerrado-documentos',host);if(!box||q('.cj-save-docs',box))return;
+    var aid=endAtendimentoId(),ios=isIOS(),nomes=[].map.call(box.querySelectorAll('.enc-documento__nome'),function(n){return n.textContent||''});
+    var receita=nomes.length===1&&/receita/i.test(nomes[0]);
+    var url=ios?APP_STORE_URL:PLAY_STORE_URL+'&referrer='+encodeURIComponent('utm_source=site&utm_medium=pos_consulta&utm_campaign=guardar_documento');
+    var c=document.createElement('div');c.className='cj-save-docs';
+    c.innerHTML='<a class="cj-save-docs__btn" href="'+url+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg><span>'+(receita?'Guardar minha receita no app':nomes.length===1?'Guardar meu documento no app':'Guardar meus documentos no app')+'</span></a><p class="cj-save-docs__sub">Grátis na '+(ios?'App Store':'Google Play')+'. Entre com o mesmo celular e CPF desta consulta e '+(nomes.length===1?'ele estará':'eles estarão')+' lá.</p>';
+    if(receita)c.querySelector('p').textContent=c.querySelector('p').textContent.replace('ele estará','ela estará');
+    c.querySelector('a').addEventListener('click',function(){trackAppDownload('pos_consulta_documento',ios?'apple':'google');endFunil('app_card_click',aid,'botao_documento',ios?'apple':'google')});
+    box.appendChild(c);
+    if(aid){var k='cj_save_docs_view_'+aid;try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');endFunil('app_card_view',aid,'botao_documento')}}catch(e){}}
+  }
   function mountEndCTA(){
     var screen=q('#s-encerrado');var host=q('#s-encerrado .enc-content');if(!screen||!host)return;
     var existing=q('.cj-end-cta-v6',host);
     var eligible=screen.classList.contains('active')&&screen.dataset.consultationCompleted==='true'&&screen.dataset.paymentConfirmed==='true';
     if(!eligible){if(existing)existing.remove();if(host.classList.contains('has-end-actions'))host.classList.remove('has-end-actions');return}
+    if(!isNativeApp()&&(isIOS()||isAndroid())){
+      if(temDocumentos()){if(existing)existing.remove();if(!host.classList.contains('has-end-actions'))host.classList.add('has-end-actions');mountSaveDocs(host);return} // so mexe no DOM se precisar: ha um MutationObserver chamando sync()
+      if(!endVistoEm)endVistoEm=Date.now();
+      if(!existing&&Date.now()-endVistoEm<4000)return; // espera a lista de documentos carregar
+    }
     if(existing)return;
     host.classList.add('has-end-actions');
     var aid=endAtendimentoId();var variante=endVariante(aid);var txt=END_TEXTOS[variante];
