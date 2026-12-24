@@ -12,8 +12,8 @@
   dialog.id = 'cj-specialist-profile';
   dialog.setAttribute('aria-labelledby','cj-specialist-profile-name');
   dialog.innerHTML = `<div class="cj-specialist-sheet">
-    <div class="cj-specialist-sheet__header"><p class="cj-specialist-sheet__kicker"></p><button class="cj-specialist-sheet__close" type="button" aria-label="Fechar perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-    <div class="cj-specialist-sheet__person"><div class="cj-specialist-sheet__avatar" aria-hidden="true"></div><div><h2 id="cj-specialist-profile-name" class="cj-specialist-sheet__name"></h2><p class="cj-specialist-sheet__credentials"></p></div></div>
+    <div class="cj-specialist-sheet__header"><button class="cj-specialist-sheet__close" type="button" aria-label="Fechar perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="cj-specialist-sheet__person"><div class="cj-specialist-sheet__avatar" aria-hidden="true"></div><div><h2 id="cj-specialist-profile-name" class="cj-specialist-sheet__name" tabindex="-1" autofocus></h2><p class="cj-specialist-sheet__kicker"></p><p class="cj-specialist-sheet__credentials"></p></div></div>
     <button class="cj-specialist-sheet__cta" type="button">Quero me consultar</button>
     <div class="cj-specialist-request" hidden></div>
     <p class="cj-specialist-sheet__status" role="status" aria-live="polite" hidden></p>
@@ -49,6 +49,18 @@
   let selected=null,lastTrigger=null,busy=false;
   // Only in this page's memory; preserve the key on retry, never persist contact details.
   const attempts=new Map();
+  // A ficha nasce do card tocado e volta para ele ao fechar.
+  function growFrom(el){
+    const a=el.getBoundingClientRect(),b=dialog.getBoundingClientRect();
+    dialog.style.setProperty('--from-x',Math.round(a.left+a.width/2-b.left)+'px');
+    dialog.style.setProperty('--from-y',Math.round(a.top+a.height/2-b.top)+'px');
+  }
+  function hide(){
+    if(!dialog.open||dialog.classList.contains('is-closing'))return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){dialog.close();return}
+    dialog.classList.add('is-closing');
+    setTimeout(()=>{dialog.classList.remove('is-closing');if(dialog.open)dialog.close()},190);
+  }
   function reset(){
     cta.hidden=false;host.hidden=true;form.reset();contact.setCustomValidity('');
     feedback.hidden=true;feedback.textContent='';status.hidden=true;status.textContent='';
@@ -62,13 +74,14 @@
       q('.cj-specialist-sheet__kicker').textContent=doc.specialty;
       q('.cj-specialist-sheet__name').textContent=doc.name;
       q('.cj-specialist-sheet__credentials').textContent=doc.credentials;
-      q('.cj-specialist-sheet__avatar').textContent=doc.initials;
-      if(!dialog.open) dialog.showModal();
+      const avatar=q('.cj-specialist-sheet__avatar');avatar.textContent=doc.initials;
+      if(doc.photo){const img=new Image();img.alt='';img.onload=()=>{if(selected===key)avatar.replaceChildren(img)};img.src=doc.photo}
+      if(!dialog.open){dialog.classList.remove('is-closing');dialog.showModal();growFrom(this)}
     });
   }
-  close.addEventListener('click',()=>{if(!busy)dialog.close()});
-  dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
-  dialog.addEventListener('click',e=>{if(e.target===dialog&&!busy)dialog.close()});
+  close.addEventListener('click',()=>{if(!busy)hide()});
+  dialog.addEventListener('cancel',e=>{e.preventDefault();if(!busy)hide()});
+  dialog.addEventListener('click',e=>{if(e.target===dialog&&!busy)hide()});
   dialog.addEventListener('close',()=>{reset();selected=null;if(lastTrigger)lastTrigger.focus()});
   cta.addEventListener('click',()=>{if(!selected||busy)return;cta.hidden=true;host.hidden=false;form.querySelector('input').focus()});
   // Prevent sensitive form events from bubbling to page analytics handlers.
