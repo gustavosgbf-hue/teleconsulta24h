@@ -87,3 +87,5 @@ dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in r
 .cj-specialist-sheet__cta:active{transform:scale(.975)}
 @media(max-width:680px){dialog#cj-specialist-profile{width:calc(100% - 20px);max-width:440px;margin:auto auto calc(14px + env(safe-area-inset-bottom,0px));border-radius:30px}.cj-specialist-sheet{padding:18px}.cj-specialist-sheet::before{content:none}}
 @media(prefers-reduced-motion:reduce){dialog#cj-specialist-profile,dialog#cj-specialist-profile::backdrop,.cj-specialist-sheet__avatar{animation:none}.cj-specialist-sheet__cta{transition:none}}
+
+.cj-specialist-sheet__picker{display:flex;gap:8px;margin:0 56px 14px 0}.cj-specialist-sheet__picker[hidden]{display:none}.cj-specialist-sheet__picker button{flex:1;padding:9px 10px;border-radius:999px;border:1px solid #cfe0d5;background:#fff;color:#1d4d37;font:600 .92rem/1.2 inherit;cursor:pointer}.cj-specialist-sheet__picker button[aria-selected="true"]{background:#1d6a43;border-color:#1d6a43;color:#fff}

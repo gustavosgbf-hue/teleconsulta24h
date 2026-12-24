@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const doctors = Object.freeze({
-    endocrinologia: { name: 'Dra. Mariana J. Franco', specialty: 'Endocrinologia', credentials: 'CRM-SP 236748 · RQE 136829', initials: 'MF', photo: 'https://arquivos.consultaja24h.com.br/especialistas/11_1774627222500.jpg', prices: { chat: 'R$ 250,00', video: 'R$ 270,00' } },
+    endocrinologia: [ { name: 'Dra. Mariana J. Franco', specialty: 'Endocrinologia', credentials: 'CRM-SP 236748 · RQE 136829', initials: 'MF', photo: 'https://arquivos.consultaja24h.com.br/especialistas/11_1774627222500.jpg', prices: { chat: 'R$ 250,00', video: 'R$ 270,00' } }, { name: 'Dr. Jonathan Oliveira de Medeiros', specialty: 'Endocrinologia', credentials: 'CRM-RJ 1097270 · RQE 44825', initials: 'JM' } ],
     ginecologia: { name: 'Dra. Margareth Menezes Siqueira', specialty: 'Ginecologia e Obstetrícia', credentials: 'CRM-SP 55650 · RQE 138824', initials: 'MS' },
     psiquiatria: { name: 'Dr. Augusto Cézar de Carvalho Souza', specialty: 'Psiquiatria', credentials: 'CRM-MA 5409 · RQE 2351', initials: 'AS', photo: '/assets/especialistas/augusto.jpg' },
   });
@@ -13,7 +13,7 @@
   dialog.setAttribute('aria-labelledby','cj-specialist-profile-name');
   dialog.innerHTML = `<div class="cj-specialist-sheet">
     <div class="cj-specialist-sheet__header"><button class="cj-specialist-sheet__close" type="button" aria-label="Fechar perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-    <div class="cj-specialist-sheet__person"><div class="cj-specialist-sheet__avatar" aria-hidden="true"></div><div><h2 id="cj-specialist-profile-name" class="cj-specialist-sheet__name" tabindex="-1" autofocus></h2><p class="cj-specialist-sheet__kicker"></p><p class="cj-specialist-sheet__credentials"></p></div></div>
+    <div class="cj-specialist-sheet__picker" role="tablist" hidden></div><div class="cj-specialist-sheet__person"><div class="cj-specialist-sheet__avatar" aria-hidden="true"></div><div><h2 id="cj-specialist-profile-name" class="cj-specialist-sheet__name" tabindex="-1" autofocus></h2><p class="cj-specialist-sheet__kicker"></p><p class="cj-specialist-sheet__credentials"></p></div></div>
     <button class="cj-specialist-sheet__cta" type="button">Quero me consultar</button>
     <div class="cj-specialist-request" hidden></div>
     <p class="cj-specialist-sheet__status" role="status" aria-live="polite" hidden></p>
@@ -68,15 +68,22 @@
   for(const button of buttons) {
     button.setAttribute('aria-controls',dialog.id);
     button.addEventListener('click',function () {
-      const key=this.dataset.cjSpecialty;const doc=doctors[key];
-      if(!doc||busy) return;
+      const key=this.dataset.cjSpecialty;const entry=doctors[key];
+      if(!entry||busy) return;
+      const list=Array.isArray(entry)?entry:[entry];
       reset();selected=key;lastTrigger=this;
-      q('.cj-specialist-sheet__kicker').textContent=doc.specialty;
-      q('.cj-specialist-sheet__name').textContent=doc.name;
-      dialog.querySelectorAll('[data-price]').forEach(el=>{const m=el.getAttribute('data-price');el.textContent=(doc.prices&&doc.prices[m])||(m==='chat'?'R$ 119,90':'R$ 199,90')});
-      q('.cj-specialist-sheet__credentials').textContent=doc.credentials;
-      const avatar=q('.cj-specialist-sheet__avatar');avatar.textContent=doc.initials;
-      if(doc.photo){const img=new Image();img.alt='';img.onload=()=>{if(selected===key)avatar.replaceChildren(img)};img.src=doc.photo}
+      const picker=q('.cj-specialist-sheet__picker');picker.replaceChildren();picker.hidden=list.length<2;
+      const show=(doc,idx)=>{
+        picker.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',String(k===idx)));
+        q('.cj-specialist-sheet__kicker').textContent=doc.specialty;
+        q('.cj-specialist-sheet__name').textContent=doc.name;
+        dialog.querySelectorAll('[data-price]').forEach(el=>{const m=el.getAttribute('data-price');el.textContent=(doc.prices&&doc.prices[m])||(m==='chat'?'R$ 119,90':'R$ 199,90')});
+        q('.cj-specialist-sheet__credentials').textContent=doc.credentials;
+        const avatar=q('.cj-specialist-sheet__avatar');avatar.textContent=doc.initials;
+        if(doc.photo){const img=new Image();img.alt='';img.onload=()=>{if(selected===key&&q('.cj-specialist-sheet__name').textContent===doc.name)avatar.replaceChildren(img)};img.src=doc.photo}
+      };
+      if(list.length>1)list.forEach((doc,idx)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=doc.name.replace(/^(Dra?\.)\s+(\S+).*$/,'$1 $2');b.addEventListener('click',()=>{if(!busy)show(doc,idx)});picker.appendChild(b)});
+      show(list[0],0);
       if(!dialog.open){dialog.classList.remove('is-closing');dialog.showModal();growFrom(this)}
     });
   }
