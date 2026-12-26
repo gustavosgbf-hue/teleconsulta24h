@@ -6,8 +6,9 @@
     { key: 'endocrinologia', name: 'Dra. Mariana J. Franco', specialty: 'Endocrinologista', credentials: 'CRM-SP 236748 · RQE 136829', initials: 'MF', photo: 'https://arquivos.consultaja24h.com.br/especialistas/11_1774627222500.jpg', prices: { chat: 'R$ 250,00', video: 'R$ 270,00' }, micro: 'Endocrinologia pelo Hospital Santa Marcelina (SP)', bio: "Sou médica formada pela Universidade Anhembi Morumbi (SP), com especialização em Clínica Médica pelo Hospital do Servidor Público Estadual de São Paulo e Endocrinologia pelo Hospital Santa Marcelina (SP).\n\nAcredito em uma medicina centrada no paciente, com escuta ativa, atenção genuína e cuidado individualizado. Busco compreender não apenas as queixas, mas o contexto de cada pessoa, valorizando uma abordagem completa e humanizada.\n\nMinhas consultas são conduzidas com responsabilidade e propósito: cada orientação e prescrição é pensada de forma criteriosa, respeitando as particularidades de cada paciente, como se fosse único. Meu objetivo é promover saúde de forma consistente, acolhedora e baseada em evidências." },
     { key: 'psiquiatria', name: 'Dr. Augusto Cézar de Carvalho Souza', specialty: 'Psiquiatra', credentials: 'CRM-MA 5409 · RQE 2351', initials: 'AS', photo: '/assets/especialistas/augusto.jpg' },
     { key: 'ginecologia', name: 'Dra. Margareth Menezes Siqueira', specialty: 'Ginecologista e obstetra', credentials: 'CRM-SP 55650 · RQE 138824', initials: 'MS' },
+    { key: 'ortopedia', name: 'Dr. Jetro da Silva Torquato Costa', specialty: 'Ortopedista e traumatologista', credentials: 'CRM-SC 42892 · RQE 29148', initials: 'JC' },
   ]);
-  const AREAS = { endocrinologia: 'Endocrinologia', psiquiatria: 'Psiquiatria', ginecologia: 'Ginecologia' };
+  const AREAS = { endocrinologia: 'Endocrinologia', psiquiatria: 'Psiquiatria', ginecologia: 'Ginecologia', ortopedia: 'Ortopedia' };
   function avatar(doc, cls){
     const el=document.createElement('span');el.className=cls;el.setAttribute('aria-hidden','true');el.textContent=doc.initials;
     if(doc.photo){const img=new Image();img.alt='';img.decoding='async';img.onload=()=>el.replaceChildren(img);img.src=doc.photo}
