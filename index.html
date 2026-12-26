@@ -76,7 +76,7 @@
         "name": "Recebo receita ou atestado?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Se o médico avaliar que é indicado, sim. Os documentos são digitais, assinados pelo médico, e ficam disponíveis no app."
+          "text": "Se o médico avaliar que é indicado, sim. Os documentos são digitais, assinados pelo médico, e ficam disponíveis no app e no WhatsApp."
         }
       },
       {
@@ -634,6 +634,7 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/cj-specialist-profile.css?v=20261224olive1">
+<link rel="stylesheet" href="/assets/cj-whatsapp-band.css?v=3">
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NN2WKSD6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -829,6 +830,55 @@
       </div>
     </section>
 
+    <section id="whatsapp" class="wa-band" aria-labelledby="wa-title">
+      <div class="wrap wa-grid">
+        <div class="wa-copy">
+          <div class="section-kicker" data-reveal="soft">No app e no WhatsApp</div>
+          <h2 class="section-title" id="wa-title" data-reveal="soft" data-delay="1">Sua receita no app e no seu WhatsApp.</h2>
+          <p class="section-lead" data-reveal="soft" data-delay="2">Quando o médico indica, receita, atestado e pedido de exame chegam em PDF, assinados digitalmente, no app e no seu WhatsApp. Prontos para mostrar na farmácia.</p>
+          <ul class="wa-list" data-reveal="soft" data-delay="3">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Receita</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Atestado</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Pedido de exame</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Renovação de receita</li>
+          </ul>
+          <div class="wa-actions" data-reveal="soft" data-delay="4">
+            <a class="wa-cta js-web-link" href="/consulta/" data-placement="whatsapp_section">Falar com médico agora <span aria-hidden="true">→</span></a>
+            <a class="wa-link" href="https://wa.me/5598989272727?text=Ol%C3%A1%2C%20Julie!%20Quero%20ajuda%20com%20a%20ConsultaJ%C3%A124h." target="_blank" rel="noopener" data-placement="whatsapp_section_julie"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Prefere o WhatsApp? Fale com a Julie</a>
+          </div>
+          <p class="wa-note">Receitas e atestados são emitidos somente quando clinicamente indicados, após avaliação médica.</p>
+        </div>
+        <div class="wa-stage" data-reveal="right" role="img" aria-label="Ilustração: no WhatsApp, a Julie, assistente da ConsultaJá24h, envia a receita em PDF assinada digitalmente; ao mesmo tempo, o app avisa que o documento está disponível.">
+          <div class="wa-notif" aria-hidden="true">
+            <span class="wa-notif__icon">Já</span>
+            <span class="wa-notif__txt"><b>ConsultaJá24h <em>agora</em></b>Seu documento está disponível no app.</span>
+          </div>
+          <div class="wa-phone" aria-hidden="true">
+            <div class="wa-phone__top"><span class="wa-phone__av">J</span><span><b>Julie · ConsultaJá24h</b><small>online</small></span></div>
+            <div class="wa-phone__body">
+              <div class="wa-msg wa-msg--me wa-seq" style="--d:.15s">Oi! Preciso da minha receita.<span class="wa-meta">14:31 <svg width="16" height="11" viewBox="0 0 20 14" fill="none" stroke="#34a0d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7l4 4 8-9"/><path d="M8 11l1 1 8-10"/></svg></span></div>
+              <div class="wa-msg wa-seq" style="--d:.55s">Claro! Ela já foi emitida pelo médico. Enviando:<span class="wa-meta">14:31</span></div>
+              <div class="wa-typing"><i></i><i></i><i></i></div>
+              <div class="wa-doc wa-seq" style="--d:2.05s">
+                <div class="wa-doc__page">
+                  <div class="wa-doc__head"><b>Consulta<span>Já</span></b><small>Receituário</small></div>
+                  <span class="wa-doc__l" style="width:70%"></span>
+                  <span class="wa-doc__l"></span>
+                  <span class="wa-doc__l" style="width:84%"></span>
+                  <span class="wa-doc__l" style="width:58%"></span>
+                  <span class="wa-doc__seal"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Assinada digitalmente</span>
+                </div>
+                <div class="wa-doc__file"><i>PDF</i><span><b>Receita.pdf</b><small>1 página · PDF</small></span></div>
+                <span class="wa-meta">14:32</span>
+              </div>
+              <div class="wa-msg wa-seq" style="--d:2.6s">Posso te ajudar com mais alguma coisa?<span class="wa-meta">14:32</span></div>
+              <div class="wa-chips wa-seq" style="--d:3s"><span>Consulta agora</span><span class="on">Renovar receita</span><span>Meus documentos</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="app-band" id="app-telas"><div class="wrap app-grid">
       <div>
         <div class="section-kicker">ConsultaJá24h no app</div>
@@ -867,7 +917,7 @@
             <summary>Tem app para iPhone e Android?</summary>
             <p>Sim. O app é gratuito na App Store e no Google Play.</p>
           </details>
-          <details><summary>Recebo receita ou atestado?</summary><p>Se o médico avaliar que é indicado, sim. Os documentos são digitais, assinados pelo médico, e ficam disponíveis no app.</p></details>
+          <details><summary>Recebo receita ou atestado?</summary><p>Se o médico avaliar que é indicado, sim. Os documentos são digitais, assinados pelo médico, e ficam disponíveis no app e no WhatsApp.</p></details>
         </div>
         <div class="emergency-notice"><strong>Atenção:</strong> Este serviço não substitui emergências. Em risco de vida, procure um pronto-socorro ou ligue 192 (SAMU).</div>
       </div>
