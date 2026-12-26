@@ -21,18 +21,18 @@ const server=http.createServer((req,res)=>{
   const url='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch({channel:'chrome',headless:true});
   const fixture={key:'especialidade-teste',area:'Especialidade Teste',name:'Profissional Fictício',specialty:'Especialidade de teste',credentials:'Registro fictício',initials:'PF',id:12345,agendavel:true,modalidades:[{id:'video',valor_centavos:29990}]};
-  for(const route of ['/', '/consulta/'])for(const width of [360,1280])for(const mode of ['remote','fail','empty']){
+  for(const route of ['/', '/consulta/'])for(const width of [360,1280])for(const mode of ['remote','future','fail','empty']){
     const page=await browser.newPage({viewport:{width,height:900}});
-    let realPost=false;
+    let mockSubmission=null;
     // Open the shadow root only in the test to inspect the existing private request form.
     await page.addInitScript(()=>{const original=Element.prototype.attachShadow;Element.prototype.attachShadow=function(opts){return original.call(this,{...opts,mode:'open'})}});
     await page.route('**/*',async r=>{
       const requested=r.request().url();
       if(requested.endsWith('/api/especialistas/vitrine')){
         if(mode==='fail')return r.abort();
-        return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},json:{ok:true,especialistas:mode==='empty'?[]:[fixture]}});
+        return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},json:{ok:true,especialistas:mode==='empty'?[]:[mode==='future'?{...fixture,agendavel:false,prices:{video:'R$ 299,90'}}:fixture]}});
       }
-      if(requested.endsWith('/api/especialistas/solicitacoes')){realPost=true;return r.abort()}
+      if(requested.endsWith('/api/especialistas/solicitacoes')){mockSubmission=r.request().postDataJSON();return r.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',json:{ok:true,id:1,status:'pendente'}})}
       if(requested.startsWith(url+'/'))return r.continue();
       return r.abort();
     });
@@ -57,14 +57,27 @@ const server=http.createServer((req,res)=>{
       assert.equal(name,mode==='fail'?'Dr. Jetro da Silva Torquato Costa':fixture.name);
       await page.locator('.cj-specialist-sheet__cta').click();
       assert.equal(await page.locator('.cj-specialist-request input[value="video"]').isVisible(),true);
-      if(mode==='remote'){
+      if(mode==='remote'||mode==='future'){
         assert.equal(await page.locator('.cj-specialist-request input[value="chat"]').isDisabled(),true);
+        assert.equal(await page.locator('.cj-specialist-request input[value="chat"]').isVisible(),false);
         assert.match(await page.locator('.cj-specialist-request [data-price="video"]').textContent(),/299,90/);
+      }
+      if(mode==='future'){
+        const form=page.locator('.cj-specialist-request form');
+        await form.locator('input[value="video"]').check();
+        await form.locator('input[name="nome"]').fill('Pessoa Teste');
+        await form.locator('input[name="contato"]').fill('teste@example.invalid');
+        await form.locator('input[name="consentimento"]').check();
+        await form.locator('button[type="submit"]').click();
+        await page.getByText('Solicitação enviada.',{exact:false}).waitFor({state:'visible'});
+        assert.equal(mockSubmission.modalidade,'video');
+        assert.equal(mockSubmission.especialidade,fixture.key);
+        assert.deepEqual(Object.keys(mockSubmission).sort(),['consentimento','contato','especialidade','modalidade','nome','preferencia','request_id'].sort());
       }
       const bounds=await page.locator('dialog#cj-specialist-profile').boundingBox();
       assert.ok(bounds&&bounds.x>=-1&&bounds.x+bounds.width<=width+1);
     }
-    assert.equal(realPost,false);
+    if(mode!=='future')assert.equal(mockSubmission,null);
     console.log(route,width,mode,'OK');
     await page.close();
   }
