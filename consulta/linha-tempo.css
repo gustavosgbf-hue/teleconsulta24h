@@ -74,3 +74,9 @@ html body .cjp .tl-film p{margin:8px 0 18px;font-size:.96rem}
 .tl-film .cjp-how__video{width:min(100%,230px);margin:24px auto 0}
 }
 @media(prefers-reduced-motion:reduce){.tl-node{transition:none}}
+
+/* Passo 4: selo "Chegou no seu WhatsApp" por cima dos documentos */
+.tl-pill--wa{position:absolute;left:0;right:0;bottom:18px;margin:0 auto;width:max-content;z-index:2;box-shadow:0 14px 28px -14px rgba(18,61,45,.6)}
+@media(max-width:860px){.tl-pill--wa{bottom:12px}}
+.tl-step--4 .tl-doc{top:42%}
+@media(max-width:860px){.tl-step--4 .tl-doc{top:44%}.tl-step--4 .tl-doc b{min-height:1.6em}}
