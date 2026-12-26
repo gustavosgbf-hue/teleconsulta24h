@@ -173,3 +173,7 @@ html.cj-embedded-checkout #moOverlay#moOverlay{background:#002017!important}
 #moOverlay#moOverlay #moBtnStep1{min-height:50px;padding:12px 18px;font-size:1rem;border-radius:14px;margin-top:1px}
 #moOverlay#moOverlay #moStep1 .mtrust{font-size:.76rem!important;line-height:1.35}
 }
+
+/* Cartão: opção "Não tenho e-mail" (o servidor fornece um e-mail técnico à Stripe) */
+#moOverlay#moOverlay .msem-email{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:32px;font-size:.86rem;font-weight:500;color:var(--soft);cursor:pointer}
+#moOverlay#moOverlay .msem-email input{width:18px;height:18px;margin:0;accent-color:#1d6a43}
