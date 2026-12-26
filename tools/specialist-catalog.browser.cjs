@@ -83,4 +83,3 @@ const server=http.createServer((req,res)=>{
   }
  }finally{if(browser)await browser.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
-
