@@ -31,7 +31,8 @@
 
   function idDaUrl(u) {
     var r = String(u).match(/\/api\/(?:chat|atendimento\/status)\/(-?\d+)/);
-    return r ? r[1] : '';
+    var reabertura=String(u).match(/\/api\/atendimento\/(\d+)\/reabertura(?:[/?#]|$)/);
+    return r ? r[1] : reabertura ? reabertura[1] : '';
   }
   function idDoCorpo(b) {
     try {
@@ -56,7 +57,7 @@
       var chave = chaveDe(id);
       if (chave && !headers.has('X-Atendimento-Chave')) headers.set('X-Atendimento-Chave', chave);
       var token = ler(TOKEN);
-      if (token && id && !headers.has('Authorization') && /\/api\/(chat|atendimento\/status)/.test(url)) {
+      if (token && id && !headers.has('Authorization') && /\/api\/(chat|atendimento\/status|atendimento\/\d+\/reabertura)/.test(url)) {
         headers.set('Authorization', 'Bearer ' + token);
       }
       opcoes.headers = headers;
