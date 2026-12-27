@@ -437,7 +437,7 @@ body{font-family:'Outfit',sans-serif;background:#060d0b;color:rgba(255,255,255,.
 .btn-meet.disabled{opacity:.4;pointer-events:none}
 
 /* Solicitação de reabertura */
-.enc-reabertura[hidden],.enc-reabertura button[hidden]{display:none!important}
+.enc-reabertura[hidden],.enc-reabertura button[hidden],.enc-reabertura label[hidden]{display:none!important}
 .enc-reabertura{text-align:left;padding:16px;margin:0 0 22px;border:1px solid rgba(94,224,160,.25);border-radius:14px;background:rgba(94,224,160,.05)}
 .enc-reabertura h2{font-size:.98rem;font-weight:650;color:var(--g2);margin:0 0 8px}
 .enc-reabertura p{font-size:.82rem;line-height:1.55;color:var(--muted);margin:0 0 10px}
@@ -445,6 +445,8 @@ body{font-family:'Outfit',sans-serif;background:#060d0b;color:rgba(255,255,255,.
 .enc-reabertura button:disabled{opacity:.6;cursor:not-allowed}
 .enc-reabertura #cj-reabertura-aviso:empty{display:none}
 .enc-reabertura #cj-reabertura-aviso{margin-top:10px;color:#e8b8a1}
+.enc-reabertura-confirmacao{display:flex;align-items:flex-start;gap:9px;padding:10px 0 13px;font-size:.8rem;line-height:1.5;color:var(--muted);cursor:pointer}
+.enc-reabertura-confirmacao input{width:20px;height:20px;flex:0 0 20px;accent-color:#16c783;margin:2px 0 0}
 .enc-reabertura .enc-reabertura-nota{font-size:.75rem;margin-top:10px;margin-bottom:0}
 /* ── ENCERRADO ── */
 #s-encerrado .s-inner{justify-content:flex-start;text-align:center;padding-top:28px}
@@ -1039,6 +1041,7 @@ body{font-family:'Outfit',sans-serif;background:#060d0b;color:rgba(255,255,255,.
       <section id="cj-reabertura" class="enc-reabertura" hidden aria-labelledby="cj-reabertura-titulo">
         <h2 id="cj-reabertura-titulo">Precisa falar com seu médico?</h2>
         <p id="cj-reabertura-msg" role="status" aria-live="polite"></p>
+        <label class="enc-reabertura-confirmacao" id="cj-reabertura-confirmacao" hidden><input type="checkbox" id="cj-reabertura-confirma" onchange="cjReabertura.confirmar()"><span>Confirmo que houve falha de comunicação na consulta original. Não é uma nova queixa, nem um pedido para alterar ou exigir receitas, atestados ou outros documentos.</span></label>
         <button id="cj-reabertura-btn" type="button" hidden onclick="cjReabertura.solicitar()">Solicitar reabertura</button>
         <p id="cj-reabertura-aviso" role="alert"></p>
         <p class="enc-reabertura-nota">Este canal não é para urgências. Em situação de emergência, procure atendimento presencial imediato.</p>
@@ -1053,7 +1056,7 @@ body{font-family:'Outfit',sans-serif;background:#060d0b;color:rgba(255,255,255,.
   </div>
 </div>
 
-<script src="/patient-reabertura.js?v=1"></script>
+<script src="/patient-reabertura.js?v=2"></script>
 <script>
 // ─── GLOBALS ────────────────────────────────────────────────────────────────
 var API = 'https://triagem-api.onrender.com';
@@ -2426,16 +2429,17 @@ function mostrarTelaEncerrado(atendimento){
     mostrarAvaliacaoGoogleEncerrada=atendimento.mostrar_avaliacao_google;
   }
   setFlowState('final');
+  endScreen.dataset.reaberturaSemOferta='false';
+  if(typeof window!=='undefined' && window.cjReabertura) window.cjReabertura.iniciar(atendimento);
   showScreen('encerrado');
   setNavLabel('CONSULTA ENCERRADA');
   var btnAvaliacao=document.getElementById('btn-avaliar-google');
-  if(btnAvaliacao) btnAvaliacao.style.display=(endScreen.dataset.consultationCompleted==='true' && endScreen.dataset.paymentConfirmed==='true')?'inline-flex':'none';
+  if(btnAvaliacao) btnAvaliacao.style.display=(endScreen.dataset.consultationCompleted==='true' && endScreen.dataset.paymentConfirmed==='true' && endScreen.dataset.reaberturaSemOferta!=='true')?'inline-flex':'none';
   document.getElementById('encerrado-icon').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg>';
   document.getElementById('encerrado-titulo').textContent='Consulta encerrada';
   document.getElementById('encerrado-sub').textContent='Seu histórico e seus documentos continuam disponíveis abaixo.';
   carregarDocumentosEncerrados();
   carregarChatEncerrado();
-  if(typeof window!=='undefined' && window.cjReabertura) window.cjReabertura.iniciar(atendimento);
 }
 function mostrarPagamentoCancelado(){
   if(typeof window!=='undefined' && window.cjReabertura) window.cjReabertura.parar();
@@ -3010,7 +3014,7 @@ function cjAtivarPushPaciente(){cjRegistrarPushPaciente(true)}window.cjAtivarPus
 })();
 </script>
 <script src="/patient-experience-v3.js?v=6"></script>
-<script src="/patient-chat-ux-v6.js?v=retention-v8-8"></script>
+<script src="/patient-chat-ux-v6.js?v=retention-v8-9"></script>
 <script src="/patient-visual-1116.js?v=9"></script>
 <script src="/assets/cj-doc-viewer.js?v=1" defer></script>
 </body>

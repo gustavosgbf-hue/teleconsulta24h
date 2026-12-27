@@ -126,8 +126,8 @@
   function mountEndCTA(){
     var screen=q('#s-encerrado');var host=q('#s-encerrado .enc-content');if(!screen||!host)return;
     var existing=q('.cj-end-cta-v6',host);
-    var eligible=screen.classList.contains('active')&&screen.dataset.consultationCompleted==='true'&&screen.dataset.paymentConfirmed==='true';
-    if(!eligible){if(existing)existing.remove();if(host.classList.contains('has-end-actions'))host.classList.remove('has-end-actions');return}
+    var eligible=screen.classList.contains('active')&&screen.dataset.consultationCompleted==='true'&&screen.dataset.paymentConfirmed==='true'&&screen.dataset.reaberturaSemOferta!=='true';
+    if(!eligible){if(existing)existing.remove();var save=q('.cj-save-docs',host);if(save&&screen.dataset.reaberturaSemOferta==='true')save.remove();if(host.classList.contains('has-end-actions'))host.classList.remove('has-end-actions');return}
     if(!isNativeApp()&&(isIOS()||isAndroid())){
       if(temDocumentos()){if(existing)existing.remove();if(!host.classList.contains('has-end-actions'))host.classList.add('has-end-actions');mountSaveDocs(host);return} // so mexe no DOM se precisar: ha um MutationObserver chamando sync()
       if(!endVistoEm)endVistoEm=Date.now();
@@ -147,5 +147,5 @@
   mountEndAppStyle();
   mountRetentionClarityStyle();
   setInterval(sync,1200);setTimeout(sync,100);
-  if(window.MutationObserver){new MutationObserver(sync).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','data-consultation-completed','data-payment-confirmed']})}
+  if(window.MutationObserver){new MutationObserver(sync).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','data-consultation-completed','data-payment-confirmed','data-reabertura-sem-oferta']})}
 })();

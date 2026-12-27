@@ -7,10 +7,13 @@
   function parar(){
     geracao++; clearInterval(intervalo); intervalo=null; alvo=null; estado=null; consultando=false; enviando=false;
     var card=el('cj-reabertura'); if(card) card.hidden=true;
+    var conf=el('cj-reabertura-confirma');if(conf)conf.checked=false;
   }
   function atual(id,g){return String(alvo)===String(id)&&String(atendimentoId)===String(id)&&geracao===g;}
   async function consultar(id, method){
-    var res=await fetch(API+'/api/atendimento/'+encodeURIComponent(id)+'/reabertura',{method:method||'GET',cache:'no-store'});
+    var opt={method:method||'GET',cache:'no-store'};
+    if(method==='POST'){opt.headers={'Content-Type':'application/json'};opt.body=JSON.stringify({motivo:'falha_comunicacao'});}
+    var res=await fetch(API+'/api/atendimento/'+encodeURIComponent(id)+'/reabertura',opt);
     var data=await res.json().catch(function(){return {};});
     if(!res.ok || !data.ok || !data.reabertura) return null;
     return data.reabertura;
@@ -29,6 +32,7 @@
     // Sem passar pelo checkout, triagem, novo pagamento ou conversão.
     clearInterval(esperaPoller); clearInterval(chatPoller); clearInterval(meetPoller); clearInterval(encerradoPoller);
     esperaPoller=chatPoller=meetPoller=encerradoPoller=null; chatAtivo=false;
+    try{sessionStorage.setItem('cj_reabertura_aceita_'+a.id,'1');}catch(e){}
     atendimentoId=a.id; tipoConsulta=a.tipo||'chat';
     pacienteNome=nomePacientePreferido(a,carregarSessao()); pacienteTel=a.tel||pacienteTel||'';
     pacienteCPF=a.cpf||pacienteCPF||''; pacienteEmail=a.email||pacienteEmail||'';
@@ -38,15 +42,27 @@
     esconderLoading(); mostrarTelaEspera(); medicoAssumiu(a);
     setNavLabel('CONSULTA REABERTA');
   }
+  function supressaoPosConsulta(st, verificando){
+    var screen=el('s-encerrado');if(!screen)return;
+    var reaberta=false;try{reaberta=!!sessionStorage.getItem('cj_reabertura_aceita_'+alvo);}catch(e){}
+    var suppress=reaberta||!!(st&&st.status==='aceita');
+    screen.dataset.reaberturaSemOferta=String(suppress||!!verificando);
+    var review=el('btn-avaliar-google');
+    if(review)review.style.display=(!suppress&&!verificando&&screen.dataset.consultationCompleted==='true'&&screen.dataset.paymentConfirmed==='true')?'inline-flex':'none';
+    if(suppress){var save=screen.querySelector('.cj-save-docs');if(save)save.remove();}
+  }
   function render(st, falha){
     var card=el('cj-reabertura'), titulo=el('cj-reabertura-titulo'), msg=el('cj-reabertura-msg'), btn=el('cj-reabertura-btn'), aviso=el('cj-reabertura-aviso');
-    if(!card || !titulo || !msg || !btn || !aviso) return;
+    var conf=el('cj-reabertura-confirma'), rotulo=el('cj-reabertura-confirmacao');
+    if(!card || !titulo || !msg || !btn || !aviso || !conf || !rotulo) return;
+    supressaoPosConsulta(st,false);
+    rotulo.hidden=true;conf.disabled=true;
     if(!st || st.status==='indisponivel'){card.hidden=true;return;}
     card.hidden=false;btn.hidden=true;btn.disabled=true;aviso.textContent=falha||'';
     titulo.textContent='Precisa falar com seu médico?';
     if(st.status==='disponivel'&&st.pode_solicitar===true){
-      msg.textContent='Peça a reabertura da mesma consulta para esclarecer uma dúvida relacionada ao atendimento. Seu médico decide se poderá continuar. Uma solicitação por consulta.';
-      btn.hidden=false;btn.disabled=enviando||!!falha;btn.textContent=enviando?'Enviando...':'Solicitar reabertura';
+      msg.textContent='Se houve uma falha na comunicação durante a consulta, você pode pedir a retomada da mesma conversa. É possível solicitar uma única vez, até 30 minutos após o encerramento. O médico responsável decide se poderá reabrir.';
+      rotulo.hidden=false;conf.disabled=enviando;btn.hidden=false;btn.disabled=enviando||!!falha||!conf.checked;btn.textContent=enviando?'Enviando...':'Solicitar reabertura';
     }else if(st.status==='pendente'){
       titulo.textContent='Solicitação enviada';
       msg.textContent='Seu médico recebeu o pedido. Acompanhe a resposta aqui; não é necessário iniciar outra consulta.';
@@ -75,7 +91,7 @@
     finally{if(atual(id,g))consultando=false;}
   }
   async function solicitar(){
-    if(enviando||consultando||!alvo||!estado||estado.status!=='disponivel'||estado.pode_solicitar!==true)return;
+    if(enviando||consultando||!alvo||!estado||estado.status!=='disponivel'||estado.pode_solicitar!==true||!el('cj-reabertura-confirma')?.checked)return;
     var id=alvo,g=geracao;enviando=true;render(estado);
     try{
       var st=await consultar(id,'POST');
@@ -88,8 +104,8 @@
   }
   function iniciar(a){
     parar();
-    if(!a || a.status!=='encerrado' || a.pagamento_status!=='confirmado' || !a.id)return;
-    alvo=a.id; atualizar(); intervalo=setInterval(atualizar,15000);
+    if(!a || a.status!=='encerrado' || a.pagamento_status!=='confirmado' || !a.id || a.tipo!=='chat'){supressaoPosConsulta(null,false);return;}
+    alvo=a.id; supressaoPosConsulta(null,true); atualizar(); intervalo=setInterval(atualizar,15000);
   }
   async function recuperar(a){
     if(!a||a.status!=='assumido'||!a.id) return false;
@@ -99,6 +115,6 @@
     }catch(e){}
     return false;
   }
-  window.cjReabertura={iniciar:iniciar,parar:parar,solicitar:solicitar,recuperar:recuperar};
+  window.cjReabertura={iniciar:iniciar,parar:parar,solicitar:solicitar,recuperar:recuperar,confirmar:function(){render(estado);}};
   document.addEventListener('visibilitychange',function(){if(!document.hidden)atualizar();});
 })();

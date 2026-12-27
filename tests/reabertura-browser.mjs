@@ -24,9 +24,9 @@ try{
  const preload=`
  const q=new URLSearchParams(location.search);const scenario=q.get('case')||'disponivel';
  const isPanel=location.port==='8413';
- const state={status:scenario==='ausente'?'indisponivel':scenario==='outro'?'pendente':scenario==='active'?'aceita':scenario,requests:0,headers:[],decisions:[],active:scenario==='active'};window.__test=state;
+ const state={status:scenario==='ausente'?'indisponivel':scenario==='outro'?'pendente':['active','repeat'].includes(scenario)?'aceita':scenario,requests:0,headers:[],payloads:[],decisions:[],adminRequests:0,active:scenario==='active'};window.__test=state;
  const auth='fake-medico-token';
- if(isPanel){localStorage.setItem('token',auth);localStorage.setItem('medico',JSON.stringify({id:1,nome:'Médico Teste',crm:'123',email:'teste@example.invalid'}));}
+ if(isPanel){localStorage.setItem('token',auth);localStorage.setItem('medico',JSON.stringify({id:1,nome:'Médico Teste',crm:'123',email:scenario.startsWith('admin')?'gustavosgbf@gmail.com':'teste@example.invalid'}));}
  else{localStorage.setItem('cj_ak_101','abcdefghijklmnopqrstuvwx');localStorage.setItem('cj_paciente_token','fake-paciente-token');}
  const at=()=>({id:101,status:state.active?'assumido':'encerrado',pagamento_status:'confirmado',tipo:'chat',nome:'Paciente Teste',medico_id:scenario==='outro'?2:1,medico_nome:'Médico Teste',tel:'',cpf:'',email:'',encerrado_em:new Date().toISOString()});
  function json(x,status=200){return Promise.resolve(new Response(JSON.stringify(x),{status,headers:{'Content-Type':'application/json'}}))}
@@ -34,11 +34,12 @@ try{
   const url=String(u);if(!url.includes('triagem-api.onrender.com'))return native(u,o);
   const method=o.method||'GET';
   const p=new URL(url).pathname;const h=new Headers(o.headers||{});
+  if(p==='/api/admin/reaberturas'){state.adminRequests++;if(scenario!=='admin'||h.get('Authorization')!=='Bearer fake-medico-token')return json({ok:false},403);return json({ok:true,solicitacoes:[{atendimento_id:101,medico_id:1,medico_nome:'Médico Teste',status:'pendente',medico_email_estado:'enviado',admin_solicitacao_email_estado:'mesmo_destino',solicitada_em:new Date().toISOString()}]});}
   if(p==='/api/medico/reaberturas'){if(scenario==='ausente') return json({},404);return json({ok:true,solicitacoes:state.status==='pendente'&&scenario!=='outro'?[{atendimento_id:101,solicitada_em:new Date().toISOString()}]:[]});}
   if(p==='/api/atendimento/101/reabertura/decidir'){state.decisions.push(JSON.parse(o.body));state.status=JSON.parse(o.body).decisao==='aceitar'?'aceita':'recusada';state.active=state.status==='aceita';return json({ok:true,reabertura:{status:state.status,pode_solicitar:false,chat_aberto:state.active}})}
   if(p==='/api/atendimento/101/reabertura'){state.headers.push([method,h.get('X-Atendimento-Chave'),h.get('Authorization')]);if(scenario==='ausente')return json({},404);if(scenario==='unauth')return json({},401);
-  if(method==='POST'){state.requests++;state.status='pendente';}
-  return json({ok:true,reabertura:{status:state.status,pode_solicitar:state.status==='disponivel',chat_aberto:state.active}});}
+  if(method==='POST'){state.payloads.push(JSON.parse(o.body||'{}'));if(JSON.parse(o.body||'{}').motivo!=='falha_comunicacao')return json({ok:false},400);state.requests++;state.status='pendente';}
+  return json({ok:true,reabertura:{status:state.status,pode_solicitar:state.status==='disponivel',chat_aberto:state.active,fechada_em:scenario==='repeat'?new Date().toISOString():null}});}
   if(p==='/api/atendimento/status/101')return json({ok:true,atendimento:at(),fila:{}});
   if(p==='/api/historico')return json({ok:true,historico:[at()]});
   if(p==='/api/fila')return json({ok:true,fila:state.active?[at()]:[]});
@@ -60,9 +61,15 @@ try{
    assert.equal(await run("document.getElementById('cj-reabertura-btn').hidden"),false);
    assert.equal(await run("document.getElementById('cj-reabertura-btn').getBoundingClientRect().height>=44"),true);
    assert.equal(await run("document.getElementById('cj-reabertura').getBoundingClientRect().right<=innerWidth"),true);
+   assert.equal(await run("document.getElementById('cj-reabertura-btn').disabled"),true);
+   await run("document.getElementById('cj-reabertura-btn').click()");
+   assert.equal(await run("window.__test.requests"),0);
+   assert.equal(await run("document.getElementById('cj-reabertura-msg').textContent.includes('30 minutos')"),true);
+   await run("document.getElementById('cj-reabertura-confirma').click()");
    await run("document.getElementById('cj-reabertura-btn').click()");
    await until("document.getElementById('cj-reabertura-titulo').textContent==='Solicitação enviada'");
    assert.equal(await run("window.__test.requests"),1);
+   assert.deepEqual(await run("window.__test.payloads[0]"),{motivo:'falha_comunicacao'});
    assert.equal(await run("window.__test.headers.some(h=>h[0]==='POST'&&h[1]==='abcdefghijklmnopqrstuvwx'&&h[2]==='Bearer fake-paciente-token')"),true);
    await run("window.__test.status='aceita';window.__test.active=true;document.dispatchEvent(new Event('visibilitychange'))");
    await until("document.getElementById('s-espera').classList.contains('active')&&!document.getElementById('chatInputPaciente').disabled");
@@ -73,6 +80,12 @@ try{
  await until("document.getElementById('s-espera').classList.contains('active')&&!document.getElementById('chatInputPaciente').disabled");
  assert.equal(await run("location.pathname"),'/atendimento/');
  console.log('patient email link/reload -> accepted chat without checkout');
+ await nav(8412,'/atendimento/?consulta=101&case=repeat',390);
+ await until("document.getElementById('cj-reabertura-titulo').textContent==='Solicitação aceita'");
+ assert.equal(await run("document.getElementById('cj-reabertura-btn').hidden"),true);
+ assert.equal(await run("document.getElementById('btn-avaliar-google').style.display"),'none');
+ assert.equal(await run("document.getElementById('s-encerrado').dataset.reaberturaSemOferta"),'true');
+ console.log('repeat closure no request and no duplicate rating/promo');
  for(const s of ['ausente','unauth','recusada','expirada']){
   await nav(8412,'/atendimento/?consulta=101&case='+s,390);
   assert.equal(await run("document.getElementById('cj-reabertura-btn').hidden"),true);
@@ -98,5 +111,19 @@ try{
   if(s==='outro'){await run("abrirHistoricoAtendimento(101)");await delay(300);assert.equal(await run("document.getElementById('cj-reabertura-detalhe').hidden"),true);}
   console.log('doctor fail closed '+s);
  }
+ for(const [w,s] of [[320,'admin'],[390,'admin403'],[1280,'admin']]){
+  await nav(8413,'/?case='+s,w);
+  await until("!document.getElementById('cj-reabertura-admin').hidden");
+  await run("document.getElementById('cj-reabertura-admin-btn').click()");
+  await until("window.__test.adminRequests===1");
+  if(s==='admin'){await until("document.querySelector('.cj-reabertura-admin-row')!==null");assert.equal(await run("document.getElementById('cj-reabertura-admin-lista').querySelectorAll('button').length"),0);assert.equal(await run("document.getElementById('cj-reabertura-admin-lista').textContent.includes('Aceito pelo Resend')"),true);}
+  else{await until("document.getElementById('cj-reabertura-admin-lista').textContent.includes('indisponível')");assert.equal(await run("document.querySelector('.cj-reabertura-admin-row')===null"),true);}
+  console.log('admin read-only '+s+' '+w+'px');
+ }
+ await nav(8413,'/?case=outro',390);
+ await run("cjReaberturas.toggleAdmin()");
+ assert.equal(await run("document.getElementById('cj-reabertura-admin').hidden"),true);
+ assert.equal(await run("window.__test.adminRequests"),0);
+ console.log('non-admin cannot open overview');
  console.log('PASS');
 }catch(e){console.error(e);process.exitCode=1;}finally{if(socket)socket.close();web.kill();panel.kill();chrome.kill();await delay(300);try{rmSync(profile,{recursive:true,force:true});}catch{}}
