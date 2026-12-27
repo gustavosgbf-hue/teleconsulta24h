@@ -61,7 +61,7 @@
     card.hidden=false;btn.hidden=true;btn.disabled=true;aviso.textContent=falha||'';
     titulo.textContent='Precisa falar com seu médico?';
     if(st.status==='disponivel'&&st.pode_solicitar===true){
-      msg.textContent='Se houve uma falha na comunicação durante a consulta, você pode pedir a retomada da mesma conversa. É possível solicitar uma única vez, até 30 minutos após o encerramento. O médico responsável decide se poderá reabrir.';
+      msg.textContent='Se houve uma falha na comunicação durante a consulta, você pode pedir a retomada da mesma conversa. É possível solicitar uma única vez, até 2 horas após o encerramento. O médico responsável decide se poderá reabrir.';
       rotulo.hidden=false;conf.disabled=enviando;btn.hidden=false;btn.disabled=enviando||!!falha||!conf.checked;btn.textContent=enviando?'Enviando...':'Solicitar reabertura';
     }else if(st.status==='pendente'){
       titulo.textContent='Solicitação enviada';

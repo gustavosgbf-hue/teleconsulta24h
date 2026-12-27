@@ -64,7 +64,7 @@ try{
    assert.equal(await run("document.getElementById('cj-reabertura-btn').disabled"),true);
    await run("document.getElementById('cj-reabertura-btn').click()");
    assert.equal(await run("window.__test.requests"),0);
-   assert.equal(await run("document.getElementById('cj-reabertura-msg').textContent.includes('30 minutos')"),true);
+   assert.equal(await run("document.getElementById('cj-reabertura-msg').textContent.includes('2 horas')"),true);
    await run("document.getElementById('cj-reabertura-confirma').click()");
    await run("document.getElementById('cj-reabertura-btn').click()");
    await until("document.getElementById('cj-reabertura-titulo').textContent==='Solicitação enviada'");
@@ -98,6 +98,7 @@ try{
   await run("document.querySelector('.cj-reabertura-review').click()");
   await until("!document.getElementById('cj-reabertura-detalhe').hidden");
   assert.equal(await run("document.getElementById('btn-reabrir-atend').style.display"),'none');
+  assert.equal(await run("document.getElementById('cj-reabertura-texto').textContent.includes('2 horas')"),true);
   await run("document.getElementById('cj-reabertura-"+dec+"').click()");
   await until("window.__test.decisions.length===1");
   assert.equal(await run("window.__test.decisions[0].decisao"),dec);
