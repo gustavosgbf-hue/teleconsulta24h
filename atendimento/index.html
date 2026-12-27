@@ -12,10 +12,10 @@ Object.defineProperty(w,'fbq',{value:function(){},writable:false,configurable:fa
 var S=Storage.prototype,gi=S.getItem,si=S.setItem,ri=S.removeItem,mapa={cj_sessao:'cj_teste_sessao'};
 function k(x){return Object.prototype.hasOwnProperty.call(mapa,x)?mapa[x]:x;}
 S.getItem=function(x){return gi.call(this,k(x));};S.setItem=function(x,v){return si.call(this,k(x),v);};S.removeItem=function(x){return ri.call(this,k(x));};
-var bloq=/\/api\/(chat\/upload|paciente\/otp|paciente\/retencao-push|web-push\/(?!public-key)|identify|consent|notify|pagbank|efi|paciente\/buscar|atendimento\/vincular-order)/;
+var bloq=/\/api\/(atendimento\/\d+\/reabertura|chat\/upload|paciente\/otp|paciente\/retencao-push|web-push\/(?!public-key)|identify|consent|notify|pagbank|efi|paciente\/buscar|atendimento\/vincular-order)/;
 var rastreio=/cloudflareinsights|cdn-cgi\/rum|google-analytics|googleadservices|doubleclick|googlesyndication|facebook\.(com|net)|bat\.bing|clarity\.ms/i;if(navigator.sendBeacon){var sb=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,b){return rastreio.test(String(u))?true:sb(u,b);};}var xo=XMLHttpRequest.prototype.open,xs=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__cjBloq=rastreio.test(String(u));return xo.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){if(this.__cjBloq)return;return xs.apply(this,arguments);};var f=w.fetch;w.fetch=function(u,o){var url=typeof u==='string'?u:(u&&u.url)||'';if(rastreio.test(url))return Promise.resolve(new Response(null,{status:204}));if(bloq.test(url)){var up=/chat\/upload/.test(url);return Promise.resolve(new Response(JSON.stringify({ok:false,modo_teste:true,error:up?'Envio de arquivos desativado no Ambiente de Testes.':'Indisponível no Ambiente de Testes.'}),{status:up?403:200,headers:{'Content-Type':'application/json'}}));}return f.apply(this,arguments);};
 d.addEventListener('DOMContentLoaded',function(){var b=d.createElement('div');b.id='cjModoTesteSelo';b.textContent='teste';b.title='Atendimento fictício (Ambiente de Testes)';b.setAttribute('aria-hidden','true');b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483646;font:600 10px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:4px 7px;pointer-events:none';d.body.appendChild(b);});
-}catch(e){}}(window,document);</script><script src="/cj-origem.js?v=1" async></script><script>/* validade do clique: ver /cj-clique.js */!function(){var t=["gclid","gbraid","wbraid","msclkid","fbclid"],a=Date.now();function e(t,a){try{return JSON.parse(t.getItem(a)||"null")}catch(t){return null}}function r(t,a){try{var e=JSON.stringify(a);localStorage.setItem(t,e),sessionStorage.setItem(t,e)}catch(t){}}try{var c=new URLSearchParams(location.search),o=t.some(function(t){return c.get(t)}),i=e(sessionStorage,"cj_ads_params")||e(localStorage,"cj_ads_params")||{},n=t.some(function(t){return i[t]});if(o)return void localStorage.setItem("cj_ads_click_at",String(a));if(!n)return;var l=Number(localStorage.getItem("cj_ads_click_at")||0);if(!l)return void localStorage.setItem("cj_ads_click_at",String(a));if(a-l<=7776e6)return;var s=e(localStorage,"cj_ads_origem")||{};t.forEach(function(t){i[t]&&(s[t]||(s[t]=i[t]),delete i[t])}),s.click_at||(s.click_at=new Date(l).toISOString()),r("cj_ads_origem",s),r("cj_ads_params",i),localStorage.removeItem("cj_ads_click_at")}catch(t){}}();</script><script src="/acesso-atendimento.js?v=2"></script>
+}catch(e){}}(window,document);</script><script src="/cj-origem.js?v=1" async></script><script>/* validade do clique: ver /cj-clique.js */!function(){var t=["gclid","gbraid","wbraid","msclkid","fbclid"],a=Date.now();function e(t,a){try{return JSON.parse(t.getItem(a)||"null")}catch(t){return null}}function r(t,a){try{var e=JSON.stringify(a);localStorage.setItem(t,e),sessionStorage.setItem(t,e)}catch(t){}}try{var c=new URLSearchParams(location.search),o=t.some(function(t){return c.get(t)}),i=e(sessionStorage,"cj_ads_params")||e(localStorage,"cj_ads_params")||{},n=t.some(function(t){return i[t]});if(o)return void localStorage.setItem("cj_ads_click_at",String(a));if(!n)return;var l=Number(localStorage.getItem("cj_ads_click_at")||0);if(!l)return void localStorage.setItem("cj_ads_click_at",String(a));if(a-l<=7776e6)return;var s=e(localStorage,"cj_ads_origem")||{};t.forEach(function(t){i[t]&&(s[t]||(s[t]=i[t]),delete i[t])}),s.click_at||(s.click_at=new Date(l).toISOString()),r("cj_ads_origem",s),r("cj_ads_params",i),localStorage.removeItem("cj_ads_click_at")}catch(t){}}();</script><script src="/acesso-atendimento.js?v=3"></script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NN2WKSD6');</script>
 <!-- End Google Tag Manager -->
@@ -436,6 +436,18 @@ body{font-family:'Outfit',sans-serif;background:#060d0b;color:rgba(255,255,255,.
 .btn-meet:not(.disabled):hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(66,133,244,.42)}
 .btn-meet.disabled{opacity:.4;pointer-events:none}
 
+/* Solicitação de reabertura */
+.enc-reabertura[hidden],.enc-reabertura button[hidden],.enc-reabertura label[hidden]{display:none!important}
+.enc-reabertura{text-align:left;padding:16px;margin:0 0 22px;border:1px solid rgba(94,224,160,.25);border-radius:14px;background:rgba(94,224,160,.05)}
+.enc-reabertura h2{font-size:.98rem;font-weight:650;color:var(--g2);margin:0 0 8px}
+.enc-reabertura p{font-size:.82rem;line-height:1.55;color:var(--muted);margin:0 0 10px}
+.enc-reabertura button{width:100%;min-height:44px;border:1px solid rgba(94,224,160,.45);border-radius:12px;background:rgba(94,224,160,.14);color:var(--g2);font:600 .9rem Outfit,sans-serif;cursor:pointer}
+.enc-reabertura button:disabled{opacity:.6;cursor:not-allowed}
+.enc-reabertura #cj-reabertura-aviso:empty{display:none}
+.enc-reabertura #cj-reabertura-aviso{margin-top:10px;color:#e8b8a1}
+.enc-reabertura-confirmacao{display:flex;align-items:flex-start;gap:9px;padding:10px 0 13px;font-size:.8rem;line-height:1.5;color:var(--muted);cursor:pointer}
+.enc-reabertura-confirmacao input{width:20px;height:20px;flex:0 0 20px;accent-color:#16c783;margin:2px 0 0}
+.enc-reabertura .enc-reabertura-nota{font-size:.75rem;margin-top:10px;margin-bottom:0}
 /* ── ENCERRADO ── */
 #s-encerrado .s-inner{justify-content:flex-start;text-align:center;padding-top:28px}
 .enc-icon{font-size:2.8rem;margin-bottom:16px}
@@ -1026,6 +1038,14 @@ body{font-family:'Outfit',sans-serif;background:#060d0b;color:rgba(255,255,255,.
         <div class="enc-chat__sub">A consulta foi encerrada. Você ainda pode consultar as mensagens e os arquivos enviados.</div>
         <div class="enc-chat__lista" id="encerrado-chat-lista"></div>
       </div>
+      <section id="cj-reabertura" class="enc-reabertura" hidden aria-labelledby="cj-reabertura-titulo">
+        <h2 id="cj-reabertura-titulo">Precisa falar com seu médico?</h2>
+        <p id="cj-reabertura-msg" role="status" aria-live="polite"></p>
+        <label class="enc-reabertura-confirmacao" id="cj-reabertura-confirmacao" hidden><input type="checkbox" id="cj-reabertura-confirma" onchange="cjReabertura.confirmar()"><span>Confirmo que houve falha de comunicação na consulta original. Não é uma nova queixa, nem um pedido para alterar ou exigir receitas, atestados ou outros documentos.</span></label>
+        <button id="cj-reabertura-btn" type="button" hidden onclick="cjReabertura.solicitar()">Solicitar reabertura</button>
+        <p id="cj-reabertura-aviso" role="alert"></p>
+        <p class="enc-reabertura-nota">Este canal não é para urgências. Em situação de emergência, procure atendimento presencial imediato.</p>
+      </section>
       <div class="enc-new-consultation">
         <button onclick="novaConsulta()" style="background:none;border:none;color:rgba(255,255,255,.28);font-size:.76rem;font-family:'Outfit',sans-serif;cursor:pointer;padding:4px 0">
           Iniciar nova consulta
@@ -1036,6 +1056,7 @@ body{font-family:'Outfit',sans-serif;background:#060d0b;color:rgba(255,255,255,.
   </div>
 </div>
 
+<script src="/patient-reabertura.js?v=3"></script>
 <script>
 // ─── GLOBALS ────────────────────────────────────────────────────────────────
 var API = 'https://triagem-api.onrender.com';
@@ -1360,6 +1381,8 @@ function setNavLabel(txt){ document.getElementById('nav-step').textContent = txt
       var data = await res.json();
       if(data.ok && data.atendimento){
         var a = data.atendimento;
+
+        if(window.cjReabertura && await window.cjReabertura.recuperar(a)) return;
 
         // ── Encerrado: vai direto para final, sem passar por modality
         if(a.status === 'encerrado'){
@@ -2308,6 +2331,7 @@ function encerrarConsultaPaciente(atendimento){
   }
   setFlowState('final');
   chatAtivo=false; clearInterval(chatPoller); clearInterval(meetPoller); clearInterval(encerradoPoller);
+  chatPoller=meetPoller=encerradoPoller=null;
   var inp=document.getElementById('chatInputPaciente'); var sendBtn=document.getElementById('chatSendBtn');
   if(inp){ inp.disabled=true; inp.placeholder='Consulta encerrada'; }
   if(sendBtn) sendBtn.disabled=true;
@@ -2405,10 +2429,12 @@ function mostrarTelaEncerrado(atendimento){
     mostrarAvaliacaoGoogleEncerrada=atendimento.mostrar_avaliacao_google;
   }
   setFlowState('final');
+  endScreen.dataset.reaberturaSemOferta='false';
+  if(typeof window!=='undefined' && window.cjReabertura) window.cjReabertura.iniciar(atendimento);
   showScreen('encerrado');
   setNavLabel('CONSULTA ENCERRADA');
   var btnAvaliacao=document.getElementById('btn-avaliar-google');
-  if(btnAvaliacao) btnAvaliacao.style.display=(endScreen.dataset.consultationCompleted==='true' && endScreen.dataset.paymentConfirmed==='true')?'inline-flex':'none';
+  if(btnAvaliacao) btnAvaliacao.style.display=(endScreen.dataset.consultationCompleted==='true' && endScreen.dataset.paymentConfirmed==='true' && endScreen.dataset.reaberturaSemOferta!=='true')?'inline-flex':'none';
   document.getElementById('encerrado-icon').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg>';
   document.getElementById('encerrado-titulo').textContent='Consulta encerrada';
   document.getElementById('encerrado-sub').textContent='Seu histórico e seus documentos continuam disponíveis abaixo.';
@@ -2416,6 +2442,7 @@ function mostrarTelaEncerrado(atendimento){
   carregarChatEncerrado();
 }
 function mostrarPagamentoCancelado(){
+  if(typeof window!=='undefined' && window.cjReabertura) window.cjReabertura.parar();
   var endScreen=document.getElementById('s-encerrado');
   endScreen.dataset.consultationCompleted='false';
   endScreen.dataset.paymentConfirmed='false';
@@ -2688,6 +2715,7 @@ function confirmarSairConsulta(){
 
 // ─── NOVA CONSULTA ──────────────────────────────────────────────────────────
 function novaConsulta(){
+  if(window.cjReabertura) window.cjReabertura.parar();
   resetFlowState();
   // Limpar todos os pollers ativos antes de qualquer outra coisa
   clearInterval(paymentPoller);
@@ -2986,7 +3014,7 @@ function cjAtivarPushPaciente(){cjRegistrarPushPaciente(true)}window.cjAtivarPus
 })();
 </script>
 <script src="/patient-experience-v3.js?v=6"></script>
-<script src="/patient-chat-ux-v6.js?v=retention-v8-8"></script>
+<script src="/patient-chat-ux-v6.js?v=retention-v8-9"></script>
 <script src="/patient-visual-1116.js?v=9"></script>
 <script src="/assets/cj-doc-viewer.js?v=1" defer></script>
 </body>
