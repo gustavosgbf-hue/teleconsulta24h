@@ -520,10 +520,10 @@ async function carregarAgendamentos() {
       const isChat = isEsp && ag.modalidade === 'chat';
       const podeEntrar = status === 'confirmado' && noHorario;
       
-      const meetBtn = (status === 'confirmado' && (isChat || (ag.link_sessao && noHorario)))
+      const meetBtn = (status === 'confirmado' && (isChat || (isEsp && ag.modalidade === 'video') || (ag.link_sessao && noHorario)))
         ? `<button onclick="abrirConsulta(${ag.id})" class="btn-meet-pac">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            ${isChat ? (noHorario ? 'Entrar no chat' : 'Ver consulta') : 'Entrar na consulta'}
+            ${isChat ? (noHorario ? 'Entrar no chat' : 'Ver consulta') : (noHorario ? 'Entrar na consulta' : 'Ver consulta')}
           </button>`
         : (status === 'confirmado' && ag.link_sessao && !noHorario
           ? `<span style="font-size:.75rem;color:var(--ink-3);margin-top:6px;display:block">🕐 O acesso será disponibilizado no horário da consulta.</span>`
@@ -729,5 +729,7 @@ function fecharConsulta() {
 }
 </script>
 <script src="/assets/cj-doc-viewer.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/consulta-especialista.css?v=2">
+<script src="/assets/consulta-especialista.js?v=2"></script>
 </body>
 </html>
