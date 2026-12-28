@@ -170,10 +170,13 @@ async function acaoUp(a,b){
 async function mostrarPix(id,r){
   let pix=ler('ce-pix-'+id);
   if(!pix||Date.now()-pix.em>29*60e3){
-    cartao('up',`<div class="ce-c ce-c-vivo"><span class="ce-ic">${ICON.video}</span><div class="ce-c-txt"><strong>${escHtml(primeiro())} aceitou o vídeo</strong><span>Pague a diferença de ${escHtml(brl(r.diferenca_centavos))} por Pix, aqui mesmo, sem sair da consulta.</span></div><div class="ce-c-acoes"><button type="button" class="ce-b1" data-u="gerar">Gerar Pix</button></div></div>`);
-    const el=document.querySelector('[data-c="up"]');el.onclick=async ev=>{const b=ev.target.closest('[data-u="gerar"]');if(!b)return;b.disabled=true;b.textContent='Gerando';
+    const met=Array.isArray(r.metodos)&&r.metodos.length?r.metodos:['pix'];
+    cartao('up',`<div class="ce-c ce-c-vivo"><span class="ce-ic">${ICON.video}</span><div class="ce-c-txt"><strong>${escHtml(primeiro())} aceitou o vídeo</strong><span>Pague a diferença de ${escHtml(brl(r.diferenca_centavos))}. Quando o pagamento cair, o vídeo libera sozinho.</span></div><div class="ce-c-acoes">${met.includes('cartao')?'<button type="button" class="ce-b2" data-u="cartao">Pagar com cartão</button>':''}${met.includes('pix')?'<button type="button" class="ce-b1" data-u="gerar">Pagar com Pix</button>':''}</div></div>`);
+    const el=document.querySelector('[data-c="up"]');el.onclick=async ev=>{const b=ev.target.closest('[data-u]');if(!b)return;b.disabled=true;
+      if(b.dataset.u==='cartao'){const t=b.textContent;b.textContent='Abrindo';try{const d=await apiFetch(rotaUp('cartao'),{method:'POST'});if(!d.ok||!/^https:\/\/checkout\.stripe\.com\//.test(d.url||''))throw new Error(d.error||'Não foi possível abrir o pagamento com cartão.');location.assign(d.url)}catch(e){mostrarToast(e.message,'error');b.disabled=false;b.textContent=t}return}
+      b.textContent='Gerando';
       try{const d=await apiFetch(rotaUp('pix'),{method:'POST'});if(!d.ok||!d.qr_code_text)throw new Error(d.error||'Não foi possível gerar o Pix.');guardar('ce-pix-'+id,{t:d.qr_code_text,v:d.diferenca_centavos,em:Date.now()});upChave='';mostrarPix(id,r)}
-      catch(e){mostrarToast(e.message,'error');b.disabled=false;b.textContent='Gerar Pix'}};
+      catch(e){mostrarToast(e.message,'error');b.disabled=false;b.textContent='Pagar com Pix'}};
     return;
   }
   let qr='';try{await carregar(QR_SRC,()=>typeof window.qrcode==='function');const q=qrcode(0,'M');q.addData(pix.t);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(_){}
@@ -181,5 +184,8 @@ async function mostrarPix(id,r){
   cartao('up',`<div class="ce-c ce-c-pix"><div class="ce-c-txt"><strong>Pix de ${escHtml(brl(pix.v||r.diferenca_centavos))}</strong><span>Copie o código e pague no app do seu banco. Quando o pagamento cair, o vídeo libera sozinho. Vale por ${min} min.</span></div>${qr?`<div class="ce-qr" aria-label="QR Code do Pix">${qr}</div>`:''}<button type="button" class="ce-b1 ce-copiar" data-u="copiar">${ICON.copiar}<span>Copiar código Pix</span></button><p class="ce-pix-nota"><span class="ce-ponto" aria-hidden="true"></span>Aguardando o pagamento</p></div>`);
   const el=document.querySelector('[data-c="up"]');el.onclick=async ev=>{const b=ev.target.closest('[data-u="copiar"]');if(!b)return;try{await navigator.clipboard.writeText(pix.t);vibrar();b.querySelector('span').textContent='Código copiado'}catch(_){prompt('Copie o código Pix:',pix.t)}};
 }
+// Volta do pagamento com cartão: reabre a mesma consulta.
+(function(){try{const q=new URLSearchParams(location.search),id=Number(q.get('consulta'));if(!id||!getToken())return;const pg=q.get('pagamento');history.replaceState(null,'',location.pathname);
+  setTimeout(()=>{if(typeof abrirConsulta==='function')abrirConsulta(id);if(pg==='ok')mostrarToast('Pagamento recebido. O vídeo libera em instantes.');if(pg==='cancelado')mostrarToast('Pagamento com cartão cancelado. Você pode tentar de novo ou pagar com Pix.')},400)}catch(_){}})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ativo){upChave='';verUpgrade();verVideo()}});
 })();
