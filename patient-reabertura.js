@@ -45,7 +45,8 @@
   function supressaoPosConsulta(st, verificando){
     var screen=el('s-encerrado');if(!screen)return;
     var reaberta=false;try{reaberta=!!sessionStorage.getItem('cj_reabertura_aceita_'+alvo);}catch(e){}
-    var suppress=reaberta||!!(st&&st.status==='aceita');
+    // Qualquer pedido de reabertura (pendente, aceito, respondido ou expirado) tira avaliação e ofertas do app.
+    var suppress=reaberta||!!(st&&['pendente','aceita','recusada','expirada'].includes(st.status));
     screen.dataset.reaberturaSemOferta=String(suppress||!!verificando);
     var review=el('btn-avaliar-google');
     if(review)review.style.display=(!suppress&&!verificando&&screen.dataset.consultationCompleted==='true'&&screen.dataset.paymentConfirmed==='true')?'inline-flex':'none';
@@ -70,8 +71,8 @@
       titulo.textContent=st.chat_aberto?'Consulta reaberta':'Solicitação aceita';
       msg.textContent=st.chat_aberto?'Sua conversa está disponível novamente.':'O período de reabertura foi finalizado.';
     }else if(st.status==='recusada'){
-      titulo.textContent='Solicitação não aceita';
-      msg.textContent='O médico não pôde reabrir este atendimento. Se precisar, você pode iniciar outra consulta.';
+      titulo.textContent='Seu médico respondeu';
+      msg.textContent='O médico respondeu sem reabrir a conversa. A resposta está no fim do histórico acima. Se precisar, você pode iniciar outra consulta.';
     }else if(st.status==='expirada'){
       titulo.textContent='Prazo de reabertura encerrado';
       msg.textContent='Já passou o período disponível para solicitar ou responder à reabertura.';
@@ -84,7 +85,9 @@
       var st=await consultar(id);
       if(!atual(id,g)) return;
       if(!st){if(!estado){clearInterval(intervalo);intervalo=null;}render(estado,estado?'Não foi possível atualizar. Tentando novamente...':'');return;}
-      estado=st;render(st);
+      var antes=estado&&estado.status;estado=st;render(st);
+      // Resposta sem reabrir: recarrega o histórico para mostrar a mensagem do médico.
+      if(st.status==='recusada'&&antes&&antes!=='recusada'&&typeof carregarChatEncerrado==='function'){try{carregarChatEncerrado();}catch(e){}}
       if(st.chat_aberto){await abrirSeAceita(id,g,st);if(!atual(id,g))return;}
       if(!['pendente','disponivel'].includes(st.status)&&!st.chat_aberto){clearInterval(intervalo);intervalo=null;}
     }catch(e){if(atual(id,g))render(estado,estado?'Não foi possível atualizar. Tentando novamente...':'');}
