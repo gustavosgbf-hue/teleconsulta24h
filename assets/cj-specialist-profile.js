@@ -156,8 +156,9 @@
     feedback.hidden=true;feedback.textContent='';status.hidden=true;status.textContent='';
   }
   const list=q('.cj-specialist-sheet__list'),back=q('.cj-specialist-sheet__back'),person=q('.cj-specialist-sheet__person');
+  function pulso(){if(!dialog.open)return;const sh=q('.cj-specialist-sheet');sh.classList.remove('is-swap');void sh.offsetWidth;sh.classList.add('is-swap')}
   function showDoc(doc,fromList){
-    reset();selected=doc.key;
+    reset();pulso();selected=doc.key;
     list.hidden=true;person.hidden=false;cta.hidden=false;back.hidden=!fromList;
     q('.cj-specialist-sheet__kicker').textContent=doc.specialty;
     q('.cj-specialist-sheet__name').textContent=doc.name;
@@ -179,14 +180,14 @@
     const info=q('.cj-specialist-sheet__info'),pr=precoDe(doc),hs=doc.agendavel&&Array.isArray(doc.horarios)?doc.horarios.slice(0,3):[];
     info.replaceChildren();
     if(pr){const l=document.createElement('p');l.className='cj-specialist-sheet__preco';l.innerHTML='<span>Consulta por chat</span>';const v=document.createElement('b');v.textContent=pr;l.append(v);info.append(l)}
-    if(hs.length){const w=document.createElement('div');w.className='cj-specialist-sheet__slots';const lb=document.createElement('span');lb.textContent='Próximos horários';w.append(lb);hs.forEach(h=>{const c=document.createElement('span');c.className='cj-specialist-sheet__slot';c.textContent=proximo(h);w.append(c)});info.append(w)}
+    if(hs.length){const w=document.createElement('div');w.className='cj-specialist-sheet__slots';const lb=document.createElement('span');lb.textContent='Próximos horários';w.append(lb);hs.forEach((h,i)=>{const c=document.createElement('span');c.className='cj-specialist-sheet__slot';c.style.setProperty('--i',i);c.textContent=proximo(h);w.append(c)});info.append(w)}
     info.hidden=!info.childElementCount;
     const bio=q('.cj-specialist-sheet__bio');bio.replaceChildren(...(doc.bio||'').split(/\n\n+/).filter(Boolean).map(t=>{const p=document.createElement('p');p.textContent=t;return p}));bio.hidden=!doc.bio;bio.classList.remove('is-open');
   }
   function showList(docs){
     reset();selected=null;q('.cj-specialist-sheet__bio').hidden=true;q('.cj-specialist-sheet__info').hidden=true;
     const ti=q('.cj-specialist-sheet__titulo');ti.textContent=areaName(docs[0])+' · '+docs.length+' especialistas';ti.hidden=false;person.hidden=true;cta.hidden=true;back.hidden=true;list.hidden=false;
-    list.replaceChildren(...docs.map(d=>row(d,doc=>showDoc(doc,true))));
+    list.replaceChildren(...docs.map((d,i)=>{const r=row(d,doc=>showDoc(doc,true));r.style.setProperty('--i',i);return r}));pulso(list);
   }
   let listaAtual=[];
   function abrir(trigger,docs,doc){
@@ -219,7 +220,7 @@
     let filtro='todos';
     function render(){
       const docs=filtro==='todos'?DOCS:DOCS.filter(d=>d.key===filtro);
-      rows.replaceChildren(...docs.map(d=>row(d,(doc,el)=>abrir(el,[doc],doc))));
+      rows.replaceChildren(...docs.map((d,i)=>{const r=row(d,(doc,el)=>abrir(el,[doc],doc));r.style.setProperty('--i',i);return r}));
       chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===filtro)));
     }
     [['todos','Todos'],...areas.entries()].forEach(([f,t])=>{const b=document.createElement('button');b.type='button';b.dataset.f=f;b.textContent=t;b.addEventListener('click',()=>{filtro=f;render()});chips.append(b)});
