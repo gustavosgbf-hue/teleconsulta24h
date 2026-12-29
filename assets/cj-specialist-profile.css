@@ -143,3 +143,52 @@ dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in r
  .cj-doc-row__avatar{width:40px;height:40px;flex-basis:40px}
  .cj-doc-row__text strong{font-size:.87rem}
 }
+
+/* Vitrine compacta (dez/2026): cards menores, sem contorno, com o que decide o clique à direita. */
+.cj-doc-row.cj-doc-row--v2{gap:11px;min-height:58px;padding:8px 12px 8px 8px;border:0;border-radius:14px;background:#eef2ea;box-shadow:none;transition:background .18s cubic-bezier(.16,1,.3,1),transform .15s cubic-bezier(.16,1,.3,1)}
+.cj-doc-row--v2:hover{background:#e4ebdf}
+.cj-doc-row--v2:active{transform:scale(.985)}
+.cj-doc-row--v2 .cj-doc-row__avatar{width:40px;height:40px;flex:0 0 40px;border-radius:50%;font-size:.82rem;background:#d9e6d6;color:#245a3d}
+.cj-doc-row--v2 .cj-doc-row__text strong{display:block;font-size:.92rem;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cj-doc-row__meta{display:block;color:#5a6b60;font-size:.76rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cj-doc-row__side{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.cj-doc-row__slot{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:99px;background:#1f6e4d;color:#f3fbf6;font-size:.72rem;font-weight:600;white-space:nowrap}
+.cj-doc-row__slot::before{content:"";width:5px;height:5px;border-radius:50%;background:#7fe0ac}
+.cj-doc-row__price{color:#245a3d;font-size:.78rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cj-specialist-sheet__list{gap:6px!important;margin:0!important}
+.cj-specialist-sheet__titulo{margin:4px 48px 12px 2px;font-size:.86rem;font-weight:600;color:#3f5a4a}
+.cj-all__rows{gap:6px!important}
+.cj-specialist-sheet__info{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:#eef2ea}
+.cj-specialist-sheet__preco{display:flex;justify-content:space-between;align-items:baseline;margin:0;font-size:.88rem;color:#4c6050}
+.cj-specialist-sheet__preco b{color:#13251c;font-size:1.05rem;font-weight:650}
+.cj-specialist-sheet__slots{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:.8rem;color:#4c6050}
+.cj-specialist-sheet__slots>span:first-child{width:100%;margin-bottom:2px}
+.cj-specialist-sheet__slot{padding:5px 10px;border-radius:10px;background:#fff;color:#1f6e4d;font-weight:600}
+@media (prefers-reduced-motion:reduce){.cj-doc-row--v2{transition:none}}
+
+/* Movimento premium (dez/2026): centralizado, entra rápido e freia, com desfoque de movimento,
+   amassa e estica ao pousar, e os cards entram em sobreposição. */
+#cj-specialist-profile{margin:auto!important;width:min(100% - 28px,420px)!important;border-radius:28px!important;max-height:min(86dvh,720px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 1px 2px rgba(0,26,18,.08),0 30px 80px -24px rgba(0,26,18,.55)!important;
+  animation:cjPopIn .52s cubic-bezier(.16,1,.3,1) both!important;will-change:transform,filter}
+#cj-specialist-profile::backdrop{background:rgba(4,22,15,.5)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2)!important;backdrop-filter:blur(10px) saturate(1.2)!important;animation:cjFade .3s cubic-bezier(.16,1,.3,1)!important}
+#cj-specialist-profile.is-closing{animation:cjPopOut .2s cubic-bezier(.7,0,.84,0) forwards!important}
+@keyframes cjPopIn{
+  0%{opacity:0;transform:translateY(28px) scale(.86,.8);filter:blur(10px)}
+  45%{opacity:1;filter:blur(1.5px);transform:translateY(-3px) scale(1.025,.975)}
+  70%{filter:blur(0);transform:translateY(1px) scale(.992,1.01)}
+  100%{opacity:1;transform:none;filter:none}}
+@keyframes cjPopOut{to{opacity:0;transform:translateY(14px) scale(.94,.9);filter:blur(8px)}}
+.cj-specialist-sheet>*:not(.cj-specialist-sheet__header){animation:cjRise .46s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(70ms + var(--i,0) * 45ms)}
+.cj-specialist-sheet__person{--i:0}.cj-specialist-sheet__info{--i:1}.cj-specialist-sheet__bio{--i:2}.cj-specialist-sheet__cta{--i:3}.cj-specialist-sheet__titulo{--i:0}
+.cj-specialist-sheet__list>.cj-doc-row,.cj-all.is-open .cj-all__rows>.cj-doc-row{animation:cjRise .44s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(90ms + var(--i,0) * 40ms)}
+@keyframes cjRise{0%{opacity:0;transform:translateY(14px) scaleY(.94);filter:blur(6px)}60%{filter:blur(0);transform:translateY(-1px) scaleY(1.01)}100%{opacity:1;transform:none;filter:none}}
+.cj-specialist-sheet__slot{animation:cjChip .4s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(240ms + var(--i,0) * 60ms)}
+@keyframes cjChip{0%{opacity:0;transform:scale(.6,.7)}100%{opacity:1;transform:none}}
+.cj-doc-row--v2,.cj-specialist-sheet__cta,.cj-specialist-sheet__slot{transition:transform .32s cubic-bezier(.34,1.56,.64,1),background .18s ease}
+.cj-doc-row--v2:active{transform:scale(.975,.955)!important;transition-duration:.08s}
+.cj-specialist-sheet__cta:active{transform:scale(.97,.93);transition-duration:.08s}
+@media (prefers-reduced-motion:reduce){
+  #cj-specialist-profile,#cj-specialist-profile.is-closing,.cj-specialist-sheet>*,.cj-doc-row,.cj-specialist-sheet__slot{animation-duration:.01ms!important;animation-delay:0s!important;filter:none!important}}
+.cj-specialist-sheet.is-swap>*:not(.cj-specialist-sheet__header){animation-name:cjRise2}
+@keyframes cjRise2{0%{opacity:0;transform:translateX(18px);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}

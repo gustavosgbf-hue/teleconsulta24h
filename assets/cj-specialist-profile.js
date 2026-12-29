@@ -74,16 +74,28 @@
     if(doc.photo){const img=new Image();img.alt='';img.decoding='async';img.onload=()=>el.replaceChildren(img);img.src=doc.photo}
     return el;
   }
+  const TZ='America/Sao_Paulo';
+  const proximo=t=>{const d=new Date(t);if(!Number.isFinite(+d))return '';const k=d.toLocaleDateString('en-CA',{timeZone:TZ}),h=new Date().toLocaleDateString('en-CA',{timeZone:TZ}),n=Math.round((Date.parse(k)-Date.parse(h))/864e5);
+    const hh=d.toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).replace(':00','h').replace(/^0/,'');
+    return (n===0?'Hoje':n===1?'Amanhã':d.toLocaleDateString('pt-BR',{timeZone:TZ,weekday:'short'}).replace('.',''))+', '+hh};
+  const precoDe=doc=>{const m=Array.isArray(doc.modalidades)?doc.modalidades.find(x=>x.id==='chat')||doc.modalidades[0]:null;
+    if(m&&Number.isInteger(m.valor_centavos))return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(m.valor_centavos/100);
+    return doc.prices?.chat||doc.prices?.video||''};
+  const rqe=doc=>{const m=String(doc.credentials||'').match(/RQE\s*\d+/);return m?m[0]:''};
+  // Card compacto: quem é, o registro e o que interessa para decidir (próximo horário ou preço).
   function row(doc, onPick){
-    const b=document.createElement('button');b.type='button';b.className='cj-doc-row';
+    const b=document.createElement('button');b.type='button';b.className='cj-doc-row cj-doc-row--v2';
     b.append(avatar(doc,'cj-doc-row__avatar'));
     const t=document.createElement('span');t.className='cj-doc-row__text';
     const n=document.createElement('strong');n.textContent=doc.name;
-    const k=document.createElement('span');k.className='cj-doc-row__kicker';k.textContent=doc.specialty;
-    const c=document.createElement('span');c.className='cj-doc-row__cred';c.textContent=doc.credentials;
-    t.append(n,k,c);
-    if(doc.micro){const m=document.createElement('span');m.className='cj-doc-row__micro';m.textContent=doc.micro;t.append(m)}const a=document.createElement('span');a.className='cj-doc-row__arrow';a.setAttribute('aria-hidden','true');a.textContent='›';
-    b.append(t,a);b.addEventListener('click',()=>onPick(doc,b));return b;
+    const k=document.createElement('span');k.className='cj-doc-row__meta';k.textContent=[areaName(doc),rqe(doc)].filter(Boolean).join(' · ');
+    t.append(n,k);
+    const side=document.createElement('span');side.className='cj-doc-row__side';
+    const prox=doc.agendavel&&Array.isArray(doc.horarios)&&doc.horarios[0]?proximo(doc.horarios[0]):'';
+    if(prox){const c=document.createElement('span');c.className='cj-doc-row__slot';c.textContent=prox;side.append(c)}
+    const pr=precoDe(doc);if(pr){const c=document.createElement('span');c.className='cj-doc-row__price';c.textContent=pr;side.append(c)}
+    b.append(t,side);b.setAttribute('aria-label',[doc.name,areaName(doc),prox&&('próximo horário '+prox),pr].filter(Boolean).join(', '));
+    b.addEventListener('click',()=>onPick(doc,b));return b;
   }
   const endpoint = 'https://triagem-api.onrender.com/api/especialistas/solicitacoes';
   const dialog = document.createElement('dialog');
@@ -91,8 +103,8 @@
   dialog.setAttribute('aria-labelledby','cj-specialist-profile-name');
   dialog.innerHTML = `<div class="cj-specialist-sheet">
     <div class="cj-specialist-sheet__header"><button class="cj-specialist-sheet__close" type="button" aria-label="Fechar perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-    <div class="cj-specialist-sheet__list" hidden></div><button type="button" class="cj-specialist-sheet__back" hidden>‹ Ver outros profissionais</button><div class="cj-specialist-sheet__person"><div class="cj-specialist-sheet__avatar" aria-hidden="true"></div><div><h2 id="cj-specialist-profile-name" class="cj-specialist-sheet__name" tabindex="-1" autofocus></h2><p class="cj-specialist-sheet__kicker"></p><p class="cj-specialist-sheet__credentials"></p></div></div>
-    <div class="cj-specialist-sheet__bio" hidden></div><button class="cj-specialist-sheet__cta" type="button">Quero me consultar</button>
+    <p class="cj-specialist-sheet__titulo" hidden></p><div class="cj-specialist-sheet__list" hidden></div><button type="button" class="cj-specialist-sheet__back" hidden>‹ Ver outros profissionais</button><div class="cj-specialist-sheet__person"><div class="cj-specialist-sheet__avatar" aria-hidden="true"></div><div><h2 id="cj-specialist-profile-name" class="cj-specialist-sheet__name" tabindex="-1" autofocus></h2><p class="cj-specialist-sheet__kicker"></p><p class="cj-specialist-sheet__credentials"></p></div></div>
+    <div class="cj-specialist-sheet__info" hidden></div><div class="cj-specialist-sheet__bio" hidden></div><button class="cj-specialist-sheet__cta" type="button">Quero me consultar</button>
     <div class="cj-specialist-request" hidden></div>
     <p class="cj-specialist-sheet__status" role="status" aria-live="polite" hidden></p>
   </div>`;
@@ -144,8 +156,9 @@
     feedback.hidden=true;feedback.textContent='';status.hidden=true;status.textContent='';
   }
   const list=q('.cj-specialist-sheet__list'),back=q('.cj-specialist-sheet__back'),person=q('.cj-specialist-sheet__person');
+  function pulso(){if(!dialog.open)return;const sh=q('.cj-specialist-sheet');sh.classList.remove('is-swap');void sh.offsetWidth;sh.classList.add('is-swap')}
   function showDoc(doc,fromList){
-    reset();selected=doc.key;
+    reset();pulso();selected=doc.key;
     list.hidden=true;person.hidden=false;cta.hidden=false;back.hidden=!fromList;
     q('.cj-specialist-sheet__kicker').textContent=doc.specialty;
     q('.cj-specialist-sheet__name').textContent=doc.name;
@@ -163,11 +176,18 @@
       el.textContent=(doc.prices&&doc.prices[m])||(Number.isInteger(modality?.valor_centavos)?money.format(modality.valor_centavos/100):(m==='chat'?'R$ 119,90':'R$ 199,90'));
     });
     q('.cj-specialist-sheet__avatar').replaceWith(avatar(doc,'cj-specialist-sheet__avatar'));
+    q('.cj-specialist-sheet__titulo').hidden=true;
+    const info=q('.cj-specialist-sheet__info'),pr=precoDe(doc),hs=doc.agendavel&&Array.isArray(doc.horarios)?doc.horarios.slice(0,3):[];
+    info.replaceChildren();
+    if(pr){const l=document.createElement('p');l.className='cj-specialist-sheet__preco';l.innerHTML='<span>Consulta por chat</span>';const v=document.createElement('b');v.textContent=pr;l.append(v);info.append(l)}
+    if(hs.length){const w=document.createElement('div');w.className='cj-specialist-sheet__slots';const lb=document.createElement('span');lb.textContent='Próximos horários';w.append(lb);hs.forEach((h,i)=>{const c=document.createElement('span');c.className='cj-specialist-sheet__slot';c.style.setProperty('--i',i);c.textContent=proximo(h);w.append(c)});info.append(w)}
+    info.hidden=!info.childElementCount;
     const bio=q('.cj-specialist-sheet__bio');bio.replaceChildren(...(doc.bio||'').split(/\n\n+/).filter(Boolean).map(t=>{const p=document.createElement('p');p.textContent=t;return p}));bio.hidden=!doc.bio;bio.classList.remove('is-open');
   }
   function showList(docs){
-    reset();selected=null;q('.cj-specialist-sheet__bio').hidden=true;person.hidden=true;cta.hidden=true;back.hidden=true;list.hidden=false;
-    list.replaceChildren(...docs.map(d=>row(d,doc=>showDoc(doc,true))));
+    reset();selected=null;q('.cj-specialist-sheet__bio').hidden=true;q('.cj-specialist-sheet__info').hidden=true;
+    const ti=q('.cj-specialist-sheet__titulo');ti.textContent=areaName(docs[0])+' · '+docs.length+' especialistas';ti.hidden=false;person.hidden=true;cta.hidden=true;back.hidden=true;list.hidden=false;
+    list.replaceChildren(...docs.map((d,i)=>{const r=row(d,doc=>showDoc(doc,true));r.style.setProperty('--i',i);return r}));pulso(list);
   }
   let listaAtual=[];
   function abrir(trigger,docs,doc){
@@ -200,7 +220,7 @@
     let filtro='todos';
     function render(){
       const docs=filtro==='todos'?DOCS:DOCS.filter(d=>d.key===filtro);
-      rows.replaceChildren(...docs.map(d=>row(d,(doc,el)=>abrir(el,[doc],doc))));
+      rows.replaceChildren(...docs.map((d,i)=>{const r=row(d,(doc,el)=>abrir(el,[doc],doc));r.style.setProperty('--i',i);return r}));
       chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===filtro)));
     }
     [['todos','Todos'],...areas.entries()].forEach(([f,t])=>{const b=document.createElement('button');b.type='button';b.dataset.f=f;b.textContent=t;b.addEventListener('click',()=>{filtro=f;render()});chips.append(b)});
