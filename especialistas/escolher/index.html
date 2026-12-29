@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f2f5f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1712" media="(prefers-color-scheme: dark)"><title>Escolha seu horário · ConsultaJá24h</title>
+<link rel="preload" href="/assets/fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/outfit-latin-wght.woff2) format("woff2-variations"),url(/assets/fonts/outfit-latin-wght.woff2) format("woff2")}
+:root{color-scheme:light dark;--fundo:#f2f5f2;--sup:#fff;--ink:#14241c;--mut:#5d6d65;--verde:#1f6e4d;--verde-forte:#185a3f;--vivo:#22b573;--tom:rgba(31,110,77,.07);--tom2:rgba(31,110,77,.13);--linha:rgba(20,36,28,.08);--btn:#f3fbf6;--ambar:#8a5d0c;
+ --ease:cubic-bezier(.16,1,.3,1);--mola:cubic-bezier(.34,1.24,.64,1)}
+@media (prefers-color-scheme:dark){:root{--fundo:#0e1712;--sup:#15211b;--ink:#e6efe9;--mut:#9aaba2;--verde:#4fbf8a;--verde-forte:#3fa877;--tom:rgba(111,211,160,.08);--tom2:rgba(111,211,160,.16);--linha:rgba(230,239,233,.08);--btn:#06160e;--ambar:#e6c07a}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--fundo);color:var(--ink);font:16px/1.5 Outfit,system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom))}
+.marca{font-size:21px;font-weight:600;letter-spacing:-.04em;margin:0 0 20px;color:var(--ink);text-decoration:none}.marca b{color:var(--vivo);font-weight:600}.marca span{color:var(--mut);font-weight:400}
+.box{width:100%;max-width:460px;background:var(--sup);border-radius:26px;padding:28px 26px 24px;box-shadow:0 1px 0 var(--linha),0 30px 60px -40px rgba(20,36,28,.35);animation:entra .4s var(--ease) both}
+@media (prefers-color-scheme:dark){.box{box-shadow:inset 0 0 0 1px var(--linha)}}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:26px;line-height:1.15;font-weight:600;letter-spacing:-.03em;margin:0 0 6px}
+#status{margin:0;color:var(--mut);font-size:15px;min-height:22px}
+.selo{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--verde);background:var(--tom);padding:5px 11px;border-radius:99px;margin-bottom:14px}
+.selo i{width:7px;height:7px;border-radius:50%;background:var(--vivo)}
+/* resumo da consulta */
+#details{margin:22px 0 4px;padding:18px;border-radius:18px;background:var(--tom)}
+.med{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tom2);color:var(--verde);font-weight:600;font-size:15px}
+#doctor{font-weight:600;font-size:16px}
+#modal{font-size:13.5px;color:var(--mut)}
+.quando{margin-top:16px;padding-top:14px;border-top:1px solid var(--linha);display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+#slot{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+#slotFull{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+#value{font-size:18px;font-weight:600;white-space:nowrap}
+#prazo{margin:12px 0 0;font-size:13.5px;color:var(--mut);display:flex;align-items:center;gap:8px}
+#prazo b{color:var(--ink);font-weight:600}
+#prazo.fim b{color:var(--ambar)}
+/* formulário */
+form{margin-top:18px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input{width:100%;height:50px;border:0;border-radius:14px;padding:0 15px;background:var(--tom);color:var(--ink);font:inherit;font-size:16px;transition:box-shadow .15s var(--ease)}
+input:focus{outline:none;box-shadow:0 0 0 2px var(--vivo)}
+.botoes{display:grid;gap:10px;margin-top:20px}
+button,.cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;border:0;border-radius:15px;padding:0 18px;font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;text-decoration:none;background:var(--verde);color:var(--btn);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:background .15s var(--ease),transform .15s var(--ease)}
+button:hover,.cta:hover{background:var(--verde-forte)}
+button:active,.cta:active{transform:scale(.98)}
+button.secondary{background:var(--tom);color:var(--verde);box-shadow:none}
+button.secondary:hover{background:var(--tom2)}
+button[disabled]{opacity:.6;cursor:wait}
+button:focus-visible,.cta:focus-visible,a:focus-visible{outline:2px solid var(--vivo);outline-offset:2px}
+button svg,.cta svg{width:18px;height:18px;flex:none}
+.nota{font-size:12.5px;color:var(--mut);margin:14px 0 0;text-align:center}
+/* Pix */
+#pix{margin-top:18px;text-align:center;animation:entra .35s var(--mola) both}
+#pixQr{width:196px;height:196px;margin:4px auto 14px;padding:12px;background:#fff;border-radius:18px}
+#pixQr svg{width:100%;height:100%;display:block}
+#pixCode{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.aguarda{display:flex;align-items:center;justify-content:center;gap:9px;margin:14px 0 0;font-size:14px;color:var(--mut)}
+.ponto{width:8px;height:8px;border-radius:50%;background:var(--vivo);animation:pulsa 2.2s var(--ease) infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 9px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+@media (max-width:520px){#pixQr{display:none}}
+/* confirmada */
+.ok{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--tom2);color:var(--verde);margin:0 0 16px;animation:ok .5s var(--mola) both}
+.ok svg{width:28px;height:28px}
+@keyframes ok{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+#resume,#portal{margin-top:18px}
+.rodape{max-width:460px;margin:18px 0 0;font-size:12.5px;color:var(--mut);text-align:center}
+.rodape a{color:var(--verde);font-weight:600;text-decoration:none}
+.confianca{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:0 0 6px}
+.confianca span{display:inline-flex;align-items:center;gap:6px}
+.confianca svg{width:14px;height:14px;color:var(--verde)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.box,#pix,.ok,.ponto{animation:none}}
+
+.perfil{display:flex;gap:14px;align-items:center;margin:20px 0 4px;padding:16px;border-radius:18px;background:var(--tom)}
+.perfil .av{width:56px;height:56px;font-size:18px;overflow:hidden}.perfil .av img{width:100%;height:100%;object-fit:cover}
+.perfil b{display:block;font-size:17px;font-weight:600}.perfil small{display:block;color:var(--mut);font-size:13px}
+.verif{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:12px;font-weight:600;color:var(--verde)}
+.verif svg{width:14px;height:14px}
+.bio{margin:12px 2px 0;color:var(--mut);font-size:14.5px;white-space:pre-line}
+.bio.curta{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mais{border:0;background:none;color:var(--verde);font:inherit;font-weight:600;font-size:14px;padding:4px 2px;cursor:pointer}
+.preco{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 4px;font-size:15px;color:var(--mut)}.preco b{color:var(--ink);font-size:20px;font-weight:600}
+.dia{margin:18px 2px 8px;font-size:13px;font-weight:600;color:var(--mut)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.h{min-height:48px;border:0;border-radius:14px;background:var(--tom);color:var(--verde);font:inherit;font-weight:600;font-size:16px;cursor:pointer;transition:background .2s var(--ease),transform .15s var(--ease),color .2s var(--ease)}
+.h:active{transform:scale(.96)}
+.h[aria-pressed=true]{background:var(--verde);color:var(--btn)}
+.h:disabled{background:transparent;color:var(--mut);opacity:.55;text-decoration:line-through;cursor:not-allowed;box-shadow:inset 0 0 0 1px var(--linha)}
+.h:focus-visible,.cta:focus-visible{outline:2px solid var(--vivo);outline-offset:2px}
+.cta{display:block;width:100%;margin-top:22px;min-height:54px;border:0;border-radius:16px;background:var(--verde);color:var(--btn);font:inherit;font-weight:600;font-size:16.5px;cursor:pointer;transition:opacity .2s,transform .15s var(--ease)}
+.cta:disabled{opacity:.45;cursor:default}.cta:not(:disabled):active{transform:scale(.985)}
+.nota{margin:14px 2px 0;font-size:13px;color:var(--mut);line-height:1.5}
+.aviso{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(138,93,12,.1);color:var(--ambar);font-size:13.5px}
+</style></head><body>
+<a class="marca" href="/consulta/">Consulta<b>Já</b><span>24h</span></a>
+<main class="box">
+<h1 id="title">Escolha seu horário</h1>
+<p id="status" role="status" aria-live="polite">Carregando os horários.</p>
+<p class="aviso" id="preview" hidden>Visualização de conferência. A escolha de horário está desativada neste link.</p>
+<section id="conteudo" hidden>
+ <div class="perfil"><div class="av" id="av" aria-hidden="true"></div><div><b id="nome"></b><small id="cred"></small><span class="verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Registro verificado no CFM</span></div></div>
+ <p class="bio curta" id="bio" hidden></p><button class="mais" id="mais" type="button" hidden>Ler mais</button>
+ <div class="preco"><span>Consulta por chat</span><b id="valor"></b></div>
+ <div id="horarios" role="group" aria-label="Horários disponíveis"></div>
+ <button class="cta" id="cta" type="button" disabled>Escolha um horário</button>
+ <p class="nota">Horários de Brasília. Ao continuar, o horário fica reservado por 15 minutos para o pagamento por Pix ou cartão. A consulta só é confirmada após o pagamento.</p>
+</section>
+</main>
+<script>
+(()=>{'use strict';
+const API='https://triagem-api.onrender.com',$=id=>document.getElementById(id),TZ='America/Sao_Paulo';
+let token=location.hash.slice(1),sel=null,busy=false,dados=null;
+try{if(token){sessionStorage.setItem('cj24_convite',token);history.replaceState(null,'',location.pathname)}else token=sessionStorage.getItem('cj24_convite')||''}catch{}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hora=t=>new Date(t).toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
+const diaRel=t=>{const k=new Date(t).toLocaleDateString('en-CA',{timeZone:TZ}),h=new Date().toLocaleDateString('en-CA',{timeZone:TZ}),d=Math.round((Date.parse(k)-Date.parse(h))/864e5);const dm=new Date(t).toLocaleDateString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit'});if(d===0)return 'Hoje, '+dm;if(d===1)return 'Amanhã, '+dm;const w=new Date(t).toLocaleDateString('pt-BR',{timeZone:TZ,weekday:'long'});return w.charAt(0).toUpperCase()+w.slice(1)+', '+dm};
+const reais=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const ESP={psiquiatria:'Psiquiatria',endocrinologia:'Endocrinologia',ginecologia:'Ginecologia',ortopedia:'Ortopedia'};
+async function post(p,b){const r=await fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const d=await r.json().catch(()=>({}));if(!r.ok||d.ok===false)throw Object.assign(Error(d.error||'Não foi possível carregar. Tente de novo.'),{status:r.status});return d}
+function irPagar(t){location.href='/especialistas/confirmar/#'+t}
+function desenhar(){
+ const d=dados,m=d.medico;$('conteudo').hidden=false;
+ $('nome').textContent=m.nome;$('cred').textContent=(ESP[m.especialidade]||m.especialidade)+' · CRM-'+m.uf+' '+m.crm+(m.rqe?' · RQE '+m.rqe:'');
+ $('av').innerHTML=m.foto_url?'<img src="'+esc(m.foto_url)+'" alt="">':esc(String(m.nome).replace(/^Dra?\.?\s*/i,'').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase());
+ if(m.bio){$('bio').hidden=false;$('bio').textContent=m.bio;requestAnimationFrame(()=>{if($('bio').scrollHeight>$('bio').clientHeight+4)$('mais').hidden=false})}
+ $('valor').textContent=reais(d.valor_centavos);
+ if(d.estado==='confirmada'){$('title').textContent='Consulta confirmada';$('status').textContent='O pagamento já foi confirmado. O acesso chegou no seu e-mail.';$('horarios').innerHTML='';$('cta').hidden=true;return}
+ if(d.estado==='reservada'&&d.oferta_token){$('title').textContent='Seu horário está reservado';$('status').textContent=diaRel(d.horario)+' às '+hora(d.horario)+'. Falta só o pagamento.';$('horarios').innerHTML='';$('cta').disabled=false;$('cta').textContent='Continuar para o pagamento';$('cta').onclick=()=>irPagar(d.oferta_token);return}
+ const livres=d.horarios.filter(h=>h.livre);
+ $('status').textContent=livres.length?'Toque em um horário livre. Os riscados já foram reservados.':'Os horários deste especialista foram preenchidos. Vamos te avisar quando abrir outro.';
+ const dias=[...new Set(d.horarios.map(h=>diaRel(h.iso)))];
+ $('horarios').innerHTML=dias.map(k=>'<p class="dia">'+esc(k)+'</p><div class="grade">'+d.horarios.filter(h=>diaRel(h.iso)===k).map(h=>'<button type="button" class="h" data-iso="'+h.iso+'" aria-pressed="'+(sel===h.iso)+'" '+(h.livre&&!d.preview?'':'disabled')+' aria-label="'+esc(k+' às '+hora(h.iso))+(h.livre?'':' (reservado)')+'">'+hora(h.iso)+'</button>').join('')+'</div>').join('');
+ $('cta').hidden=!livres.length;
+ $('cta').disabled=!sel||d.preview;$('cta').textContent=sel?'Reservar '+hora(sel)+' e pagar':'Escolha um horário';
+}
+async function carregar(){
+ if(!token){$('title').textContent='Link incompleto';$('status').textContent='Abra o link pelo e-mail ou mensagem que você recebeu.';return}
+ try{dados=await post('/api/especialistas/v4/convite/consultar',{token});$('preview').hidden=!dados.preview;if(sel&&!dados.horarios.some(h=>h.iso===sel&&h.livre))sel=null;desenhar()}
+ catch(e){$('title').textContent='Convite indisponível';$('status').textContent=e.message;$('conteudo').hidden=true}
+}
+$('horarios').addEventListener('click',e=>{const b=e.target.closest('.h');if(!b||b.disabled)return;sel=b.dataset.iso;desenhar()});
+$('mais').onclick=()=>{$('bio').classList.remove('curta');$('mais').hidden=true};
+$('cta').addEventListener('click',async()=>{
+ if(!sel||busy||!dados||dados.estado!=='escolher')return;busy=true;$('cta').disabled=true;$('cta').textContent='Reservando';
+ try{const r=await post('/api/especialistas/v4/convite/reservar',{token,horario:sel});if(r.oferta_token)return irPagar(r.oferta_token);await carregar()}
+ catch(e){$('status').textContent=e.message;sel=null;await carregar()}finally{busy=false}
+});
+// Atualiza os riscados enquanto a página está aberta (outra pessoa pode reservar antes).
+setInterval(()=>{if(!document.hidden&&!busy&&dados?.estado==='escolher')carregar()},20000);
+carregar();
+})();
+</script></body></html>
