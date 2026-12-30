@@ -139,15 +139,3 @@ html body .sticky-cta a.sticky-cta__button{min-height:50px!important;padding:0 1
   transition:transform .3s cubic-bezier(.34,1.56,.64,1),filter .18s ease!important}
 html body .sticky-cta .sticky-cta__price{font-weight:700!important;font-variant-numeric:tabular-nums;border-left-color:rgba(4,41,27,.2)!important}
 @media (max-width:380px){html body .cjx-ctas a.cjx-cta{min-height:48px!important;font-size:.93rem!important}html body .cjx-ctas a.cjx-renovar{min-height:44px!important}html body .sticky-cta a.sticky-cta__button{min-height:47px!important;font-size:.9rem!important}}
-
-/* Topo enxuto: um botão forte e dois links leves (dez/2026). */
-html body .cjx-ctas{justify-content:center!important;column-gap:22px!important;row-gap:4px!important}
-html body .cjx-ctas a.cjx-cta{width:100%!important;margin-bottom:8px}
-html body .cjx-ctas a.cjx-renovar,html body .cjx-ctas a.cjx-jump{width:auto!important;min-height:36px!important;padding:0 2px!important;margin:0!important;
-  border:0!important;background:none!important;box-shadow:none!important;border-radius:8px!important;
-  display:inline-flex!important;align-items:center;gap:6px!important;font:560 .9rem/1.2 Outfit,Manrope,system-ui,sans-serif!important;letter-spacing:-.01em;color:#cfe9d4!important;text-decoration:none}
-html body .cjx-ctas a.cjx-renovar svg,html body .cjx-ctas a.cjx-jump svg{width:15px!important;height:15px!important;opacity:.85}
-html body .cjx-ctas a.cjx-jump svg{stroke:#8bdd86}
-html body .cjx-ctas a.cjx-renovar:active,html body .cjx-ctas a.cjx-jump:active{opacity:.7}
-html body .cjx-ctas a.cjx-renovar:focus-visible,html body .cjx-ctas a.cjx-jump:focus-visible{outline:2px solid #8bdd86;outline-offset:2px}
-@media (max-width:640px){html body .cjx-hero .cjx-trust .cjx-apps{display:none!important}}
