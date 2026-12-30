@@ -82,6 +82,8 @@
     if(m&&Number.isInteger(m.valor_centavos))return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(m.valor_centavos/100);
     return doc.prices?.chat||doc.prices?.video||''};
   const rqe=doc=>{const m=String(doc.credentials||'').match(/RQE\s*\d+/);return m?m[0]:''};
+  // Uma linha da apresentação no card; a bio inteira continua na ficha.
+  const resumoBio=doc=>{if(doc.micro)return String(doc.micro).trim();const b=String(doc.bio||'').replace(/\s+/g,' ').trim();if(!b)return '';const f=(b.match(/^.{20,}?[.!?](\s|$)/)||[b])[0].trim();return f.length>130?f.slice(0,128).replace(/\s+\S*$/,'')+'…':f};
   // Card compacto: quem é, o registro e o que interessa para decidir (próximo horário ou preço).
   function row(doc, onPick){
     const b=document.createElement('button');b.type='button';b.className='cj-doc-row cj-doc-row--v2';
@@ -90,6 +92,7 @@
     const n=document.createElement('strong');n.textContent=doc.name;
     const k=document.createElement('span');k.className='cj-doc-row__meta';k.textContent=[areaName(doc),rqe(doc)].filter(Boolean).join(' · ');
     t.append(n,k);
+    const resumo=resumoBio(doc);if(resumo){const r=document.createElement('span');r.className='cj-doc-row__bio';r.textContent=resumo;t.append(r)}
     const side=document.createElement('span');side.className='cj-doc-row__side';
     const prox=doc.agendavel&&Array.isArray(doc.horarios)&&doc.horarios[0]?proximo(doc.horarios[0]):'';
     if(prox){const c=document.createElement('span');c.className='cj-doc-row__slot';c.textContent=prox;side.append(c)}
