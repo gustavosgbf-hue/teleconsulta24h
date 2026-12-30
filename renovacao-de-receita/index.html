@@ -1068,7 +1068,7 @@ function abrirModal(opts){
 }
 function fecharModal(){
   if(RENOVACAO_STRIPE_CHECKOUT){try{RENOVACAO_STRIPE_CHECKOUT.destroy()}catch(_e){} RENOVACAO_STRIPE_CHECKOUT=null}
-  document.getElementById('modal').classList.remove('show');document.body.style.overflow='';
+  SOLIC.historySeq=(SOLIC.historySeq||0)+1;document.getElementById('renovHistorico').replaceChildren();limparReceitaSelecionada(true);SOLIC.historyLoaded=false;document.getElementById('modal').classList.remove('show');document.body.style.overflow='';
 }
 
 function irParaStep(n){
@@ -1081,12 +1081,13 @@ function irParaStep(n){
   document.querySelectorAll('.modal__step').forEach(s=>s.classList.remove('active'));
   document.getElementById('step'+n).classList.add('active');
   document.querySelector('.modal__box').scrollTop=0;
+  if(n===2&&tokenRenovacaoConta()&&!SOLIC.historyLoaded&&!document.getElementById('iNome').value){SOLIC.historyLoaded=true;buscarRenovacoesDaConta();}
   if(n===7)atualizarResumo();
   if(n===6)calcularFrete();
 }
 
 function selecModalidade(t){
-  SOLIC.tipo=t;
+  SOLIC.tipo=t;if(t==='fisica')limparReceitaSelecionada(true);
   document.getElementById('optDigital').classList.toggle('active',t==='digital');
   document.getElementById('optFisica').classList.toggle('active',t==='fisica');
   document.getElementById('alertDigital').style.display=t==='digital'?'block':'none';
@@ -1121,6 +1122,7 @@ async function handleUpload(input,tipo){
   const upEl=tipo==='receita_anterior'?document.getElementById('upReceita'):document.getElementById('upDoc');
   const txtEl=upEl.querySelector('.upload__txt');
   const subEl=upEl.querySelector('.upload__sub');
+  if(tipo==='receita_anterior')limparReceitaSelecionada(false);
   SOLIC.files[tipo]=file;
   SOLIC.anexos[tipo]=null;
   upEl.classList.add('has-file');
@@ -1141,11 +1143,13 @@ function cabecalhosRenovacao(extra={}){
 }
 async function buscarRenovacoesDaConta(){
   const st=document.getElementById('renovContaStatus'),list=document.getElementById('renovHistorico'),token=tokenRenovacaoConta();
-  list.replaceChildren();st.textContent='';
+  const seq=SOLIC.historySeq=(SOLIC.historySeq||0)+1;
+  list.replaceChildren();st.textContent='';limparReceitaSelecionada(false);
   if(!token){const a=document.createElement('a');a.href='/conta/';a.textContent='Entre na sua conta e volte à renovação.';list.append(a);return}
   try{
    const headers={Authorization:'Bearer '+token},[r,h]=await Promise.all([fetch(API+'/api/paciente/me',{headers}),fetch(API+'/api/paciente/renovacao-inteligente',{headers})]);
-   if(!r.ok)throw Error('Entre novamente na sua conta.');
+   if(seq!==SOLIC.historySeq)return;
+   if(!r.ok||token!==tokenRenovacaoConta())throw Error('Entre novamente na sua conta.');
    const me=(await r.json()).paciente;if(!me)throw Error('Conta indisponível.');
    document.getElementById('iNome').value=me.nome||'';document.getElementById('iCpf').value=mascCpf(me.cpf||'');
    document.getElementById('iTel').value=me.tel||'';document.getElementById('iEmail').value=me.email||'';
@@ -1153,18 +1157,24 @@ async function buscarRenovacoesDaConta(){
    // No history is inferred from CPF. Only server-proven account/phone records appear.
    if(!h.ok){st.textContent='Dados preenchidos. Envie sua receita anterior normalmente.';return}
    SOLIC.contaToken=token;
-   const pedidos=(await h.json()).pedidos||[];
+   const pedidos=(await h.json()).pedidos||[];if(seq!==SOLIC.historySeq||token!==tokenRenovacaoConta())return;
    st.textContent=pedidos.length?'Escolha uma renovação anterior, se desejar.':'Dados preenchidos. Envie sua receita anterior normalmente.';
-   pedidos.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='btn-secondary';b.textContent='Renovação de '+new Date(x.completed_at).toLocaleDateString('pt-BR');b.onclick=()=>{
-     SOLIC.sourceId=x.id;SOLIC.sourceMeds=x.medicamentos;
+   pedidos.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='btn-secondary';b.textContent='Renovação de '+new Date(x.completed_at).toLocaleDateString('pt-BR')+' · '+(x.medicamentos||'Receita anterior')+(x.tipo_receita&&x.tipo_receita!=='nao_sei'?' · '+x.tipo_receita:'');b.setAttribute('aria-pressed','false');b.onclick=()=>{
+     if(token!==tokenRenovacaoConta()){list.replaceChildren();limparReceitaSelecionada(true);return}
+     list.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));
+     SOLIC.sourceId=x.id;SOLIC.sourceMeds=x.medicamentos;SOLIC.sourceTipo=x.tipo_receita||'nao_sei';
+     if(SOLIC.tipo!=='digital'||((window.RENOVACAO_TIPO_RECEITA||'nao_sei')!=='nao_sei'&&window.RENOVACAO_TIPO_RECEITA!==SOLIC.sourceTipo)){limparReceitaSelecionada(false);st.textContent='Para outro tipo ou modalidade de receita, envie um novo arquivo.';return;}
      document.getElementById('iMeds').value=x.medicamentos||'';
      if(x.data_nascimento)document.getElementById('iNasc').value=x.data_nascimento;
      document.getElementById('renovReusarBox').style.display='flex';document.getElementById('renovReusar').checked=false;
      st.textContent='Renovação selecionada. Revise os dados e confirme se houve mudanças.';
    };list.append(b)});
+   if(pedidos.length){const other=document.createElement('button');other.type='button';other.className='btn-secondary';other.textContent='Enviar outra receita';other.onclick=()=>{limparReceitaSelecionada(true);list.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed','false'));st.textContent='Envie o PDF ou foto da receita que deseja renovar.'};list.append(other);}
   }catch(e){st.textContent=e.message}
 }
-function reusarPDFAnterior(){return !!(SOLIC.sourceId&&document.getElementById('renovReusar').checked&&!SOLIC.files.receita_anterior&&document.getElementById('iMeds').value.trim()===String(SOLIC.sourceMeds||'').trim()&&!document.getElementById('qEfeitos').value.trim());}
+window.addEventListener('storage',e=>{if(['cj_paciente_token','pac_token',null].includes(e.key)){SOLIC.historySeq=(SOLIC.historySeq||0)+1;SOLIC.contaToken=null;SOLIC.contaPerfil=null;SOLIC.historyLoaded=false;limparReceitaSelecionada(true);document.getElementById('renovHistorico').replaceChildren();for(const id of ['iNome','iCpf','iTel','iEmail','iNasc','iMeds'])document.getElementById(id).value='';document.getElementById('renovContaStatus').textContent='Entre novamente na sua conta.';}});
+function limparReceitaSelecionada(clearMeds){if(clearMeds&&SOLIC.sourceId&&document.getElementById('iMeds').value===SOLIC.sourceMeds)document.getElementById('iMeds').value='';SOLIC.sourceId=null;SOLIC.sourceMeds=null;SOLIC.sourceTipo=null;document.getElementById('renovReusar').checked=false;document.getElementById('renovReusarBox').style.display='none';}
+function reusarPDFAnterior(){return !!(SOLIC.tipo==='digital'&&SOLIC.contaToken===tokenRenovacaoConta()&&((window.RENOVACAO_TIPO_RECEITA||'nao_sei')==='nao_sei'||window.RENOVACAO_TIPO_RECEITA===SOLIC.sourceTipo)&&SOLIC.sourceId&&document.getElementById('renovReusar').checked&&!SOLIC.files.receita_anterior&&document.getElementById('iMeds').value.trim()===String(SOLIC.sourceMeds||'').trim()&&!document.getElementById('qEfeitos').value.trim());}
 
 async function criarPreRegistro(){
   if(SOLIC.atendimentoId)return true;
@@ -1575,7 +1585,7 @@ function finalizarPagamento(){
   const btn=document.getElementById('btnStep1'),note=document.getElementById('rxpickNote');
   opts.forEach(o=>o.addEventListener('click',()=>{
     opts.forEach(x=>x.setAttribute('aria-checked',String(x===o)));
-    window.RENOVACAO_TIPO_RECEITA=o.dataset.rx;
+    window.RENOVACAO_TIPO_RECEITA=o.dataset.rx;if(SOLIC.sourceId&&o.dataset.rx!=='nao_sei'&&o.dataset.rx!==SOLIC.sourceTipo)limparReceitaSelecionada(true);
     note.hidden=!(o.dataset.rx==='azul'||o.dataset.rx==='amarela');
     btn.disabled=false;
   }));
