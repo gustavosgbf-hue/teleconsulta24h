@@ -184,3 +184,17 @@ html body ul.cjp-docs.cjp-docs--scroll{grid-template-columns:repeat(6,minmax(0,1
   html body ul.cjp-docs--scroll span:not(.cjp-docs__ini){font-size:.72rem!important;margin-top:3px!important}
   html body ul.cjp-docs--scroll small{font-size:.64rem!important}
 }
+
+/* Escala das seções no celular (dez/2026): títulos menores, texto 15,5px, menos respiro. O topo não muda. */
+@media (max-width:640px){
+  html body section.cjp .cjp__in{padding-top:34px!important;padding-bottom:34px!important}
+  html body section.cjp.cjp--final .cjp__in{padding-top:46px!important;padding-bottom:48px!important}
+  html body section.cjp--app .cjp__in{padding-bottom:0!important}
+  html body .cjp h2,html body .cjx-care h2{font-size:1.36rem!important;line-height:1.14!important;letter-spacing:-.03em}
+  html body .cjp--final h2{font-size:1.6rem!important}
+  html body .cjp p,html body .cjp-steps p,html body .cjp-faq .faq-a p{font-size:.97rem!important;line-height:1.5!important}
+  html body .cjp-steps h3,html body .cjp-steps strong{font-size:1.02rem!important}
+  html body .cjp-revs blockquote{font-size:.98rem!important;line-height:1.5!important}
+  html body .cjp-revs figcaption{font-size:.86rem!important}
+  html body .cjp-faq .faq-q,html body .cjp-faq button{font-size:.95rem!important}
+}
