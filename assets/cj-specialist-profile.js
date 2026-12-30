@@ -93,8 +93,7 @@
     const side=document.createElement('span');side.className='cj-doc-row__side';
     const prox=doc.agendavel&&Array.isArray(doc.horarios)&&doc.horarios[0]?proximo(doc.horarios[0]):'';
     if(prox){const c=document.createElement('span');c.className='cj-doc-row__slot';c.textContent=prox;side.append(c)}
-    const pr=precoDe(doc);if(pr){const c=document.createElement('span');c.className='cj-doc-row__price';c.textContent=pr;side.append(c)}
-    b.append(t,side);b.setAttribute('aria-label',[doc.name,areaName(doc),prox&&('próximo horário '+prox),pr].filter(Boolean).join(', '));
+    b.append(t,side);b.setAttribute('aria-label',[doc.name,areaName(doc),prox&&('próximo horário '+prox)].filter(Boolean).join(', '));
     b.addEventListener('click',()=>onPick(doc,b));return b;
   }
   const endpoint = 'https://triagem-api.onrender.com/api/especialistas/solicitacoes';
