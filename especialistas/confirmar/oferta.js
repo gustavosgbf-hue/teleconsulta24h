@@ -2,8 +2,8 @@
 'use strict';
 const API='https://triagem-api.onrender.com';
 const $=id=>document.getElementById(id);
-let token=location.hash.slice(1), state, busy=false, polling;
-try{if(token){sessionStorage.setItem('cj24_oferta_token',token);history.replaceState(null,'',location.pathname+location.search);}else token=sessionStorage.getItem('cj24_oferta_token')||'';}catch{}
+let token=location.hash.slice(1)||new URLSearchParams(location.search).get("t")||"", state, busy=false, polling;
+try{if(token){sessionStorage.setItem('cj24_oferta_token',token);const q=new URLSearchParams(location.search);q.delete('t');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));}else token=sessionStorage.getItem('cj24_oferta_token')||'';}catch{}
 const status=t=>$('status').textContent=t;
 const date=s=>new Date(s).toLocaleString('pt-BR',{timeZone:'America/Fortaleza',dateStyle:'long',timeStyle:'short'})+' (Brasília)';
 const TZ='America/Fortaleza';
