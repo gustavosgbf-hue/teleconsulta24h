@@ -119,3 +119,47 @@ html body .sticky-cta{background:#001a12;border-top:0;backdrop-filter:none;-webk
 html body .sticky-cta__button{min-height:50px;padding:12px 16px;font-size:.94rem;font-weight:700;border-radius:15px;box-shadow:none!important}
 html body .sticky-cta__price{font-weight:700}
 }
+
+/* CTAs mais finos e com acabamento (dez/2026). Só visual, mesmos links e eventos. */
+html body .cjx-ctas a.cjx-cta,html body a.cjp-btn.cjp-btn--mint,html body a.btn-primary.cjp-btn{
+  min-height:52px!important;padding:0 22px!important;border-radius:15px!important;gap:10px!important;
+  font-size:.98rem!important;font-weight:650!important;letter-spacing:-.015em!important;color:#04291b!important;
+  background:linear-gradient(180deg,#a3ea9d 0%,#86d881 55%,#78cd73 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,60,30,.18),0 1px 2px rgba(0,30,15,.25),0 14px 30px -14px rgba(120,215,115,.75)!important;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),filter .18s ease,box-shadow .18s ease!important}
+html body .cjx-ctas a.cjx-cta svg{width:17px;height:17px}
+html body .cjx-ctas a.cjx-cta:active,html body a.cjp-btn--mint:active,html body a.btn-primary.cjp-btn:active,html body .sticky-cta a.sticky-cta__button:active{transform:scale(.975,.94)!important;filter:brightness(.97);transition-duration:.08s!important}
+html body .cjx-ctas a.cjx-renovar{min-height:46px!important;border-radius:14px!important;font-size:.92rem!important;font-weight:560!important;
+  border:1px solid rgba(139,221,134,.28)!important;background:rgba(139,221,134,.045)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important}
+html body .cjx-ctas a.cjx-renovar svg{width:16px;height:16px}
+html body div.sticky-cta,html body .sticky-cta.is-visible{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px))!important;border-top:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .sticky-cta a.sticky-cta__button{min-height:50px!important;padding:0 18px!important;border-radius:15px!important;font-size:.95rem!important;font-weight:650!important;letter-spacing:-.015em;color:#04291b!important;
+  background:linear-gradient(180deg,#a3ea9d 0%,#86d881 55%,#78cd73 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,60,30,.18),0 10px 26px -8px rgba(0,30,15,.45),0 16px 34px -14px rgba(120,215,115,.6)!important;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),filter .18s ease!important}
+html body .sticky-cta .sticky-cta__price{font-weight:700!important;font-variant-numeric:tabular-nums;border-left-color:rgba(4,41,27,.2)!important}
+@media (max-width:380px){html body .cjx-ctas a.cjx-cta{min-height:48px!important;font-size:.93rem!important}html body .cjx-ctas a.cjx-renovar{min-height:44px!important}html body .sticky-cta a.sticky-cta__button{min-height:47px!important;font-size:.9rem!important}}
+
+/* Detalhes vivos no topo (dez/2026) */
+html body .cjx-ctas .cjx-online{width:100%;margin:2px 0 8px;display:flex;align-items:center;justify-content:center;gap:7px;font:560 .8rem/1.2 Outfit,Manrope,system-ui,sans-serif;color:#cfe9d4;letter-spacing:-.005em}
+.cjx-online__dot{width:7px;height:7px;border-radius:50%;background:#8bdd86;box-shadow:0 0 0 3px rgba(139,221,134,.16),0 0 10px rgba(139,221,134,.55)}
+html body .cjx-ctas a.cjx-renovar{position:relative}
+.cjx-tag{display:inline-flex;align-items:center;margin-left:8px;padding:1px 6px;border-radius:99px;transform:translateY(-1px);
+  background:rgba(255,216,74,.12);box-shadow:inset 0 0 0 1px rgba(255,216,74,.28);color:#f5d76e;
+  font:650 .56rem/1.4 Outfit,Manrope,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
+html body .cjx-ctas a.cjx-jump{color:#e6f7e8!important;font-weight:620!important}
+html body .cjx-ctas a.cjx-jump svg{width:22px;height:22px;padding:4px;border-radius:50%;background:rgba(139,221,134,.16);color:#8bdd86;stroke:#8bdd86;animation:cjNudge 2.8s cubic-bezier(.34,1.56,.64,1) 1.2s 3}
+@keyframes cjNudge{0%,70%,100%{transform:none}80%{transform:translateY(3px)}90%{transform:translateY(-1px)}}
+.cj-ig{margin:18px auto 0;max-width:520px;padding:10px 10px 10px 12px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.cj-ig__head{display:flex;align-items:center;gap:10px}
+.cj-ig__mark{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#f9ce34,#ee2a7b 55%,#6228d7)}
+.cj-ig__copy{display:grid;flex:1;min-width:0;text-align:left;font:400 .76rem/1.3 Outfit,Manrope,system-ui,sans-serif;color:rgba(242,238,228,.7)}
+.cj-ig__copy strong{color:#f2f7f3;font-size:.88rem;font-weight:620}
+.cj-ig__btn{flex:none;min-height:34px;padding:0 13px;border:0;border-radius:10px;background:#f2f7f3;color:#0b2a1d;font:620 .78rem/1 Outfit,Manrope,system-ui,sans-serif;cursor:pointer}
+.cj-ig__preview{margin-top:10px}.cj-ig__frame iframe{display:block;width:100%;height:560px;border:0;border-radius:12px;background:#fff}
+.cj-ig__preview a{display:block;margin-top:8px;font-size:.76rem;color:#b5e5c9;text-align:center}
+@media (prefers-reduced-motion:reduce){html body .cjx-ctas a.cjx-jump svg{animation:none}}
+
+/* WhatsApp flutuante menor no celular, para não competir com o botão principal */
+@media (max-width:640px){html body .whatsapp-float.whatsapp-float{width:46px!important;height:46px!important;right:14px!important;box-shadow:0 4px 14px rgba(37,211,102,.28)!important}
+  html body .whatsapp-float.whatsapp-float svg{width:23px!important;height:23px!important}}
