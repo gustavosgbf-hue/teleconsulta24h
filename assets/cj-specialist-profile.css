@@ -240,3 +240,6 @@ dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in r
 .cj-doc-row__slot::before{animation:cjVivo 2.4s ease-in-out infinite}
 @keyframes cjVivo{0%,100%{box-shadow:0 0 0 0 rgba(127,224,172,.7)}50%{box-shadow:0 0 0 4px rgba(127,224,172,0)}}
 @media (prefers-reduced-motion:reduce){.cj-doc-row__slot::before{animation:none}}
+/* Resumo da apresentação no card (uma linha) */
+.cj-doc-row__bio{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin-top:3px;color:#6b7b70;font-size:.72rem;line-height:1.32;white-space:normal;overflow:hidden}
+@media (max-width:640px){.cj-doc-row__bio{font-size:.68rem}}
