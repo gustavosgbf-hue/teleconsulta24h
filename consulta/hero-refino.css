@@ -144,12 +144,9 @@ html body .sticky-cta .sticky-cta__price{font-weight:700!important;font-variant-
 html body .cjx-ctas .cjx-online{width:100%;margin:2px 0 8px;display:flex;align-items:center;justify-content:center;gap:7px;font:560 .8rem/1.2 Outfit,Manrope,system-ui,sans-serif;color:#cfe9d4;letter-spacing:-.005em}
 .cjx-online__dot{width:7px;height:7px;border-radius:50%;background:#8bdd86;box-shadow:0 0 0 3px rgba(139,221,134,.16),0 0 10px rgba(139,221,134,.55)}
 html body .cjx-ctas a.cjx-renovar{position:relative}
-.cjx-tag{display:inline-flex;align-items:center;gap:2px;margin-left:7px;padding:1px 6px 1px 5px;transform:translateY(-1px);border-radius:99px;
-  background:linear-gradient(100deg,#ffd84a 0%,#ffe88f 38%,#8fd0ff 62%,#4aa8ff 100%);background-size:200% 100%;
-  color:#0b2238;font:700 .54rem/1.35 Outfit,Manrope,system-ui,sans-serif;letter-spacing:.005em;white-space:nowrap;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 8px -2px rgba(74,168,255,.5);animation:cjBrilho 3.6s ease-in-out infinite}
-.cjx-tag svg{color:#0b2238}
-@keyframes cjBrilho{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.cjx-tag{display:inline-flex;align-items:center;margin-left:8px;padding:1px 6px;border-radius:99px;transform:translateY(-1px);
+  background:rgba(255,216,74,.12);box-shadow:inset 0 0 0 1px rgba(255,216,74,.28);color:#f5d76e;
+  font:650 .56rem/1.4 Outfit,Manrope,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
 html body .cjx-ctas a.cjx-jump{color:#e6f7e8!important;font-weight:620!important}
 html body .cjx-ctas a.cjx-jump svg{width:22px;height:22px;padding:4px;border-radius:50%;background:rgba(139,221,134,.16);color:#8bdd86;stroke:#8bdd86;animation:cjNudge 2.8s cubic-bezier(.34,1.56,.64,1) 1.2s 3}
 @keyframes cjNudge{0%,70%,100%{transform:none}80%{transform:translateY(3px)}90%{transform:translateY(-1px)}}
@@ -161,4 +158,8 @@ html body .cjx-ctas a.cjx-jump svg{width:22px;height:22px;padding:4px;border-rad
 .cj-ig__btn{flex:none;min-height:34px;padding:0 13px;border:0;border-radius:10px;background:#f2f7f3;color:#0b2a1d;font:620 .78rem/1 Outfit,Manrope,system-ui,sans-serif;cursor:pointer}
 .cj-ig__preview{margin-top:10px}.cj-ig__frame iframe{display:block;width:100%;height:560px;border:0;border-radius:12px;background:#fff}
 .cj-ig__preview a{display:block;margin-top:8px;font-size:.76rem;color:#b5e5c9;text-align:center}
-@media (prefers-reduced-motion:reduce){.cjx-tag,html body .cjx-ctas a.cjx-jump svg{animation:none}}
+@media (prefers-reduced-motion:reduce){html body .cjx-ctas a.cjx-jump svg{animation:none}}
+
+/* WhatsApp flutuante menor no celular, para não competir com o botão principal */
+@media (max-width:640px){html body .whatsapp-float.whatsapp-float{width:46px!important;height:46px!important;right:14px!important;box-shadow:0 4px 14px rgba(37,211,102,.28)!important}
+  html body .whatsapp-float.whatsapp-float svg{width:23px!important;height:23px!important}}
