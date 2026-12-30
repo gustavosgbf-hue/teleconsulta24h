@@ -1537,6 +1537,37 @@ function finalizarPagamento(){
   })();
 })();
 </script>
+<script id="julie-renovacao-retomar">
+(function(){
+  const frag=new URLSearchParams(location.hash.slice(1)),handoff=frag.get('retomar');
+  if(handoff){
+    try{sessionStorage.setItem('cj_renovacao_handoff',handoff)}catch(_){}
+    history.replaceState({},'',location.pathname+location.search);
+  }
+  let saved=handoff;try{saved=saved||sessionStorage.getItem('cj_renovacao_handoff')}catch(_){}
+  if(!saved)return;
+  (async()=>{
+    const token=tokenRenovacaoConta();
+    abrirModal();
+    if(!token){
+      irParaStep(2);
+      const msg=document.getElementById('renovContaStatus'),a=document.createElement('a');
+      a.href='/conta/';a.textContent='Entre na sua conta para retomar a solicitação preparada pela Julie.';
+      msg.replaceChildren(a);return;
+    }
+    try{
+      const r=await fetch(API+'/api/paciente/renovacao-inteligente/retomar',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({handoff:saved})});
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok||!data.ok||!data.pedido)throw Error('Não foi possível retomar este pedido. Entre na conta correta ou volte à Julie.');
+      const p=data.pedido;
+      SOLIC.contaToken=token;SOLIC.atendimentoId=p.id;SOLIC.documentReused=true;SOLIC.enderecoToken=data.enderecoToken||null;
+      for(const [k,id] of Object.entries({nome:'iNome',cpf:'iCpf',tel:'iTel',email:'iEmail',data_nascimento:'iNasc',medicacoes:'iMeds'}))document.getElementById(id).value=p[k]||'';
+      irParaStep(7);document.querySelector('#step7 .modal__sub').textContent='Sua solicitação foi preparada pela Julie. Confira os valores e confirme que deseja uma nova avaliação médica.';
+      try{sessionStorage.removeItem('cj_renovacao_handoff')}catch(_){}
+    }catch(e){irParaStep(2);document.getElementById('renovContaStatus').textContent=e.message;}
+  })();
+})();
+</script>
 <script id="rx-type-pick">
 (function(){
   window.RENOVACAO_TIPO_RECEITA=null; // Tipo informado ao médico no questionário da renovação
