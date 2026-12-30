@@ -192,3 +192,51 @@ dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in r
   #cj-specialist-profile,#cj-specialist-profile.is-closing,.cj-specialist-sheet>*,.cj-doc-row,.cj-specialist-sheet__slot{animation-duration:.01ms!important;animation-delay:0s!important;filter:none!important}}
 .cj-specialist-sheet.is-swap>*:not(.cj-specialist-sheet__header){animation-name:cjRise2}
 @keyframes cjRise2{0%{opacity:0;transform:translateX(18px);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+
+/* Escala menor no celular (dez/2026), mais ainda em telas estreitas. */
+@media (max-width:640px){
+  .cjx-care .cjx-care__in{padding-top:26px;padding-bottom:28px}
+  .cjx-care h2{font-size:1.24rem!important;letter-spacing:-.03em;line-height:1.15}
+  .cjx-care .cjx-care__lead{font-size:.86rem!important;line-height:1.4}
+  html body .cjx-care .cjx-care__list button.cjx-specialty{min-height:46px!important}
+  html body .cjx-care .cjx-specialty__icon{width:28px!important;height:28px!important;flex-basis:28px!important;border-radius:9px!important}
+  html body .cjx-care .cjx-specialty__icon svg{width:15px!important;height:15px!important;stroke-width:1.5}
+  .cjx-care .cjx-specialty strong{font-size:.92rem!important;font-weight:560!important;letter-spacing:-.015em}
+  .cjx-care .cjx-specialty__arrow{font-size:1.1rem!important;opacity:.55}
+  .cj-all{margin-top:10px}
+  .cj-all__toggle{min-height:42px!important;padding:6px 9px!important;border-radius:12px!important;font-size:.84rem!important;font-weight:560!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px -12px rgba(0,26,18,.35)!important}
+  .cj-all__mini{width:24px!important;height:24px!important;border-radius:50%!important;font-size:.58rem!important;margin-left:-6px}
+  .cj-all__count{min-width:22px!important;height:22px!important;font-size:.72rem!important}
+  .cj-all__chips{gap:6px!important;padding:10px 0 8px!important}
+  .cj-all__chips button{padding:5px 10px!important;font-size:.76rem!important;font-weight:560!important}
+  .cj-doc-row.cj-doc-row--v2{min-height:52px;padding:7px 10px 7px 7px;gap:10px;border-radius:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+  .cj-doc-row--v2 .cj-doc-row__avatar{width:36px;height:36px;flex-basis:36px;font-size:.74rem}
+  .cj-doc-row--v2 .cj-doc-row__text strong{font-size:.86rem;font-weight:580}
+  .cj-doc-row__meta{font-size:.71rem}
+  .cj-doc-row__slot{font-size:.66rem;padding:2px 7px}
+  .cj-doc-row__price{font-size:.72rem;font-variant-numeric:tabular-nums}
+  .cj-specialist-sheet{padding:15px!important}
+  .cj-specialist-sheet__name{font-size:1.12rem!important;letter-spacing:-.02em}
+  .cj-specialist-sheet__avatar{width:56px!important;height:56px!important;flex-basis:56px!important;font-size:1rem!important}
+  .cj-specialist-sheet__kicker{font-size:.84rem!important}
+  .cj-specialist-sheet__credentials{font-size:.74rem!important}
+  .cj-specialist-sheet__info{padding:10px 12px;margin-top:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  .cj-specialist-sheet__preco{font-size:.8rem}.cj-specialist-sheet__preco b{font-size:.96rem;font-variant-numeric:tabular-nums}
+  .cj-specialist-sheet__slots{font-size:.74rem}.cj-specialist-sheet__slot{padding:4px 9px;font-size:.76rem}
+  .cj-specialist-sheet__cta{min-height:46px!important;font-size:.92rem!important;border-radius:14px!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 22px -12px rgba(15,60,40,.7)!important}
+  .cj-specialist-sheet__titulo{font-size:.8rem;margin-bottom:9px}
+}
+@media (max-width:380px){
+  .cjx-care h2{font-size:1.14rem!important}
+  html body .cjx-care .cjx-care__list button.cjx-specialty{min-height:42px!important}
+  .cjx-care .cjx-specialty strong{font-size:.86rem!important}
+  html body .cjx-care .cjx-specialty__icon{width:26px!important;height:26px!important;flex-basis:26px!important}
+  .cj-doc-row--v2 .cj-doc-row__avatar{width:32px;height:32px;flex-basis:32px}
+  .cj-doc-row--v2 .cj-doc-row__text strong{font-size:.82rem}
+  #cj-specialist-profile{width:calc(100% - 20px)!important}
+}
+.cj-doc-row__slot::before{animation:cjVivo 2.4s ease-in-out infinite}
+@keyframes cjVivo{0%,100%{box-shadow:0 0 0 0 rgba(127,224,172,.7)}50%{box-shadow:0 0 0 4px rgba(127,224,172,0)}}
+@media (prefers-reduced-motion:reduce){.cj-doc-row__slot::before{animation:none}}
