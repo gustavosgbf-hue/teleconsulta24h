@@ -1,5 +1,15 @@
 (async function () {
   'use strict';
+  // First-party campaign measurement, opt-in per request; no GCLID, query terms,
+  // persistent browser storage or analytics emission. Only the dedicated
+  // specialists campaign can supply these non-personal Google resource IDs.
+  const campaignParams=new URLSearchParams(location.search);
+  const idPattern=/^[1-9][0-9]{0,18}$/;
+  const campaignId=campaignParams.get('campaignid')||'';
+  const adGroupId=campaignParams.get('adgroupid')||'';
+  const keywordId=campaignParams.get('targetid')||'';
+  const campaignAttribution=campaignParams.get('utm_source')==='google'&&campaignParams.get('utm_medium')==='cpc'&&campaignParams.get('utm_campaign')==='cj24_especialistas'&&idPattern.test(campaignId)&&idPattern.test(adGroupId)&&/^kwd-[1-9][0-9]{0,18}$/.test(keywordId)
+    ?Object.freeze({source:'google_ads',campaign_id:campaignId,ad_group_id:adGroupId,keyword_id:keywordId,consent:true}):null;
   // Fallback histórico: usar exclusivamente quando a vitrine pública estiver indisponível.
   const FALLBACK_DOCS = Object.freeze([
     { key: 'endocrinologia', name: 'Dr. Jonathan Oliveira de Medeiros', specialty: 'Endocrinologista', credentials: 'CRM-RJ 1097270 · RQE 34202 · RQE 44825', initials: 'JM', photo: '/assets/especialistas/jonathan.jpg', micro: 'Endocrinologia pela UFRJ, Clínica Médica pela UERJ' },
@@ -157,6 +167,13 @@
     <button type="submit">Enviar solicitação</button>
     <p class="form-status" role="status" aria-live="polite" hidden></p>`;
   shadow.appendChild(form);
+  if(campaignAttribution){
+    const optional=document.createElement('label');
+    optional.className='consent';
+    const box=document.createElement('input');box.type='checkbox';box.name='consentimento_metrica';
+    const copy=document.createElement('span');copy.textContent='Autorizo registrar internamente a origem deste anúncio para avaliar a campanha. Opcional; não compartilhamos os dados desta solicitação com o Google.';
+    optional.append(box,copy);form.insertBefore(optional,form.querySelector('button[type=submit]'));
+  }
   const submit=form.querySelector('button[type=submit]');
   const feedback=form.querySelector('.form-status');
   const contact=form.elements.contato;
@@ -273,7 +290,7 @@
     const fingerprint=JSON.stringify(details);
     let id=attempts.get(fingerprint);
     if(!id){id=crypto.randomUUID();attempts.set(fingerprint,id)}
-    const payload={...details,request_id:id};
+    const payload={...details,request_id:id,...(campaignAttribution&&fields.consentimento_metrica==='on'?{ads_attribution:campaignAttribution}:{})};
     busy=true;close.disabled=true;submit.disabled=true;submit.textContent='Enviando…';feedback.hidden=true;
     const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
     try{
