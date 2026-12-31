@@ -243,3 +243,18 @@ dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in r
 /* Resumo da apresentação no card (uma linha) */
 .cj-doc-row__bio{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin-top:3px;color:#6b7b70;font-size:.72rem;line-height:1.32;white-space:normal;overflow:hidden}
 @media (max-width:640px){.cj-doc-row__bio{font-size:.68rem}}
+
+/* Especialidades: preço "a partir de" e selo de disponibilidade real */
+.cjx-specialty__txt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.cjx-specialty__sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.cjx-specialty__price{font:500 .8rem/1.2 Outfit,Manrope,sans-serif;color:rgba(18,61,45,.62);letter-spacing:.005em;white-space:nowrap}
+.cjx-specialty__live{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;border-radius:999px;background:#e2f3e8;border:1px solid #a9dbbd;color:#1d6a43;font:600 .74rem/1.15 Outfit,Manrope,sans-serif;white-space:nowrap}
+.cjx-specialty__live i{width:7px;height:7px;border-radius:50%;background:#22a560;animation:cjLive 2.2s ease-out infinite}
+@keyframes cjLive{0%{box-shadow:0 0 0 0 rgba(34,165,96,.5)}70%{box-shadow:0 0 0 6px rgba(34,165,96,0)}100%{box-shadow:0 0 0 0 rgba(34,165,96,0)}}
+@media(prefers-reduced-motion:reduce){.cjx-specialty__live i{animation:none}}
+@media(max-width:390px){.cjx-specialty__live{font-size:.68rem;padding:2px 7px 2px 6px}.cjx-specialty__price{font-size:.74rem}}
+
+.home-specialty .cjx-specialty__txt{align-items:center;text-align:center;width:100%;min-width:0}
+.home-specialty .cjx-specialty__sub{flex-direction:column;justify-content:center;gap:4px}
+.home-specialty .cjx-specialty__live{font-size:.68rem;padding:2px 8px 2px 6px}
+.home-specialty .cjx-specialty__price{font-size:.72rem;white-space:normal}

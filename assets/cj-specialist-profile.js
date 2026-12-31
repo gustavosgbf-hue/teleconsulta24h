@@ -60,6 +60,26 @@
     return b;
   }
   const buttons = [...areas].map(([key,label])=>makeArea(key,label));
+  // Preço "a partir de" e selo "Disponível hoje" (só com horário real de hoje). Áreas com horário hoje vão para o início.
+  (()=>{try{
+    const TZa='America/Sao_Paulo',hoje=new Date().toLocaleDateString('en-CA',{timeZone:TZa}),agora=Date.now();
+    const fmt=c=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(c/100);
+    const hora=d=>d.toLocaleTimeString('pt-BR',{timeZone:TZa,hour:'2-digit',minute:'2-digit'}).replace(':00','h').replace(/^0/,'');
+    buttons.forEach(b=>{
+      const docs=DOCS.filter(d=>d.key===b.dataset.cjSpecialty);
+      const precos=docs.flatMap(d=>Array.isArray(d.modalidades)?d.modalidades.map(m=>m&&m.valor_centavos).filter(Number.isInteger):[]);
+      const min=precos.length?Math.min(...precos):11990;
+      const prox=docs.filter(d=>d.agendavel&&Array.isArray(d.horarios)).flatMap(d=>d.horarios).map(h=>new Date(h)).filter(d=>+d>agora&&d.toLocaleDateString('en-CA',{timeZone:TZa})===hoje).sort((a,c)=>a-c)[0];
+      b.querySelectorAll('.cjx-specialty__sub').forEach(e=>e.remove());
+      const nome=b.querySelector('strong, .home-specialty__label');if(!nome)return;
+      let txt=nome.parentElement.classList.contains('cjx-specialty__txt')?nome.parentElement:null;
+      if(!txt){txt=document.createElement('span');txt.className='cjx-specialty__txt';nome.replaceWith(txt);txt.append(nome);}
+      const sub=document.createElement('span');sub.className='cjx-specialty__sub';
+      if(prox){const l=document.createElement('span');l.className='cjx-specialty__live';l.innerHTML='<i aria-hidden="true"></i>';l.append((isHome?'Hoje, ':'Disponível hoje, ')+hora(prox));sub.append(l);b.classList.add('is-live');b.setAttribute('aria-label',(b.getAttribute('aria-label')||nome.textContent.trim())+', disponível hoje');}
+      const pr=document.createElement('span');pr.className='cjx-specialty__price';pr.textContent='a partir de '+fmt(min);sub.append(pr);txt.append(sub);
+    });
+    buttons.sort((a,c)=>(c.classList.contains('is-live')?1:0)-(a.classList.contains('is-live')?1:0));
+  }catch(_){}})();
   areaList.replaceChildren(...buttons);
   areaList.removeAttribute('aria-busy');
   if (!buttons.length) {
