@@ -90,6 +90,18 @@
       const pr=document.createElement('span');pr.className='cjx-specialty__price';pr.textContent='a partir de '+fmt(min);sub.append(pr);txt.append(sub);
     });
     buttons.sort((a,c)=>(c.classList.contains('is-live')?1:0)-(a.classList.contains('is-live')?1:0));
+    // Topo da landing: aviso de especialista com horário hoje (só com horário real).
+    try{
+      const melhor=DOCS.filter(d=>d.agendavel&&Array.isArray(d.horarios)).map(d=>({d,t:d.horarios.map(h=>new Date(h)).filter(x=>+x>agora&&x.toLocaleDateString('en-CA',{timeZone:TZa})===hoje).sort((a,c)=>a-c)[0]})).filter(x=>x.t).sort((a,c)=>a.t-c.t)[0];
+      const cta=document.getElementById('heroCTA');
+      if(melhor&&cta&&!isHome&&!document.querySelector('.cjx-esp-hoje')){
+        const a=document.createElement('a');a.className='cjx-esp-hoje';a.href='#especialidades';
+        a.innerHTML='<i aria-hidden="true"></i><span></span><b aria-hidden="true">›</b>';
+        a.querySelector('span').textContent=(melhor.d.specialty||areaName(melhor.d))+' disponível hoje, '+hora(melhor.t);
+        a.addEventListener('click',e=>{e.preventDefault();const alvo=buttons.find(b=>b.dataset.cjSpecialty===melhor.d.key);(document.getElementById('especialidades')||areaList).scrollIntoView({behavior:'smooth',block:'start'});if(alvo)setTimeout(()=>alvo.click(),450);});
+        cta.insertAdjacentElement('afterend',a);
+      }
+    }catch(_){}
   }catch(_){}})();
   areaList.replaceChildren(...buttons);
   areaList.removeAttribute('aria-busy');
