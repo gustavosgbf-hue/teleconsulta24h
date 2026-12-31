@@ -35,6 +35,15 @@
   } finally {
     clearTimeout(timeout);
   }
+  // Funil anônimo só no nosso servidor (sem nome, telefone ou e-mail). Nada vai para Google ou Meta:
+  // especialidade (ex.: psiquiatria) é dado sensível de saúde.
+  const FUNIL='https://triagem-api.onrender.com/api/especialistas/funil';
+  const sessaoFunil=(()=>{try{let v=sessionStorage.getItem('cj24_funil');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('cj24_funil',v)}return v}catch(_){return 'x'+Math.random().toString(36).slice(2)}})();
+  const origemFunil=(()=>{try{const q=new URLSearchParams(location.search);return q.get('gclid')||q.get('gbraid')||q.get('wbraid')?'google_ads':(q.get('fbclid')?'meta':(q.get('utm_source')||'direto'))}catch(_){return ''}})();
+  function funil(etapa,area,medico){
+    try{const body=JSON.stringify({etapa,s:sessaoFunil,area,medico,pagina:location.pathname.replace(/\//g,'')||'home',origem:origemFunil});
+      if(!(navigator.sendBeacon&&navigator.sendBeacon(FUNIL,new Blob([body],{type:'text/plain'}))))fetch(FUNIL,{method:'POST',body,headers:{'Content-Type':'text/plain'},keepalive:true,credentials:'omit'}).catch(()=>{})}catch(_){}
+  }
   function areaName(doc) {
     return doc.area || AREAS[doc.key] || doc.key.replace(/[-_]+/g,' ').replace(/^./u,c=>c.toLocaleUpperCase('pt-BR'));
   }
@@ -182,7 +191,7 @@
   const list=q('.cj-specialist-sheet__list'),back=q('.cj-specialist-sheet__back'),person=q('.cj-specialist-sheet__person');
   function pulso(){if(!dialog.open)return;const sh=q('.cj-specialist-sheet');sh.classList.remove('is-swap');void sh.offsetWidth;sh.classList.add('is-swap')}
   function showDoc(doc,fromList){
-    reset();pulso();selected=doc.key;
+    reset();pulso();selected=doc.key;funil('medico',doc.key,(doc.name||'').slice(0,60).normalize('NFD').replace(/[^\w ]/g,'').trim().replace(/\s+/g,'-').toLowerCase());
     list.hidden=true;person.hidden=false;cta.hidden=false;back.hidden=!fromList;
     q('.cj-specialist-sheet__kicker').textContent=doc.specialty;
     q('.cj-specialist-sheet__name').textContent=doc.name;
@@ -225,7 +234,7 @@
     button.setAttribute('aria-controls',dialog.id);
     button.addEventListener('click',function () {
       const docs=DOCS.filter(d=>d.key===this.dataset.cjSpecialty);
-      if(docs.length)abrir(this,docs,null);
+      if(docs.length){funil('area',this.dataset.cjSpecialty);abrir(this,docs,null);}
     });
   }
   // "Ver todos": lista completa abaixo das especialidades, com filtro.
@@ -255,7 +264,7 @@
   dialog.addEventListener('cancel',e=>{e.preventDefault();if(!busy)hide()});
   dialog.addEventListener('click',e=>{if(e.target===dialog&&!busy)hide()});
   dialog.addEventListener('close',()=>{reset();selected=null;if(lastTrigger)lastTrigger.focus()});
-  cta.addEventListener('click',()=>{if(!selected||busy)return;cta.hidden=true;host.hidden=false;form.querySelector('input').focus()});
+  cta.addEventListener('click',()=>{if(!selected||busy)return;funil('quero',selected);cta.hidden=true;host.hidden=false;form.querySelector('input').focus()});
   // Prevent sensitive form events from bubbling to page analytics handlers.
   for(const type of ['input','change','click','focusin'])host.addEventListener(type,e=>e.stopPropagation());
   contact.addEventListener('input',()=>contact.setCustomValidity(''));
@@ -280,7 +289,7 @@
       const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
       const data=await response.json();
       if(!response.ok||data?.ok!==true||data?.id==null||data?.status!=='pendente')throw Error('request');
-      attempts.delete(fingerprint);
+      attempts.delete(fingerprint);funil('enviou',selected);
       form.reset();host.hidden=true;
       status.textContent='Solicitação enviada. Aguarde nosso contato para confirmar o horário. Nenhuma cobrança foi realizada.';
       status.hidden=false;
