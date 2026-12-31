@@ -21,7 +21,7 @@ const server=http.createServer((req,res)=>{
   const url='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch({channel:'chrome',headless:true});
   const fixture={key:'especialidade-teste',area:'Especialidade Teste',name:'Profissional Fictício',specialty:'Especialidade de teste',credentials:'Registro fictício',initials:'PF',id:12345,agendavel:true,modalidades:[{id:'video',valor_centavos:29990}]};
-  for(const route of ['/', '/consulta/'])for(const width of [360,1280])for(const mode of ['remote','future','fail','empty']){
+  for(const route of ['/', '/consulta/'])for(const width of [360,1280])for(const mode of ['remote','future','fail','empty','surgery']){
     const page=await browser.newPage({viewport:{width,height:900}});
     let mockSubmission=null;
     // Open the shadow root only in the test to inspect the existing private request form.
@@ -30,7 +30,7 @@ const server=http.createServer((req,res)=>{
       const requested=r.request().url();
       if(requested.endsWith('/api/especialistas/vitrine')){
         if(mode==='fail')return r.abort();
-        return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},json:{ok:true,especialistas:mode==='empty'?[]:[mode==='future'?{...fixture,agendavel:false,prices:{video:'R$ 299,90'}}:fixture]}});
+        return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},json:{ok:true,especialistas:mode==='empty'?[]:[mode==='future'?{...fixture,agendavel:false,prices:{video:'R$ 299,90'}}:mode==='surgery'?{...fixture,key:'cirurgia-geral',area:'Cirurgia Geral',specialty:'Cirurgia Geral',name:'Dra. Fictícia Cirurgia',credentials:'CRM-MA 12345 · RQE 54321',agendavel:false,id:undefined,horarios:[],modalidades:[{id:'chat',valor_centavos:11990},{id:'video',valor_centavos:19990}]}:fixture]}});
       }
       if(requested.endsWith('/api/especialistas/solicitacoes')){mockSubmission=r.request().postDataJSON();return r.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',json:{ok:true,id:1,status:'pendente'}})}
       if(requested.startsWith(url+'/'))return r.continue();
@@ -45,6 +45,7 @@ const server=http.createServer((req,res)=>{
     }else{
       const count=mode==='fail'?4:1;
       assert.equal(await page.locator('[data-cj-specialty]').count(),count);
+      assert.equal(await page.locator('[data-cj-specialty=cirurgia-geral]').count(),mode==='surgery'?1:0);
       await page.locator('.cj-all__toggle').click();
       await page.waitForFunction(()=>document.querySelector('.cj-all').classList.contains('is-open'));
       await page.waitForTimeout(400);
@@ -54,7 +55,15 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('.cj-all__rows .cj-doc-row').count(),1);
       await page.locator('.cj-all__rows .cj-doc-row').click();
       const name=await page.locator('#cj-specialist-profile-name').textContent();
-      assert.equal(name,mode==='fail'?'Dr. Jetro da Silva Torquato Costa':fixture.name);
+      assert.equal(name,mode==='fail'?'Dr. Jetro da Silva Torquato Costa':mode==='surgery'?'Dra. Fictícia Cirurgia':fixture.name);
+      if(mode==='surgery'){
+        const card=page.locator('[data-cj-specialty=cirurgia-geral]');
+        assert.match(await card.innerText(),/Cirurgia Geral/);
+        assert.match(await card.locator('svg path').getAttribute('d'),/^m4 19/);
+        assert.equal(await page.locator('.cj-specialist-sheet__slot').count(),0);
+        assert.match(await page.locator('.cj-specialist-sheet__credentials').textContent(),/RQE 54321/);
+        assert.match(await page.locator('.cj-specialist-sheet__preco').innerText(),/119,90/);
+      }
       await page.locator('.cj-specialist-sheet__cta').click();
       assert.equal(await page.locator('.cj-specialist-request input[value="video"]').isVisible(),true);
       if(mode==='remote'||mode==='future'){

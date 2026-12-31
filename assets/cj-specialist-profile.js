@@ -8,7 +8,7 @@
     { key: 'ginecologia', name: 'Dra. Margareth Menezes Siqueira', specialty: 'Ginecologista e obstetra', credentials: 'CRM-SP 55650 · RQE 138824', initials: 'MS' },
     { key: 'ortopedia', name: 'Dr. Jetro da Silva Torquato Costa', specialty: 'Ortopedista e traumatologista', credentials: 'CRM-SC 42892 · RQE 29148', initials: 'JC' },
   ]);
-  const AREAS = { endocrinologia: 'Endocrinologia', psiquiatria: 'Psiquiatria', ginecologia: 'Ginecologia', ortopedia: 'Ortopedia' };
+  const AREAS = { endocrinologia: 'Endocrinologia', psiquiatria: 'Psiquiatria', ginecologia: 'Ginecologia', ortopedia: 'Ortopedia', 'cirurgia-geral': 'Cirurgia Geral' };
   const areaList = document.querySelector('.cjx-care__list, .home-specialties__grid');
   if (!areaList) return;
   const templates = new Map([...areaList.querySelectorAll('[data-cj-specialty]')].map(b=>[b.dataset.cjSpecialty,b]));
@@ -42,6 +42,8 @@
   DOCS.forEach(d=>{if(!areas.has(d.key))areas.set(d.key,areaName(d))});
   const isHome = areaList.classList.contains('home-specialties__grid');
   const genericIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5Z"/></svg>';
+  // Dedicated icon appears only when the public catalogue returns this specialty.
+  const areaIcons = {'cirurgia-geral':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 19 2 1 12-12-3-3L3 17l1 2ZM15 5l2-2c1.1-1.1 2.9-1.1 4 0s1.1 2.9 0 4l-2 2M6 14l4 4"/></svg>'};
   function makeArea(key, label) {
     const original = templates.get(key);
     const b = original || templates.values().next().value.cloneNode(true);
@@ -50,10 +52,10 @@
     if (!original) {
       b.setAttribute('aria-label',label);
       if (isHome) {
-        b.querySelector('.home-specialty__icon').innerHTML=genericIcon;
+        b.querySelector('.home-specialty__icon').innerHTML=areaIcons[key]||genericIcon;
         b.querySelector('.home-specialty__label').textContent=label;
       } else {
-        b.querySelector('.cjx-specialty__icon').innerHTML=genericIcon;
+        b.querySelector('.cjx-specialty__icon').innerHTML=areaIcons[key]||genericIcon;
         b.querySelector('strong').textContent=label;
       }
     }
