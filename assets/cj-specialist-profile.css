@@ -258,3 +258,11 @@ dialog#cj-specialist-profile.is-closing::backdrop{animation:cjFade .2s ease-in r
 .home-specialty .cjx-specialty__sub{flex-direction:column;justify-content:center;gap:4px}
 .home-specialty .cjx-specialty__live{font-size:.68rem;padding:2px 8px 2px 6px}
 .home-specialty .cjx-specialty__price{font-size:.72rem;white-space:normal}
+
+/* Topo: especialista com horário hoje */
+.cjx-esp-hoje{display:inline-flex;align-items:center;gap:8px;margin:12px auto 0;padding:8px 14px 8px 11px;border-radius:999px;border:1px solid rgba(94,224,160,.38);background:rgba(94,224,160,.1);color:#d4f7e2;font:600 .84rem/1.2 Outfit,sans-serif;text-decoration:none;max-width:100%;transition:background .18s,transform .18s}
+.cjx-esp-hoje i{width:8px;height:8px;border-radius:50%;background:#43df7e;flex:0 0 8px;animation:cjLive 2.2s ease-out infinite}
+.cjx-esp-hoje b{font-weight:700;color:#9bea45;font-size:1.05rem;line-height:1}
+.cjx-esp-hoje:hover{background:rgba(94,224,160,.16);transform:translateY(-1px)}
+.cjx-esp-hoje:focus-visible{outline:3px solid #9bea45;outline-offset:2px}
+@media(max-width:390px){.cjx-esp-hoje{font-size:.78rem;padding:7px 12px 7px 10px}}
