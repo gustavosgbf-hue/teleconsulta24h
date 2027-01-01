@@ -303,6 +303,46 @@ function desenharPedido(fluxo,motivo){
   fluxo.append(form);
 }
 
+
+/* ── "Como é a consulta": um momento só, quando a seção aparece ── */
+(function(){
+  const sec=document.getElementById('como-e');if(!sec)return;
+  const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const timers=[];
+  const tocar=disp=>{
+    timers.splice(0).forEach(clearTimeout);
+    const itens=[...disp.querySelectorAll('.msg,.digitando')];
+    itens.forEach(x=>x.setAttribute('data-esp',''));
+    if(calma){itens.forEach(x=>x.removeAttribute('data-esp'));return;}
+    let t=500;
+    itens.forEach((x,i)=>{const antes=x.classList.contains('pac')?900:x.classList.contains('med')&&i>1?1300:450;t+=antes;timers.push(setTimeout(()=>x.removeAttribute('data-esp'),t));});
+  };
+  const mostrar=()=>{sec.classList.add('visto');tocar(sec.querySelector('.disp:not([data-oculto])'));};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();mostrar();}},{threshold:.35});io.observe(sec);}else mostrar();
+  const grupo=document.getElementById('expModo');
+  grupo.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-ver]');if(!b||b.getAttribute('aria-pressed')==='true')return;
+    for(const x of grupo.children)x.setAttribute('aria-pressed',String(x===b));
+    for(const d of sec.querySelectorAll('.disp')){if(d.dataset.disp===b.dataset.ver){d.removeAttribute('data-oculto');tocar(d);}else d.setAttribute('data-oculto','');}
+  });
+})();
+
+/* ── botões das lojas: mesma atribuição de primeira parte da /consulta (sem Google/Meta no navegador) ── */
+(function(){
+  const q=new URLSearchParams(location.search);
+  const aid=(()=>{const k='consultaja_app_attribution_id';try{let v=sessionStorage.getItem(k);if(!v){v='cja_'+uuid();sessionStorage.setItem(k,v);}return v;}catch(_){return 'cja_'+uuid();}})();
+  const base={utm_source:q.get('utm_source')||'site',utm_medium:q.get('utm_medium')||'especialistas',utm_campaign:q.get('utm_campaign')||'app_download'};
+  for(const a of document.querySelectorAll('.js-loja')){
+    const loja=a.dataset.loja;
+    if(loja==='google'){const u=new URL(a.href),r=new URLSearchParams(base);r.set('cjaid',aid);for(const k of ['utm_term','utm_content','gclid','gbraid','wbraid','fbclid'])if(q.get(k))r.set(k,q.get(k));u.searchParams.set('referrer',r.toString());a.href=u.toString();}
+    a.addEventListener('click',()=>{
+      const url=API+(loja==='apple'?'/api/tracking/app-store-click':'/api/tracking/play-click');
+      const body=JSON.stringify({attribution_id:aid,captured_at:new Date().toISOString(),placement:'especialistas_app',landing_url:location.origin+location.pathname,...base,utm_term:q.get('utm_term')||'',utm_content:q.get('utm_content')||'',gclid:q.get('gclid')||'',gbraid:q.get('gbraid')||'',wbraid:q.get('wbraid')||''});
+      try{if(!(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:'text/plain;charset=UTF-8'}))))fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,keepalive:true,credentials:'omit'}).catch(()=>{});}catch(_){}
+    });
+  }
+})();
+
 /* ── início ─────────────────────────────────────────────────── */
 (async function iniciar(){
   tituloHero();

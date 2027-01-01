@@ -175,6 +175,59 @@ label.campo{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .ok h3{justify-content:center}
 
+
+/* como é a consulta */
+.exp{padding-block:46px 10px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center}
+.exp h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.035em;line-height:1.08;font-weight:600;margin:0 0 12px;max-width:16ch}
+.exp-txt>p{color:var(--mut);margin:0 0 20px;max-width:42ch}
+.exp-lista{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:14.5px;color:var(--mut)}
+.exp-lista li{display:flex;gap:10px;align-items:flex-start}
+.exp-lista svg{width:18px;height:18px;color:var(--vivo);flex:none;margin-top:2px}
+.palco{position:relative;min-height:520px;display:grid;place-items:center;border-radius:32px;background:radial-gradient(120% 90% at 70% 10%,var(--tom2),transparent 60%),radial-gradient(90% 80% at 10% 100%,var(--tom),transparent 70%);overflow:hidden;isolation:isolate}
+.palco::after{content:"Imagem ilustrativa";position:absolute;right:16px;bottom:12px;font-size:11.5px;color:var(--mut)}
+.disp{grid-area:1/1;transition:opacity .6s var(--ease),transform .7s var(--ease),filter .6s var(--ease)}
+.disp[data-oculto]{opacity:0;transform:scale(.94) translateY(14px);filter:blur(10px);pointer-events:none}
+.exp:not(.visto) .disp{opacity:0;transform:translateY(30px) scale(.97);filter:blur(12px)}
+.celular{width:272px;height:540px;border-radius:44px;background:#0c1510;padding:10px;box-shadow:0 40px 80px -40px rgba(9,30,18,.55),inset 0 0 0 1.5px rgba(255,255,255,.08)}
+.celular .tela{height:100%;border-radius:35px;overflow:hidden;background:var(--fundo);display:flex;flex-direction:column;position:relative}
+.celular .tela::before{content:"";position:absolute;top:9px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:99px;background:#0c1510;z-index:2}
+.nav{width:min(560px,100%);border-radius:18px;background:var(--sup);box-shadow:0 40px 80px -44px rgba(9,30,18,.5),0 0 0 1px var(--linha);overflow:hidden}
+.nav-barra{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--tom);}
+.nav-barra i{width:10px;height:10px;border-radius:50%;background:var(--linha);display:block}
+.nav-barra span{margin-left:10px;flex:1;font-size:12px;color:var(--mut);background:var(--sup);border-radius:8px;padding:5px 10px}
+.nav-corpo{display:grid;grid-template-columns:170px 1fr;height:380px}
+.nav-lado{border-right:1px solid var(--linha);padding:16px 14px;font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:12px}
+.nav-lado b{display:block;color:var(--ink);font-size:13px}
+.nav-lado .pago{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--tom2);color:var(--verde);font-weight:600;font-size:11.5px}
+.chat{display:flex;flex-direction:column;min-height:0;flex:1}
+.chat-cab{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;border-bottom:1px solid var(--linha)}
+.celular .chat-cab{padding-top:44px}
+.chat-cab .av{width:34px;height:34px;border-radius:50%;background:var(--tom2);color:var(--verde);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.chat-cab b{display:block;font-size:13.5px;line-height:1.2}
+.chat-cab small{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--verde)}
+.chat-cab small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--vivo)}
+.msgs{flex:1;display:flex;flex-direction:column;gap:8px;padding:12px;overflow:hidden;justify-content:flex-end;-webkit-mask-image:linear-gradient(transparent,#000 18px);mask-image:linear-gradient(transparent,#000 18px)}
+.msg{margin:0;max-width:82%;padding:9px 12px;border-radius:16px;font-size:12.5px;line-height:1.4;transition:opacity .45s var(--ease),transform .5s var(--mola)}
+.msg.med{background:var(--sup);box-shadow:0 0 0 1px var(--linha);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.pac{background:var(--verde);color:var(--btn);border-bottom-right-radius:5px;align-self:flex-end}
+.msg.sis{align-self:center;background:none;color:var(--mut);font-size:11px;padding:2px}
+.msg[data-esp]{opacity:0;transform:translateY(8px) scale(.96)}
+.digitando{align-self:flex-start;display:flex;gap:4px;padding:11px 13px;border-radius:16px;background:var(--sup);box-shadow:0 0 0 1px var(--linha);transition:opacity .3s}
+.digitando[data-esp]{opacity:0}
+.digitando i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.5;animation:dig 1.2s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+@keyframes dig{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-3px);opacity:.9}}
+.chat-in{margin:0 10px 12px;padding:10px 14px;border-radius:99px;background:var(--tom);font-size:12px;color:var(--mut)}
+.app{margin-block:26px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;background:var(--sup);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sombra)}
+.app h3{margin:0 0 4px;font-size:18px;letter-spacing:-.02em;font-weight:600}
+.app p{margin:0;color:var(--mut);font-size:14.5px;max-width:52ch}
+.lojas{display:flex;gap:10px;align-items:center}
+.lojas a{display:block;border-radius:10px;transition:transform .2s var(--ease)}
+.lojas a:hover{transform:translateY(-2px)}
+.lojas img{height:44px;width:auto}
+@media (max-width:860px){.exp{grid-template-columns:1fr;gap:26px}.palco{min-height:500px}}
+@media (max-width:560px){.nav-corpo{grid-template-columns:1fr;height:360px}.nav-lado{display:none}.palco{min-height:470px;border-radius:26px}.celular{transform:scale(.9)}.exp:not(.visto) .celular{transform:scale(.9) translateY(30px)}.lojas img{height:40px}}
+
 @media (max-width:860px){
  .hero{grid-template-columns:1fr;gap:22px;padding-block-start:8px}
  .garantias{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -206,7 +259,7 @@ label.campo{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
 <body>
 <header class="wrap topo">
  <a class="marca" href="/">Consulta<b>Já</b><span>24h</span></a>
- <nav aria-label="Seções"><a href="#especialistas">Especialistas</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
+ <nav aria-label="Seções"><a href="#especialistas">Especialistas</a><a href="#como-e">Como é a consulta</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
 </header>
 
 <main>
@@ -238,6 +291,65 @@ label.campo{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
  <p class="resumo" id="resumo" role="status" aria-live="polite">Carregando especialistas…</p>
  <div class="grade" id="grade">
   <div class="esqueleto" aria-hidden="true"></div><div class="esqueleto" aria-hidden="true"></div><div class="esqueleto" aria-hidden="true"></div>
+ </div>
+</section>
+
+
+<section class="wrap exp" id="como-e" aria-labelledby="tituloExp">
+ <div class="exp-txt">
+  <h2 id="tituloExp">Como é a consulta</h2>
+  <p>No horário marcado, você entra pelo link e conversa com o especialista por mensagens. Funciona no celular e no computador, sem instalar nada.</p>
+  <div class="seg" role="group" aria-label="Ver a consulta" id="expModo">
+   <button type="button" aria-pressed="true" data-ver="celular">No celular</button>
+   <button type="button" aria-pressed="false" data-ver="nav">No computador</button>
+  </div>
+  <ul class="exp-lista">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>O acesso aparece logo depois do pagamento.</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>A conversa fica salva para você reler depois.</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Se o especialista enviar documentos, eles ficam no seu atendimento.</li>
+  </ul>
+ </div>
+ <div class="palco" role="img" aria-label="Ilustração da tela de conversa com o especialista">
+  <div class="disp celular" data-disp="celular">
+   <div class="tela"><div class="chat">
+    <div class="chat-cab"><span class="av">ES</span><span><b>Especialista</b><small>Online agora</small></span></div>
+    <div class="msgs" aria-hidden="true">
+       <p class="msg sis" data-esp>Consulta iniciada · 20h30</p>
+       <p class="msg med" data-esp>Boa noite! Sou o especialista que vai te atender hoje. Como você está?</p>
+       <p class="msg pac" data-esp>Boa noite, doutor. Obrigada por começar no horário certinho.</p>
+       <p class="msg med" data-esp>Fique à vontade. Me conta com calma o que te trouxe aqui.</p>
+       <div class="digitando" data-esp><i></i><i></i><i></i></div>
+      </div>
+    <div class="chat-in">Escreva sua mensagem…</div>
+   </div></div>
+  </div>
+  <div class="disp nav" data-disp="nav" data-oculto>
+   <div class="nav-barra"><i></i><i></i><i></i><span>consultaja24h.com.br/paciente</span></div>
+   <div class="nav-corpo">
+    <div class="nav-lado"><span><b>Sua consulta</b>Especialista por chat</span><span><b>Hoje, 20h30</b>Horário de Brasília</span><span class="pago">Pago</span></div>
+    <div class="chat">
+     <div class="chat-cab"><span class="av">ES</span><span><b>Especialista</b><small>Online agora</small></span></div>
+     <div class="msgs" aria-hidden="true">
+       <p class="msg sis" data-esp>Consulta iniciada · 20h30</p>
+       <p class="msg med" data-esp>Boa noite! Sou o especialista que vai te atender hoje. Como você está?</p>
+       <p class="msg pac" data-esp>Boa noite, doutor. Obrigada por começar no horário certinho.</p>
+       <p class="msg med" data-esp>Fique à vontade. Me conta com calma o que te trouxe aqui.</p>
+       <div class="digitando" data-esp><i></i><i></i><i></i></div>
+      </div>
+     <div class="chat-in">Escreva sua mensagem…</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap" aria-labelledby="tituloApp">
+ <div class="app">
+  <div><h3 id="tituloApp">Prefere usar o aplicativo?</h3><p>No app da ConsultaJá24h você fala com um clínico geral a qualquer hora e acompanha seus atendimentos.</p></div>
+  <div class="lojas">
+   <a class="js-loja" data-loja="apple" href="https://apps.apple.com/app/consultaj%C3%A124h/id6803718849" target="_blank" rel="noopener"><img src="/assets/store-badges/app-store.svg" alt="Baixar na App Store" width="132" height="44" loading="lazy"></a>
+   <a class="js-loja" data-loja="google" href="https://play.google.com/store/apps/details?id=com.consultaja24h.app" target="_blank" rel="noopener"><img src="/assets/store-badges/google-play.png" alt="Disponível no Google Play" width="148" height="44" loading="lazy"></a>
+  </div>
  </div>
 </section>
 
@@ -274,6 +386,6 @@ label.campo{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
  </div>
 </div>
 
-<script src="/assets/cj-especialistas.js?v=20261231a" defer></script>
+<script src="/assets/cj-especialistas.js?v=20270101a" defer></script>
 </body>
 </html>
