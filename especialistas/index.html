@@ -1,13 +1,391 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,follow">
-<title>ConsultaJá24h | Especialistas</title>
-<link rel="canonical" href="https://consultaja24h.com.br/consulta/">
-<meta http-equiv="refresh" content="0; url=/consulta/#especialidades">
-<script>location.replace('/consulta/'+location.search+'#especialidades');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Especialistas online por chat | ConsultaJá24h</title>
+<meta name="description" content="Consulte especialistas com CRM e RQE informados, por chat, com horário marcado. Veja o preço de cada profissional e os horários abertos, e pague por Pix ou cartão.">
+<link rel="canonical" href="https://consultaja24h.com.br/especialistas/">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f2f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1712" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Especialistas online por chat | ConsultaJá24h">
+<meta property="og:description" content="Escolha o especialista, veja o preço e os horários abertos e marque sua consulta por chat.">
+<meta property="og:url" content="https://consultaja24h.com.br/especialistas/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261011marca3">
+<link rel="apple-touch-icon" href="/apple-icon-180x180.png">
+<link rel="preconnect" href="https://triagem-api.onrender.com" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/outfit-latin-wght.woff2) format("woff2-variations"),url(/assets/fonts/outfit-latin-wght.woff2) format("woff2")}
+:root{color-scheme:light dark;--fundo:#f2f5f2;--sup:#fff;--ink:#14241c;--mut:#5d6d65;--verde:#1f6e4d;--verde-forte:#185a3f;--vivo:#22b573;--tom:rgba(31,110,77,.07);--tom2:rgba(31,110,77,.13);--linha:rgba(20,36,28,.09);--btn:#f3fbf6;--ambar:#8a5d0c;--sombra:0 1px 0 var(--linha),0 24px 48px -36px rgba(20,36,28,.4);
+ --ease:cubic-bezier(.16,1,.3,1);--mola:cubic-bezier(.34,1.24,.64,1);--r:22px}
+@media (prefers-color-scheme:dark){:root{--fundo:#0e1712;--sup:#15211b;--ink:#e6efe9;--mut:#9aaba2;--verde:#4fbf8a;--verde-forte:#3fa877;--tom:rgba(111,211,160,.08);--tom2:rgba(111,211,160,.16);--linha:rgba(230,239,233,.09);--btn:#06160e;--ambar:#e6c07a;--sombra:inset 0 0 0 1px var(--linha)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--ink);font:16px/1.5 Outfit,system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--vivo);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* topo */
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.marca{font-size:21px;font-weight:600;letter-spacing:-.04em;text-decoration:none}.marca b{color:var(--vivo);font-weight:600}.marca span{color:var(--mut);font-weight:400}
+.topo nav{display:flex;gap:6px}
+.topo nav a{font-size:14px;font-weight:500;color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:12px}
+.topo nav a:hover{background:var(--tom);color:var(--ink)}
+
+/* hero */
+.hero{padding-block:22px 26px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:0 0 14px;max-width:15ch;text-wrap:balance}
+.hero p{margin:0 0 22px;color:var(--mut);font-size:17px;max-width:46ch}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:0;border-radius:16px;background:var(--verde);color:var(--btn);font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:background .2s var(--ease),transform .2s var(--ease)}
+.cta:hover{background:var(--verde-forte)}.cta:active{transform:scale(.98)}
+.cta svg{width:18px;height:18px}
+.garantias{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.garantias li{display:flex;gap:12px;align-items:flex-start;background:var(--sup);border-radius:18px;padding:14px 16px;box-shadow:var(--sombra);font-size:14.5px;color:var(--mut)}
+.garantias strong{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.garantias small{display:block;font-size:inherit}
+.garantias svg{width:20px;height:20px;flex:none;color:var(--verde);margin-top:2px}
+
+/* filtros */
+.filtros{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--fundo) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);padding:12px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.filtros.colado{border-bottom-color:var(--linha)}
+.filtros .wrap{display:flex;flex-direction:column;gap:10px}
+.linha-filtro{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px}
+.linha-filtro::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:99px;border:0;background:var(--sup);box-shadow:inset 0 0 0 1px var(--linha);font-size:14.5px;font-weight:500;cursor:pointer;color:var(--ink);transition:background .2s var(--ease),box-shadow .2s var(--ease),color .2s}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--tom2)}
+.chip[aria-pressed=true]{background:var(--verde);color:var(--btn);box-shadow:none}
+.chip .n{font-size:12.5px;opacity:.7}
+.sub-filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;background:var(--tom);border-radius:13px;padding:3px}
+.seg button{border:0;background:transparent;min-height:34px;padding:0 13px;border-radius:10px;font-size:14px;font-weight:500;color:var(--mut);cursor:pointer;transition:background .2s var(--ease),color .2s}
+.seg button[aria-pressed=true]{background:var(--sup);color:var(--ink);box-shadow:0 1px 2px rgba(20,36,28,.12)}
+.toggle{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--mut);cursor:pointer;padding:6px 4px;user-select:none}
+.toggle input{appearance:none;width:36px;height:22px;border-radius:99px;background:var(--tom2);position:relative;cursor:pointer;transition:background .2s var(--ease);margin:0}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--sup);box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .25s var(--mola)}
+.toggle input:checked{background:var(--vivo)}.toggle input:checked::after{transform:translateX(14px)}
+
+/* lista */
+.lista{padding-block:22px 10px}
+.resumo{font-size:14px;color:var(--mut);margin:0 0 14px;min-height:21px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:14px;text-align:left;background:var(--sup);border:0;border-radius:var(--r);padding:18px;box-shadow:var(--sombra);cursor:pointer;color:var(--ink);transition:transform .35s var(--ease),box-shadow .35s var(--ease);animation:surge .5s var(--ease) both}
+.card:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--linha),0 30px 50px -34px rgba(20,36,28,.5)}
+@keyframes surge{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pessoa{display:flex;gap:14px;align-items:center}
+.foto{width:62px;height:62px;flex:none;border-radius:50%;overflow:hidden;background:var(--tom2);display:grid;place-items:center;color:var(--verde);font-weight:600;font-size:19px}
+.foto img{width:100%;height:100%;object-fit:cover}
+.nome{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:0}
+.esp{font-size:14px;color:var(--mut);margin:2px 0 0}
+.cred{font-size:12.5px;color:var(--mut);margin:3px 0 0;letter-spacing:.01em}
+.card-pe{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--linha);margin-top:auto}
+.preco small{display:block;font-size:12.5px;color:var(--mut)}
+.preco strong{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.dispo{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;text-align:right}
+.dispo.aberto{color:var(--verde)}
+.dispo.pedir{color:var(--mut)}
+.ponto{width:8px;height:8px;border-radius:50%;background:var(--vivo);flex:none;animation:pulsa 2.4s var(--ease) infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}70%{box-shadow:0 0 0 8px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.esqueleto{height:178px;border-radius:var(--r);background:linear-gradient(100deg,var(--sup) 40%,var(--tom) 50%,var(--sup) 60%);background-size:200% 100%;animation:brilho 1.4s linear infinite}
+@keyframes brilho{to{background-position:-200% 0}}
+.vazio{grid-column:1/-1;background:var(--sup);border-radius:var(--r);padding:26px;text-align:center;color:var(--mut);box-shadow:var(--sombra)}
+.vazio button{margin-top:12px}
+
+/* como funciona */
+.passos{padding-block:40px 20px}
+.passos h2,.faq h2{font-size:26px;letter-spacing:-.03em;font-weight:600;margin:0 0 18px}
+.passos ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:p}
+.passos li{counter-increment:p;background:var(--sup);border-radius:var(--r);padding:18px;box-shadow:var(--sombra);font-size:14.5px;color:var(--mut)}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tom2);color:var(--verde);font-weight:600;font-size:14px;margin-bottom:12px}
+.passos li strong{display:block;color:var(--ink);font-size:15.5px;font-weight:600;margin-bottom:3px}
+.faq{padding-block:24px 40px}
+.faq details,.faq h2{max-width:760px}
+.faq details{background:var(--sup);border-radius:18px;box-shadow:var(--sombra);margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--verde);font-weight:500;font-size:20px;line-height:1;transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 18px 16px;color:var(--mut);font-size:15px}
+.rodape{padding-block:26px calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--linha);font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+.rodape a{color:var(--mut)}
+
+/* perfil expandido */
+.painel{position:fixed;inset:0;z-index:20;display:flex;justify-content:flex-end}
+.veu{position:absolute;inset:0;background:rgba(9,20,14,.42);animation:fade .3s var(--ease) both}
+@keyframes fade{from{opacity:0}}
+.folha{position:relative;width:min(520px,100%);height:100%;background:var(--fundo);overflow-y:auto;overscroll-behavior:contain;animation:lado .45s var(--ease) both;display:flex;flex-direction:column}
+@keyframes lado{from{transform:translateX(28px);opacity:0}}
+.folha-topo{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:color-mix(in srgb,var(--fundo) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.folha-topo span{font-size:14px;color:var(--mut)}
+.fechar{width:40px;height:40px;border-radius:50%;border:0;background:var(--tom);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.fechar svg{width:18px;height:18px}
+.folha-corpo{padding:4px 18px 28px;display:grid;gap:14px}
+.bloco{background:var(--sup);border-radius:var(--r);padding:18px;box-shadow:var(--sombra)}
+.perfil-cab{display:flex;gap:16px;align-items:center}
+.perfil-cab .foto{width:78px;height:78px;font-size:23px}
+.perfil-cab .nome{font-size:20px}
+.selo{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--verde);background:var(--tom);padding:4px 10px;border-radius:99px}
+.selo svg{width:13px;height:13px}
+.bio{margin:14px 0 0;color:var(--mut);font-size:15px;white-space:pre-line}
+.bio.curta{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mais{border:0;background:none;padding:6px 0 0;color:var(--verde);font-weight:600;font-size:14px;cursor:pointer}
+.bloco h3{font-size:16px;font-weight:600;margin:0 0 12px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.bloco h3 .num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tom2);color:var(--verde);font-size:12.5px}
+.modos{display:grid;gap:8px}
+.modo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:var(--tom);cursor:pointer;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s var(--ease),background .2s}
+.modo:has(input:checked){box-shadow:inset 0 0 0 1.5px var(--verde);background:var(--sup)}
+.modo input{position:absolute;opacity:0}
+.modo:has(input:focus-visible){outline:2px solid var(--vivo);outline-offset:2px}
+.modo b{font-weight:600}.modo small{display:block;color:var(--mut);font-size:13px}
+.modo .v{font-weight:600;white-space:nowrap}
+.dias{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin-bottom:12px}
+.dias::-webkit-scrollbar{display:none}
+.dia{flex:none;min-width:64px;padding:8px 10px;border-radius:14px;border:0;background:var(--tom);cursor:pointer;text-align:center;line-height:1.2;transition:background .2s var(--ease),color .2s}
+.dia small{display:block;font-size:12px;color:var(--mut)}
+.dia b{font-size:16px;font-weight:600}
+.dia[aria-pressed=true]{background:var(--verde);color:var(--btn)}.dia[aria-pressed=true] small{color:inherit;opacity:.8}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.hora{min-height:44px;border-radius:13px;border:0;background:var(--sup);box-shadow:inset 0 0 0 1px var(--linha);font-weight:600;font-size:15px;cursor:pointer;transition:background .2s var(--ease),box-shadow .2s,color .2s,transform .2s var(--mola)}
+.hora:hover{box-shadow:inset 0 0 0 1px var(--verde)}
+.hora[aria-pressed=true]{background:var(--verde);color:var(--btn);box-shadow:none;transform:scale(1.03)}
+.nota{font-size:13px;color:var(--mut);margin:12px 0 0}
+.aviso{font-size:14px;color:var(--ambar);margin:10px 0 0}
+label.campo{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+.campo-in{width:100%;height:50px;border:0;border-radius:14px;padding:0 15px;background:var(--tom);font-size:16px;transition:box-shadow .15s var(--ease)}
+.campo-in:focus{outline:none;box-shadow:0 0 0 2px var(--vivo)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mut);margin:14px 0 0;cursor:pointer}
+.consent input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--verde);flex:none}
+.consent a{color:var(--verde)}
+.periodos{display:flex;flex-wrap:wrap;gap:8px}
+.acao{margin-top:16px;width:100%}
+.acao[disabled]{opacity:.6;cursor:wait}
+.resumo-final{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;color:var(--mut);margin-top:14px;padding-top:12px;border-top:1px solid var(--linha)}
+.resumo-final strong{color:var(--ink);font-size:16px}
+.ok{text-align:center;padding:26px 18px}
+.ok .ic{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--tom2);color:var(--verde);animation:pop .5s var(--mola) both}
+.ok .ic svg{width:26px;height:26px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.ok h3{justify-content:center}
+
+
+/* como é a consulta */
+.exp{padding-block:46px 10px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center}
+.exp h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.035em;line-height:1.08;font-weight:600;margin:0 0 12px;max-width:16ch}
+.exp-txt>p{color:var(--mut);margin:0 0 20px;max-width:42ch}
+.exp-lista{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:14.5px;color:var(--mut)}
+.exp-lista li{display:flex;gap:10px;align-items:flex-start}
+.exp-lista svg{width:18px;height:18px;color:var(--vivo);flex:none;margin-top:2px}
+.palco{position:relative;min-height:520px;display:grid;place-items:center;border-radius:32px;background:radial-gradient(120% 90% at 70% 10%,var(--tom2),transparent 60%),radial-gradient(90% 80% at 10% 100%,var(--tom),transparent 70%);overflow:hidden;isolation:isolate}
+.palco::after{content:"Imagem ilustrativa";position:absolute;right:16px;bottom:12px;font-size:11.5px;color:var(--mut)}
+.disp{grid-area:1/1;transition:opacity .6s var(--ease),transform .7s var(--ease),filter .6s var(--ease)}
+.disp[data-oculto]{opacity:0;transform:scale(.94) translateY(14px);filter:blur(10px);pointer-events:none}
+.exp:not(.visto) .disp{opacity:0;transform:translateY(30px) scale(.97);filter:blur(12px)}
+.celular{width:272px;height:540px;border-radius:44px;background:#0c1510;padding:10px;box-shadow:0 40px 80px -40px rgba(9,30,18,.55),inset 0 0 0 1.5px rgba(255,255,255,.08)}
+.celular .tela{height:100%;border-radius:35px;overflow:hidden;background:var(--fundo);display:flex;flex-direction:column;position:relative}
+.celular .tela::before{content:"";position:absolute;top:9px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:99px;background:#0c1510;z-index:2}
+.nav{width:min(560px,100%);border-radius:18px;background:var(--sup);box-shadow:0 40px 80px -44px rgba(9,30,18,.5),0 0 0 1px var(--linha);overflow:hidden}
+.nav-barra{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--tom);}
+.nav-barra i{width:10px;height:10px;border-radius:50%;background:var(--linha);display:block}
+.nav-barra span{margin-left:10px;flex:1;font-size:12px;color:var(--mut);background:var(--sup);border-radius:8px;padding:5px 10px}
+.nav-corpo{display:grid;grid-template-columns:170px 1fr;height:380px}
+.nav-lado{border-right:1px solid var(--linha);padding:16px 14px;font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:12px}
+.nav-lado b{display:block;color:var(--ink);font-size:13px}
+.nav-lado .pago{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--tom2);color:var(--verde);font-weight:600;font-size:11.5px}
+.chat{display:flex;flex-direction:column;min-height:0;flex:1}
+.chat-cab{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;border-bottom:1px solid var(--linha)}
+.celular .chat-cab{padding-top:44px}
+.chat-cab .av{width:34px;height:34px;border-radius:50%;background:var(--tom2);color:var(--verde);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.chat-cab b{display:block;font-size:13.5px;line-height:1.2}
+.chat-cab small{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--verde)}
+.chat-cab small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--vivo)}
+.msgs{flex:1;display:flex;flex-direction:column;gap:8px;padding:12px;overflow:hidden;justify-content:flex-end;-webkit-mask-image:linear-gradient(transparent,#000 18px);mask-image:linear-gradient(transparent,#000 18px)}
+.msg{margin:0;max-width:82%;padding:9px 12px;border-radius:16px;font-size:12.5px;line-height:1.4;transition:opacity .45s var(--ease),transform .5s var(--mola)}
+.msg.med{background:var(--sup);box-shadow:0 0 0 1px var(--linha);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.pac{background:var(--verde);color:var(--btn);border-bottom-right-radius:5px;align-self:flex-end}
+.msg.sis{align-self:center;background:none;color:var(--mut);font-size:11px;padding:2px}
+.msg[data-esp]{opacity:0;transform:translateY(8px) scale(.96)}
+.digitando{align-self:flex-start;display:flex;gap:4px;padding:11px 13px;border-radius:16px;background:var(--sup);box-shadow:0 0 0 1px var(--linha);transition:opacity .3s}
+.digitando[data-esp]{opacity:0}
+.digitando i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.5;animation:dig 1.2s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+@keyframes dig{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-3px);opacity:.9}}
+.chat-in{margin:0 10px 12px;padding:10px 14px;border-radius:99px;background:var(--tom);font-size:12px;color:var(--mut)}
+.app{margin-block:26px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;background:var(--sup);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sombra)}
+.app h3{margin:0 0 4px;font-size:18px;letter-spacing:-.02em;font-weight:600}
+.app p{margin:0;color:var(--mut);font-size:14.5px;max-width:52ch}
+.lojas{display:flex;gap:10px;align-items:center}
+.lojas a{display:block;border-radius:10px;transition:transform .2s var(--ease)}
+.lojas a:hover{transform:translateY(-2px)}
+.lojas img{height:44px;width:auto}
+@media (max-width:860px){.exp{grid-template-columns:1fr;gap:26px}.palco{min-height:500px}}
+@media (max-width:560px){.nav-corpo{grid-template-columns:1fr;height:360px}.nav-lado{display:none}.palco{min-height:470px;border-radius:26px}.celular{transform:scale(.9)}.exp:not(.visto) .celular{transform:scale(.9) translateY(30px)}.lojas img{height:40px}}
+
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr;gap:22px;padding-block-start:8px}
+ .garantias{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .garantias li{flex-direction:column;gap:8px}
+ .passos ol{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+ .wrap{padding:0 16px}
+ .topo nav{display:none}
+ .topo{padding-block:16px 6px}
+ .hero p{font-size:16px}
+ .cta{width:100%}
+ .garantias{display:flex;flex-wrap:wrap;gap:8px}
+ .garantias li{padding:8px 12px;border-radius:99px;align-items:center;gap:8px}
+ .garantias li small{display:none}
+ .garantias strong{font-size:13.5px}
+ .garantias svg{width:16px;height:16px;margin:0}
+ .hero{padding-block-end:14px}
+ .grade{grid-template-columns:1fr}
+ .passos ol{grid-template-columns:1fr}
+ .painel{align-items:flex-end}
+ .folha{width:100%;height:auto;max-height:94dvh;border-radius:24px 24px 0 0;animation:sobe .45s var(--ease) both}
+ @keyframes sobe{from{transform:translateY(40px);opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="/cj-origem.js?v=1"></script>
 </head>
-<body><p><a href="/consulta/#especialidades">Ver especialistas</a></p></body>
+<body>
+<header class="wrap topo">
+ <a class="marca" href="/">Consulta<b>Já</b><span>24h</span></a>
+ <nav aria-label="Seções"><a href="#especialistas">Especialistas</a><a href="#como-e">Como é a consulta</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
+</header>
+
+<main>
+<section class="wrap hero" aria-labelledby="titulo">
+ <div>
+  <h1 id="titulo" data-titulo>Especialistas por chat, com horário marcado</h1>
+  <p data-sub>Veja quem atende, o preço de cada profissional e os horários abertos. Você escolhe, paga por Pix ou cartão e conversa com o especialista no dia marcado, sem instalar nada.</p>
+  <a class="cta" href="#especialistas" data-cta>Encontrar especialista <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+ </div>
+ <ul class="garantias">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>CRM e RQE à vista</strong><small>Cada perfil mostra o registro do profissional e da especialidade.</small></span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><strong>Horários de verdade</strong><small>Só aparecem horários abertos pelo próprio especialista.</small></span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg><span><strong>Preço antes de marcar</strong><small>Você vê o valor de cada profissional. Sem taxa escondida.</small></span></li>
+ </ul>
+</section>
+
+<div class="filtros" id="filtros">
+ <div class="wrap">
+  <div class="linha-filtro" role="group" aria-label="Especialidade" id="fEsp"></div>
+  <div class="sub-filtros">
+   <div class="seg" role="group" aria-label="Modalidade" id="fModo" hidden></div>
+   <label class="toggle"><input type="checkbox" id="fHorario"> Só com horário aberto</label>
+  </div>
+ </div>
+</div>
+
+<section class="wrap lista" id="especialistas" aria-labelledby="tituloLista">
+ <h2 class="sr" id="tituloLista">Especialistas</h2>
+ <p class="resumo" id="resumo" role="status" aria-live="polite">Carregando especialistas…</p>
+ <div class="grade" id="grade">
+  <div class="esqueleto" aria-hidden="true"></div><div class="esqueleto" aria-hidden="true"></div><div class="esqueleto" aria-hidden="true"></div>
+ </div>
+</section>
+
+
+<section class="wrap exp" id="como-e" aria-labelledby="tituloExp">
+ <div class="exp-txt">
+  <h2 id="tituloExp">Como é a consulta</h2>
+  <p>No horário marcado, você entra pelo link e conversa com o especialista por mensagens. Funciona no celular e no computador, sem instalar nada.</p>
+  <div class="seg" role="group" aria-label="Ver a consulta" id="expModo">
+   <button type="button" aria-pressed="true" data-ver="celular">No celular</button>
+   <button type="button" aria-pressed="false" data-ver="nav">No computador</button>
+  </div>
+  <ul class="exp-lista">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>O acesso aparece logo depois do pagamento.</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>A conversa fica salva para você reler depois.</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Se o especialista enviar documentos, eles ficam no seu atendimento.</li>
+  </ul>
+ </div>
+ <div class="palco" role="img" aria-label="Ilustração da tela de conversa com o especialista">
+  <div class="disp celular" data-disp="celular">
+   <div class="tela"><div class="chat">
+    <div class="chat-cab"><span class="av">ES</span><span><b>Especialista</b><small>Online agora</small></span></div>
+    <div class="msgs" aria-hidden="true">
+       <p class="msg sis" data-esp>Consulta iniciada · 20h30</p>
+       <p class="msg med" data-esp>Boa noite! Sou o especialista que vai te atender hoje. Como você está?</p>
+       <p class="msg pac" data-esp>Boa noite, doutor. Obrigada por começar no horário certinho.</p>
+       <p class="msg med" data-esp>Fique à vontade. Me conta com calma o que te trouxe aqui.</p>
+       <div class="digitando" data-esp><i></i><i></i><i></i></div>
+      </div>
+    <div class="chat-in">Escreva sua mensagem…</div>
+   </div></div>
+  </div>
+  <div class="disp nav" data-disp="nav" data-oculto>
+   <div class="nav-barra"><i></i><i></i><i></i><span>consultaja24h.com.br/paciente</span></div>
+   <div class="nav-corpo">
+    <div class="nav-lado"><span><b>Sua consulta</b>Especialista por chat</span><span><b>Hoje, 20h30</b>Horário de Brasília</span><span class="pago">Pago</span></div>
+    <div class="chat">
+     <div class="chat-cab"><span class="av">ES</span><span><b>Especialista</b><small>Online agora</small></span></div>
+     <div class="msgs" aria-hidden="true">
+       <p class="msg sis" data-esp>Consulta iniciada · 20h30</p>
+       <p class="msg med" data-esp>Boa noite! Sou o especialista que vai te atender hoje. Como você está?</p>
+       <p class="msg pac" data-esp>Boa noite, doutor. Obrigada por começar no horário certinho.</p>
+       <p class="msg med" data-esp>Fique à vontade. Me conta com calma o que te trouxe aqui.</p>
+       <div class="digitando" data-esp><i></i><i></i><i></i></div>
+      </div>
+     <div class="chat-in">Escreva sua mensagem…</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap" aria-labelledby="tituloApp">
+ <div class="app">
+  <div><h3 id="tituloApp">Prefere usar o aplicativo?</h3><p>No app da ConsultaJá24h você fala com um clínico geral a qualquer hora e acompanha seus atendimentos.</p></div>
+  <div class="lojas">
+   <a class="js-loja" data-loja="apple" href="https://apps.apple.com/app/consultaj%C3%A124h/id6803718849" target="_blank" rel="noopener"><img src="/assets/store-badges/app-store.svg" alt="Baixar na App Store" width="132" height="44" loading="lazy"></a>
+   <a class="js-loja" data-loja="google" href="https://play.google.com/store/apps/details?id=com.consultaja24h.app" target="_blank" rel="noopener"><img src="/assets/store-badges/google-play.png" alt="Disponível no Google Play" width="148" height="44" loading="lazy"></a>
+  </div>
+ </div>
+</section>
+
+<section class="wrap passos" id="como-funciona" aria-labelledby="tituloPassos">
+ <h2 id="tituloPassos">Como funciona</h2>
+ <ol>
+  <li><strong>Escolha o especialista</strong>Compare formação, registro e preço.</li>
+  <li><strong>Escolha chat ou vídeo</strong>Aparecem só as opções que o profissional atende.</li>
+  <li><strong>Marque o horário</strong>O horário fica reservado por 15 minutos para o pagamento.</li>
+  <li><strong>Pague e pronto</strong>Pix ou cartão. A confirmação chega na hora, com o acesso ao atendimento.</li>
+ </ol>
+</section>
+
+<section class="wrap faq" id="duvidas" aria-labelledby="tituloFaq">
+ <h2 id="tituloFaq">Dúvidas</h2>
+ <details><summary>Preciso instalar algum aplicativo?</summary><p>Não. Você marca, paga e conversa com o especialista pelo navegador do celular ou do computador.</p></details>
+ <details><summary>E se o especialista não tiver horário aberto?</summary><p>Você pode pedir disponibilidade no perfil dele. A equipe entra em contato para combinar o horário, e nada é cobrado antes disso.</p></details>
+ <details><summary>Quando o horário fica garantido?</summary><p>Ao escolher, o horário fica reservado por 15 minutos. Ele só é confirmado depois do pagamento.</p></details>
+ <details><summary>Como sei que o profissional é especialista?</summary><p>Cada perfil mostra o CRM e o RQE, o registro de especialista no conselho de medicina. Você pode conferir esses números no site do CFM.</p></details>
+ <details><summary>A consulta substitui o pronto-socorro?</summary><p>Não. Em caso de emergência, procure o pronto-socorro mais próximo ou ligue para o SAMU, no 192.</p></details>
+</section>
+</main>
+
+<footer class="wrap rodape">
+ <span>ConsultaJá24h · JG Fonseca Serviços Médicos LTDA · CNPJ 55.789.896/0001-21</span>
+ <span><a href="/privacy.html">Privacidade</a> · <a href="/termos.html">Termos</a> · <a href="/consulta/">Clínico geral agora</a></span>
+</footer>
+
+<div class="painel" id="painel" hidden>
+ <div class="veu" data-fechar></div>
+ <div class="folha" role="dialog" aria-modal="true" aria-labelledby="pNome" tabindex="-1" id="folha">
+  <div class="folha-topo"><span id="pTopo">Perfil do especialista</span><button class="fechar" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="folha-corpo" id="pCorpo"></div>
+ </div>
+</div>
+
+<script src="/assets/cj-especialistas.js?v=20270101a" defer></script>
+</body>
 </html>

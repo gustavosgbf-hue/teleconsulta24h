@@ -1,0 +1,32 @@
+import { chromium } from '/tmp/pw/node_modules/playwright-core/index.mjs';
+import fs from 'node:fs';
+const docs=JSON.parse(fs.readFileSync(new URL('./especialistas-vitrine.fixture.json', import.meta.url),'utf8')).especialistas;
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const res=[];
+for(const [w,h,m,tag,dark] of [[1360,900,false,'d',false],[390,844,true,'m',false],[390,844,true,'md',true]]){
+ const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,isMobile:m,locale:'pt-BR',timezoneId:'America/Fortaleza',colorScheme:dark?'dark':'light'});
+ const p=await ctx.newPage();const ext=[],beacons=[];
+ await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname==='127.0.0.1')return r.continue();if(u.pathname.endsWith('/vitrine'))return r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,especialistas:docs})});if(u.hostname.includes('onrender')){beacons.push(u.pathname+' '+(r.request().postData()||''));return r.fulfill({status:204});}ext.push(u.hostname);return r.abort();});
+ await p.goto('http://127.0.0.1:8795/especialistas/?especialidade=psiquiatria&utm_source=google&utm_medium=cpc&gclid=TESTE');await p.waitForSelector('.card');
+ await p.evaluate(()=>{const e=document.querySelector('#como-e');window.scrollTo(0,e.getBoundingClientRect().top+scrollY-20)});
+ await p.waitForTimeout(1200);await p.screenshot({path:`/tmp/esp/exp-${tag}-1.png`});
+ await p.waitForTimeout(4500);await p.screenshot({path:`/tmp/esp/exp-${tag}-2.png`});
+ await p.click('#expModo button[data-ver=nav]');await p.waitForTimeout(m?600:600);
+ if(m) await p.evaluate(()=>{const e=document.querySelector('.palco');window.scrollTo(0,e.getBoundingClientRect().top+scrollY-20)});
+ await p.waitForTimeout(5000);await p.screenshot({path:`/tmp/esp/exp-${tag}-3.png`});
+ const href=await p.getAttribute('.js-loja[data-loja=google]','href');
+ const ref=new URLSearchParams(new URL(href).searchParams.get('referrer'));
+ res.push([tag,'referrer ok',ref.get('utm_source')==='google'&&ref.get('gclid')==='TESTE'&&ref.get('cjaid')?.startsWith('cja_')&&!href.includes('psiquiatria')]);
+ await p.evaluate(()=>{document.querySelector('.js-loja[data-loja=apple]').addEventListener('click',e=>e.preventDefault(),{capture:true})});
+ await p.click('.js-loja[data-loja=apple]');await p.waitForTimeout(300);
+ const bc=beacons.find(x=>x.includes('app-store-click'));
+ res.push([tag,'beacon próprio sem especialidade',!!bc&&!bc.includes('psiquiatria')]);
+ res.push([tag,'sem rolagem horizontal',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)]);
+ res.push([tag,'sem plataformas de anúncio',!ext.some(x=>/google|facebook|bing|doubleclick/.test(x))]);
+ await ctx.close();
+}
+const ctx=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});const p=await ctx.newPage();
+await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname==='127.0.0.1')return r.continue();if(u.pathname.endsWith('/vitrine'))return r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,especialistas:docs})});return r.fulfill({status:204});});
+await p.goto('http://127.0.0.1:8795/especialistas/');await p.waitForSelector('.card');await p.evaluate(()=>document.querySelector('#como-e').scrollIntoView());await p.waitForTimeout(400);
+res.push(['rm','movimento reduzido mostra tudo de uma vez',await p.evaluate(()=>document.querySelectorAll('[data-disp=celular] [data-esp]').length===0)]);
+await b.close();console.log(res.map(r=>(r[2]?'OK ':'FALHOU ')+r[0]+': '+r[1]).join('\n'));
