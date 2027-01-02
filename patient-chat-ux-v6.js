@@ -5,7 +5,7 @@
   var PLAY_STORE_URL='https://play.google.com/store/apps/details?id=com.consultaja24h.app';
   var APP_STORE_URL='https://apps.apple.com/app/consultaj%C3%A124h/id6803718849';
   function isAndroid(){return /android/i.test(navigator.userAgent||'')}
-  function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent||'')}
+  function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent||'')||(/Macintosh/i.test(navigator.userAgent||'')&&navigator.maxTouchPoints>1)}
   function isNativeApp(){return !!window.ReactNativeWebView||/ConsultaJa24hApp/i.test(navigator.userAgent||'')}
   function trackAppDownload(source,store){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:store==='apple'?'app_store_click':'google_play_click',app_store:store==='apple'?'app_store':'google_play',source:source||'pos_consulta'})}catch(e){}}
   function hasToken(){try{return !!localStorage.getItem(TOKEN_KEY)}catch(e){return false}}
@@ -32,6 +32,7 @@
     if(q('#cj-end-app-v7-style'))return;
     var s=document.createElement('style');s.id='cj-end-app-v7-style';
     s.textContent='#s-encerrado .cj-end-cta-v6.is-app{background:linear-gradient(145deg,#102b1c,#0b1d14)!important;border-color:#315a3a!important}#s-encerrado .cj-end-store-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0 5px!important}#s-encerrado .cj-end-store-badge{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;line-height:0;transition:transform .16s ease,opacity .16s ease}#s-encerrado .cj-end-store-badge:hover{transform:translateY(-1px);opacity:.94}#s-encerrado .cj-end-store-badge img{display:block;height:42px;width:auto}#s-encerrado .cj-end-cta-v6__micro{display:none!important}@media(max-width:760px){#s-encerrado .cj-end-cta-v6.is-app{padding:13px!important}#s-encerrado .cj-end-cta-v6__title{font-size:17px!important}#s-encerrado .cj-end-cta-v6__sub{display:none!important}#s-encerrado .cj-end-store-row{gap:6px!important;margin:10px 0 0!important}#s-encerrado .cj-end-store-badge img{height:32px!important}#s-encerrado .cj-end-cta-v6__actions{margin-top:10px!important;padding-top:10px!important}}';
+    s.textContent+='#s-encerrado .cj-end-cta-v6.has-next-mobile .cj-end-cta-v6__sub{display:block!important;font-size:11px!important;line-height:1.4!important;margin:9px 0 0!important}#s-encerrado .has-next-mobile .cj-end-store-row{display:block!important}#s-encerrado .cj-end-next-link{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 12px;border-radius:9px;background:#9bea45;color:#18391a;text-decoration:none;font:650 13px/1.3 Outfit,sans-serif}#s-encerrado .cj-end-next-link svg{display:block;width:19px;height:19px;flex-shrink:0}#s-encerrado .cj-end-next-link svg:last-child{width:16px;margin-left:auto}#s-encerrado .cj-end-next-link:focus-visible{outline:2px solid #fff;outline-offset:2px}#s-encerrado .cj-end-next-note{margin:8px 0 0!important;text-align:center;color:#bdd1c1;font:400 11px/1.3 Outfit,sans-serif}';
     document.head.appendChild(s);
   }
   function mountRetentionClarityStyle(){
@@ -101,12 +102,12 @@
   function endAtendimentoId(){var n=Number(window.atendimentoId);return Number.isSafeInteger(n)&&n>0?n:0}
   function endVariante(aid){if(isNativeApp()||!aid)return 'atual';return aid%2===0?'documentos':'atual'}
   function endPlataforma(){return isIOS()?'ios':isAndroid()?'android':'desktop'}
-  function endFunil(evento,aid,variante,loja){
+  function endFunil(evento,aid,variante,loja,layout){
     if(isNativeApp()||!aid)return;
-    try{var meta={variante:variante,atendimento_id:String(aid),plataforma:endPlataforma()};if(loja)meta.loja=loja;
+    try{var meta={variante:variante,atendimento_id:String(aid),plataforma:endPlataforma()};if(loja)meta.loja=loja;if(layout)meta.layout=layout;
       fetch('https://triagem-api.onrender.com/api/funil/evento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({modulo:'consulta',evento:evento,pagina:location.pathname,metadata:meta}),keepalive:true}).catch(function(){})}catch(e){}
   }
-  function endViewOnce(aid,variante){if(!aid)return;var k='cj_end_app_card_view_'+aid;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}endFunil('app_card_view',aid,variante)}
+  function endViewOnce(aid,variante,layout){if(!aid)return;var k='cj_end_app_card_view_'+aid+(layout?'_'+layout:'');try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}endFunil('app_card_view',aid,variante,null,layout)}
   /* Botao junto do documento: aparece no celular quando a consulta gerou PDF e, nesse caso,
      substitui o cartao generico do app. Medido como variante 'botao_documento'. */
   var endVistoEm=0;
@@ -136,12 +137,27 @@
     if(existing)return;
     host.classList.add('has-end-actions');
     var aid=endAtendimentoId();var variante=endVariante(aid);var txt=END_TEXTOS[variante];
+    var mobileNext=!isNativeApp()&&(isIOS()||isAndroid());var layout=mobileNext?'botao_final_v9':null;
     var c=document.createElement('section');c.className='cj-end-cta-v6 is-app';c.setAttribute('data-variante',variante);
+    if(mobileNext)c.classList.add('has-next-mobile');
     c.innerHTML='<div class="cj-end-cta-v6__apphead"><img src="/icon-192.png" alt=""><div><div class="cj-end-cta-v6__eyebrow">APP CONSULTAJÁ24H</div><div class="cj-end-cta-v6__title">'+esc(txt.titulo)+'</div></div></div><div class="cj-end-cta-v6__sub">'+esc(txt.sub)+'</div><div class="cj-end-store-row" aria-label="Baixe o aplicativo ConsultaJá24h"><a class="cj-end-store-badge" data-end="apple" href="'+APP_STORE_URL+'" target="_blank" rel="noopener" aria-label="Baixar ConsultaJá24h na App Store"><img src="/assets/store-badges/app-store.svg" alt="Baixar na App Store"></a><a class="cj-end-store-badge" data-end="play" href="'+PLAY_STORE_URL+'" target="_blank" rel="noopener" aria-label="Baixar ConsultaJá24h no Google Play"><img src="/assets/store-badges/google-play.png" alt="Disponível no Google Play"></a></div>'+(hasToken()?'<div class="cj-end-cta-v6__actions"><button type="button" class="cj-end-cta-v6__btn" data-end="area">Abrir minha área</button></div>':'');
     var fora=isIOS()?'play':isAndroid()?'apple':'';if(fora){var lojaFora=c.querySelector('[data-end="'+fora+'"]');if(lojaFora)lojaFora.remove()}
-    c.addEventListener('click',function(e){var b=e.target.closest('[data-end]');if(!b)return;var k=b.getAttribute('data-end');if(k==='play'){trackAppDownload('pos_consulta','google');endFunil('app_card_click',aid,variante,'google');return}if(k==='apple'){trackAppDownload('pos_consulta','apple');endFunil('app_card_click',aid,variante,'apple');return}if(k==='area')activateAccess();else go('/consulta/?utm_source=pos_consulta&utm_medium=owned&utm_campaign=nova_consulta')});
+    // Um único CTA na loja do dispositivo, sem interromper a página do paciente.
+    // Não propagar IDs de atendimento, CPF, telefone ou outros dados no link à loja.
+    if(mobileNext){
+      var ios=isIOS(),link=c.querySelector('[data-end="'+(ios?'apple':'play')+'"]');
+      if(link){
+        link.className='cj-end-next-link';
+        link.href=ios?APP_STORE_URL:PLAY_STORE_URL+'&referrer='+encodeURIComponent('utm_source=site&utm_medium=owned&utm_campaign=app_download&utm_content=cta_app_v9');
+        link.rel='noopener noreferrer';
+        link.innerHTML=icon(ios?'apple':'play')+'<span>Baixar aplicativo grátis</span>'+icon('chevron');
+        link.setAttribute('aria-label','Baixar aplicativo grátis na '+(ios?'App Store':'Google Play'));
+      }
+      var row=q('.cj-end-store-row',c);if(row){var note=document.createElement('p');note.className='cj-end-next-note';note.textContent='Use o mesmo cadastro nas próximas consultas.';row.after(note)}
+    }
+    c.addEventListener('click',function(e){var b=e.target.closest('[data-end]');if(!b)return;var k=b.getAttribute('data-end');if(k==='play'){trackAppDownload('pos_consulta','google');endFunil('app_card_click',aid,variante,'google',layout);return}if(k==='apple'){trackAppDownload('pos_consulta','apple');endFunil('app_card_click',aid,variante,'apple',layout);return}if(k==='area')activateAccess();else go('/consulta/?utm_source=pos_consulta&utm_medium=owned&utm_campaign=nova_consulta')});
     var docs=q('#encerrado-documentos',host);if(docs&&docs.nextSibling)host.insertBefore(c,docs.nextSibling);else host.appendChild(c);
-    endViewOnce(aid,variante);
+    endViewOnce(aid,variante,layout);
   }
   function sync(){mountLivebar();mountLiveAppCTA();removeDocumentCTA();mountEndCTA()}
   mountEndAppStyle();
