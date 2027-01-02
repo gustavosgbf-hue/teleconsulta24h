@@ -48,6 +48,15 @@ async function api(path,opt={}){
 /* ── funil anônimo (só no nosso servidor) ───────────────────── */
 const sessao=(()=>{try{let v=sessionStorage.getItem('cj24_funil');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('cj24_funil',v);}return v;}catch(_){return 'x'+Math.random().toString(36).slice(2);}})();
 const origem=(()=>{try{const q=new URLSearchParams(location.search);return q.get('gclid')||q.get('gbraid')||q.get('wbraid')?'google_ads':q.get('fbclid')?'meta':(q.get('utm_source')||'direto');}catch(_){return '';}})();
+// Clique do anúncio (gclid/gbraid/wbraid): guardado só nesta aba e enviado ao nosso servidor depois do pedido.
+// Nenhuma tag do Google/Meta nesta página; o servidor informa só "consulta paga + valor".
+const clique=(()=>{const k='cj24_clique';try{const q=new URLSearchParams(location.search),o={};for(const n of ['gclid','gbraid','wbraid']){const v=q.get(n);if(v&&/^[A-Za-z0-9_-]{10,200}$/.test(v))o[n]=v;}
+  if(Object.keys(o).length){sessionStorage.setItem(k,JSON.stringify(o));return o;}return JSON.parse(sessionStorage.getItem(k)||'null');}catch(_){return null;}})();
+function atribuir(requestId){
+  if(!clique||!requestId)return;
+  try{const body=JSON.stringify({request_id:requestId,...clique}),url=API+'/api/especialistas/atribuicao';
+    if(!(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:'text/plain'}))))fetch(url,{method:'POST',body,headers:{'Content-Type':'text/plain'},keepalive:true,credentials:'omit'}).catch(()=>{});}catch(_){}
+}
 const slugMed=d=>(d.name||'').normalize('NFD').replace(/[^\w ]/g,'').trim().replace(/\s+/g,'-').toLowerCase().slice(0,60);
 function funil(etapa,area,medico){
   try{const body=JSON.stringify({etapa,s:sessao,area,medico,pagina:'especialistas',origem});
@@ -231,7 +240,7 @@ function desenharReserva(fluxo){
     if(!form.reportValidity())return;
     atual.busy=true;btn.disabled=true;btn.textContent='Reservando…';
     const r=await api('/api/especialistas/v4/agenda/reservar',{body:{especialista_id:d.id,horario:atual.horario,nome:nome.value.trim().replace(/\s+/g,' '),contato:c,consentimento:true,request_id:atual.reqId}});
-    if(r.ok&&r.d.oferta_token){funil('enviou',d.key,slugMed(d));btn.textContent='Abrindo o pagamento…';location.assign('/especialistas/confirmar/#'+r.d.oferta_token);return;}
+    if(r.ok&&r.d.oferta_token){funil('enviou',d.key,slugMed(d));atribuir(atual.reqId);btn.textContent='Abrindo o pagamento…';location.assign('/especialistas/confirmar/#'+r.d.oferta_token);return;}
     atual.busy=false;btn.disabled=false;btn.textContent='Reservar e ir para o pagamento';
     if(r.ok&&r.d.estado==='confirmada'){erro.textContent='Esta consulta já está paga. Confira seu e-mail.';erro.hidden=false;return;}
     if(r.status===409){
@@ -292,7 +301,7 @@ function desenharPedido(fluxo,motivo){
     const r=await api('/api/especialistas/solicitacoes',{body:{...corpo,request_id:tentativa.id}});
     atual.busy=false;btn.disabled=false;btn.textContent='Solicitar disponibilidade';
     if(r.ok&&r.d.status==='pendente'){
-      funil('enviou',d.key,slugMed(d));
+      funil('enviou',d.key,slugMed(d));atribuir(tentativa.id);
       fluxo.textContent='';
       fluxo.append(el('section',{class:'bloco ok',role:'status'},el('div',{class:'ic'},svg('<path d="m5 12.5 4.5 4.5L19 7"/>',2.4)),el('h3',{text:'Pedido enviado'}),el('p',{class:'nota',text:'Vamos falar com você em '+(c.includes('@')?'seu e-mail':'seu WhatsApp')+' para combinar o horário. Nenhuma cobrança foi feita.'})));
       return;
